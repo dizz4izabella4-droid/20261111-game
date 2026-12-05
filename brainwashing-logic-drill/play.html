@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#050805">
+  <meta name="description" content="30秒で論理を研ぎ澄ます。3つの判断モジュールを搭載したサイバー論理判断ドリル。">
+  <title>洗脳教育 — 論理判断ドリル</title>
+  <style>
+:root{color-scheme:dark;--bg:#050805;--panel:#0b110c;--green:#33ff66;--lime:#b4ff56;--text:#e3ecdf;--muted:#83947f;--line:#263723;--amber:#ffd277;--red:#ff777b;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:'Arial','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-family:var(--sans);background:var(--bg);color:var(--text);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:5px}a{color:inherit;text-decoration:none}button{color:inherit}::selection{background:var(--green);color:var(--bg)}.shell{max-width:1560px;margin:auto;padding:0 5%} .scanlines{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,#00000013 4px);opacity:.55}.masthead{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.brand{font-size:21px;letter-spacing:-.5px;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}.brand-icon{color:var(--green);font-size:32px}.brand-light{font-weight:400;color:#a9b9a5}.header-caption,.connection{font:12px var(--mono);letter-spacing:1.6px}.header-caption{color:var(--muted)}.connection{display:flex;align-items:center;gap:8px;color:#c6d8bc;letter-spacing:.5px}.connection i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #33ff6666}.muted{color:var(--muted)}main{min-height:calc(100svh - 158px)}.footer{min-height:66px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);gap:20px;font:11px var(--mono);letter-spacing:1px;color:var(--muted)}.footer>span:nth-child(2){font:12px var(--sans);letter-spacing:2px}.eyebrow{font:12px var(--mono);letter-spacing:2.4px;color:var(--lime);display:flex;align-items:center;gap:10px}.eyebrow::before{content:'';width:23px;height:1px;background:currentColor}.home-hero{display:grid;grid-template-columns:1.15fr 1fr;position:relative;min-height:480px;align-items:center;padding:51px 0 40px;gap:24px}.hero-copy{position:relative;z-index:1}.title-meta{font:11px var(--mono);color:var(--muted);letter-spacing:2px;margin:25px 0 4px}.hero-copy h1{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:clamp(60px,7.8vw,112px);font-weight:900;line-height:1.2;letter-spacing:-.065em;margin:7px 0 10px;color:var(--lime);text-shadow:0 0 45px #a1ff4b14;white-space:nowrap}.subtitle{font-size:19px;letter-spacing:8px;color:#d5e2cf;margin:13px 0 24px}.hero-description{font-size:14px;line-height:2;color:#92a48c;letter-spacing:.4px;margin:0 0 25px}.hero-description strong{color:#e3ecdf;font-weight:500}.hero-bottom{display:flex;align-items:center;gap:22px}.primary{background:var(--lime);border:1px solid var(--lime);color:#091107;padding:17px 27px;font-size:15px;font-weight:700;letter-spacing:1px;display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:56px;transition:background .15s,box-shadow .15s}.primary:hover{background:#caff8b;box-shadow:0 0 25px #aaff4b20}.primary .play{font-size:12px}.hero-note{font:11px var(--mono);line-height:1.8;color:var(--muted)}.hero-note b{font-weight:500;color:#d0e2c6}.core-panel{height:365px;position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#3b6a2224 0,transparent 65%)}.core-panel::before{content:'';position:absolute;inset:16px 0;background-image:linear-gradient(#73aa4310 1px,transparent 1px),linear-gradient(90deg,#73aa4310 1px,transparent 1px);background-size:27px 27px;mask-image:radial-gradient(ellipse,black,transparent 73%)}.core-svg{width:100%;height:100%;max-width:460px;overflow:visible}.core-svg .orbit{transform-origin:230px 180px;animation:orbit 55s linear infinite}.core-svg .orbit-reverse{animation-direction:reverse;animation-duration:42s}.core-svg .breath{animation:breath 4s ease-in-out infinite}.core-tag{position:absolute;font:10px var(--mono);color:#90ad7c;letter-spacing:1px}.core-tag.top{top:17px;left:25px}.core-tag.top-right{top:17px;right:10px;text-align:right;color:var(--lime)}.core-tag.bottom{bottom:15px;left:25px;line-height:1.8}.core-tag.bottom-right{bottom:15px;right:10px;letter-spacing:2px}.corner{position:absolute;width:12px;height:12px;border-color:#53723e;border-style:solid}.corner.tl{top:0;left:10px;border-width:1px 0 0 1px}.corner.tr{top:0;right:0;border-width:1px 1px 0 0}.corner.bl{bottom:0;left:10px;border-width:0 0 1px 1px}.corner.br{bottom:0;right:0;border-width:0 1px 1px 0}.system-strip{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:1px;color:var(--muted);gap:20px}.strip-log{display:flex;align-items:center;gap:11px}.strip-log .terminal{color:var(--green)}.strip-metrics{display:flex;gap:28px}.strip-metrics b{color:var(--text);font-weight:500}.modules{padding:29px 0 37px}.section-label{font:11px var(--mono);letter-spacing:2px;color:var(--muted);margin:0 0 17px;display:flex;justify-content:space-between}.section-label span:last-child{letter-spacing:.5px}.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module-card{background:linear-gradient(135deg,#10190d88,#080e09);border:1px solid var(--line);padding:20px 23px 18px;text-align:left;position:relative;transition:border-color .2s,background .2s;display:flex;flex-direction:column;align-items:stretch;min-height:176px}.module-card:hover{border-color:#6f984d;background:#111d10}.module-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);letter-spacing:1px;color:var(--muted)}.module-glyph{height:35px;display:flex;align-items:center;gap:5px;font-size:23px;color:var(--lime);letter-spacing:4px}.module-card h2{font-size:19px;letter-spacing:1px;font-weight:600;margin:9px 0 9px}.module-card p{font-size:12px;color:#9aa993;margin:0;line-height:1.8}.module-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:12px;border-top:1px solid #25351f;font:10px var(--mono);color:#8d9e83;letter-spacing:1px}.module-bottom b{font:12px var(--sans);color:var(--lime);font-weight:500;letter-spacing:1px}.help{padding:0 0 28px;color:var(--muted);font-size:12px}.help summary{cursor:pointer;width:fit-content}.help-content{max-width:760px;line-height:1.9;padding-top:10px}.help-content p{margin:4px 0}.key{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border:1px solid #41563a;font:12px var(--mono);color:#bdcfb2;background:#121b0f}.session{padding:33px 0 45px;max-width:1040px;margin:auto}.session-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:20px}.session-mode{font:11px var(--mono);letter-spacing:1px;color:var(--muted)}.secondary,.text-button{background:transparent;border:1px solid #405038;min-height:43px;padding:10px 18px;font-size:13px;letter-spacing:1px}.secondary:hover{border-color:var(--lime);color:var(--lime)}.text-button{border:0;color:var(--muted);padding:8px}.text-button:hover{color:var(--text)}.dashboard{display:grid;grid-template-columns:1fr 180px 150px;border:1px solid var(--line);background:var(--panel)}.dash-type{padding:22px 25px}.micro-label{font:10px var(--mono);color:var(--muted);letter-spacing:1.8px;margin-bottom:9px}.dash-type h1{font-size:24px;letter-spacing:2px;margin:0;font-weight:600}.dash-stat{border-left:1px solid var(--line);padding:18px 24px}.dash-value{font:36px/1 var(--mono);letter-spacing:-2px;color:var(--lime);font-variant-numeric:tabular-nums}.dash-value small{font-size:13px;letter-spacing:0;color:var(--muted);margin-left:7px}.dash-value.urgent{color:var(--amber)}.time-track{height:3px;background:#1c2b18}.time-track span{display:block;background:var(--lime);width:100%;height:100%;transition:width .08s linear}.question-area{padding:30px 0 20px}.question-meta{display:flex;align-items:center;justify-content:space-between;gap:15px;font:11px var(--mono);color:var(--muted);letter-spacing:1px;margin-bottom:20px}.instruction{color:var(--lime);font:13px var(--sans);letter-spacing:.5px}.question-title{font-size:clamp(20px,2.4vw,29px);font-weight:500;line-height:1.8;margin:0 0 11px;letter-spacing:1px;overflow-wrap:anywhere}.question-sub{font-size:13px;color:var(--muted);margin:0 0 25px}.choices{display:grid;gap:13px}.choices.filter{grid-template-columns:repeat(3,1fr)}.choices.order{grid-template-columns:repeat(2,1fr)}.choices.conflict{grid-template-columns:repeat(3,1fr)}.choice{position:relative;border:1px solid #35492c;background:linear-gradient(145deg,#111b0f,#0a1009);padding:23px 20px;min-height:160px;text-align:left;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:background .1s,border-color .1s}.choice:hover:not(:disabled){border-color:var(--lime);background:#17220f}.choice-index{position:absolute;top:12px;left:13px;font:12px var(--mono);color:#94a78a}.choice-mark{position:absolute;top:11px;right:13px;font:15px var(--mono);color:var(--green)}.choice-label{font-size:15px;line-height:1.8;text-align:center;overflow-wrap:anywhere}.shape-stage{height:84px;display:grid;place-items:center;margin-top:7px}.shape-stage svg{width:76px;height:76px;filter:drop-shadow(0 0 12px #ffffff0b)}.shape-stage.small svg{width:40px;height:40px}.choices.order .choice{min-height:103px}.choices.order .choice-label{font-size:24px;letter-spacing:6px;white-space:normal}.choices.conflict .choice{padding:46px 21px 31px;min-height:178px;align-items:stretch}.choices.conflict .choice-label{text-align:left;font-size:16px}.choice.selected{border:1px solid var(--lime);background:#1c2c13;box-shadow:inset 0 0 22px #8bff4110}.choice.correct{border-color:var(--green);background:#102a14}.choice.incorrect{border-color:var(--red);background:#2b1211}.choice.incorrect .choice-label,.choice.incorrect .choice-mark{color:var(--red)}.choice:disabled{opacity:1;cursor:default}.answer-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:80px;margin-top:5px}.answer-hint{font-size:12px;color:var(--muted);line-height:1.8}.confirm:disabled{background:#182113;color:#738467;border-color:#34442a;box-shadow:none}.feedback-line{min-height:63px;display:flex;align-items:center;gap:12px;padding:15px 20px;background:#0c150c;border:1px solid var(--line);font-size:14px;line-height:1.7;color:#a6ba9b}.feedback-line.good{color:var(--green);border-color:#2c6f37}.feedback-line.bad{color:var(--red);border-color:#713f3b}.feedback-line.update{color:var(--amber);border-color:#5f502c}.feedback-code{font:11px var(--mono);opacity:.6;letter-spacing:1px;flex-shrink:0}.session-progress{display:flex;gap:6px;margin-top:23px}.session-progress span{height:4px;background:#25341e;flex:1}.session-progress .done{background:var(--green)}.session-progress .wrong{background:var(--red)}.session-progress .current{background:var(--amber)}.results{max-width:940px;margin:auto;padding:42px 0 50px}.results-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.results h1{font-size:40px;letter-spacing:5px;margin:17px 0 9px;font-weight:700}.result-note{font-size:13px;color:var(--muted);margin:0 0 29px;line-height:1.8}.result-seal{height:80px;width:80px;border:1px solid #557644;display:grid;place-items:center;border-radius:50%;font:11px var(--mono);letter-spacing:2px;color:var(--lime);transform:rotate(-12deg);outline:1px solid #263c1d;outline-offset:6px}.scoreboard{display:grid;grid-template-columns:1.3fr repeat(3,1fr);border:1px solid var(--line);background:var(--panel)}.score-cell{padding:25px;border-left:1px solid var(--line)}.score-cell:first-child{border-left:0}.score-num{font:45px var(--mono);letter-spacing:-2px}.score-cell:first-child .score-num{color:var(--lime)}.score-num small{font-size:16px;letter-spacing:0;margin-left:5px}.type-stats{margin-top:25px;width:100%;border-collapse:collapse;font-size:14px}.type-stats th,.type-stats td{padding:16px 18px;text-align:right;border-bottom:1px solid var(--line)}.type-stats th{font-weight:400;color:var(--muted);font-size:12px}.type-stats th:first-child,.type-stats td:first-child{text-align:left}.type-stats td:nth-child(2){color:var(--green)}.type-stats td:nth-child(3){color:var(--red)}.result-actions{display:flex;gap:12px;margin-top:30px;align-items:center;flex-wrap:wrap}.review{margin-top:35px;padding-top:26px;border-top:1px solid var(--line)}.review h2{font-size:20px;margin:0 0 19px}.review-item{border:1px solid var(--line);margin-bottom:12px;background:#0a110a}.review-item summary{padding:17px;cursor:pointer;line-height:1.7;font-size:14px}.review-state{font:12px var(--mono);margin-right:12px}.good-text{color:var(--green)}.bad-text{color:var(--red)}.review-body{padding:0 20px 20px;font-size:14px;line-height:1.9;overflow-wrap:anywhere}.review-body p{margin:8px 0}.review-label{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.review-explanation{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line);color:#bbd0af}.empty-review{font-size:14px;color:var(--muted);padding:20px;border:1px solid var(--line)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes breath{50%{opacity:.55}}
+@media(min-width:1440px){.home-hero{min-height:520px}.core-panel{height:400px}.module-card{min-height:193px}}
+@media(max-width:1000px){.shell{padding:0 4%}.header-caption{display:none}.home-hero{grid-template-columns:1.2fr 1fr;min-height:440px;gap:0}.hero-copy h1{font-size:8.9vw}.core-panel{height:320px}.hero-bottom{gap:15px}.hero-note{font-size:10px}.hero-description{font-size:13px}.module-card{padding:18px}.footer{font-size:9px}.footer-version{display:none}.subtitle{font-size:16px;letter-spacing:6px}.core-tag{font-size:8px}.choices.conflict .choice{padding:42px 16px 24px}.choices.order .choice-label{font-size:21px;letter-spacing:4px}}
+@media(max-width:680px){.shell{padding:0 22px}.masthead{height:72px;gap:10px}.brand{font-size:17px;gap:6px}.brand-icon{font-size:26px}.connection{font-size:10px;letter-spacing:0}.connection .muted{display:none}.home-hero{display:block;padding:36px 0 24px}.eyebrow{font-size:10px;letter-spacing:1.7px}.title-meta{font-size:9px;margin-top:25px}.hero-copy h1{font-size:clamp(54px,14vw,88px);letter-spacing:-.06em;margin-top:10px}.subtitle{font-size:15px;letter-spacing:6px;margin-top:10px;margin-bottom:20px}.hero-description{font-size:13px;margin-bottom:23px}.hero-bottom{gap:18px}.hero-bottom .primary{white-space:nowrap;gap:10px;padding:15px 16px}.primary{padding:15px 22px;font-size:14px;gap:18px;min-height:52px}.hero-note{font-size:10px}.core-panel{height:230px;margin-top:26px}.core-svg{height:250px;width:310px}.core-tag.top{top:8px;left:20px}.core-tag.top-right{top:8px}.core-tag.bottom{bottom:8px;left:20px}.core-tag.bottom-right{bottom:8px}.corner.tl,.corner.bl{left:0}.system-strip{padding:13px 0;font-size:9px;gap:10px}.strip-metrics{gap:12px}.strip-log{gap:6px}.strip-log .log-extra{display:none}.modules{padding:24px 0}.section-label{font-size:9px;letter-spacing:1.1px}.module-grid{grid-template-columns:1fr;gap:10px}.module-card{padding:15px 18px;min-height:auto}.module-top{font-size:9px}.module-glyph{font-size:21px;height:28px}.module-card h2{font-size:18px;margin:3px 0 6px}.module-card p{font-size:12px}.module-bottom{margin-top:12px;padding-top:10px}.help{font-size:12px}.footer{min-height:76px;flex-wrap:wrap;justify-content:flex-start;align-content:center;gap:9px;font-size:9px}.footer>span:nth-child(2){font-size:10px;letter-spacing:1px;width:100%}main{min-height:calc(100svh - 148px)}.session{padding:22px 0 30px}.session-top{margin-bottom:17px}.session-mode{font-size:9px;letter-spacing:0}.dashboard{grid-template-columns:1fr 96px 77px}.dash-type{padding:15px 12px}.micro-label{font-size:8px;letter-spacing:1px;margin-bottom:8px}.dash-type h1{font-size:17px;letter-spacing:1px}.dash-stat{padding:15px 11px}.dash-value{font-size:27px;letter-spacing:-1.5px}.dash-value small{font-size:10px;margin-left:3px}.question-area{padding:25px 0 12px}.question-meta{font-size:9px;gap:6px;align-items:flex-start;line-height:1.6;margin-bottom:15px}.instruction{font-size:11px}.question-title{font-size:20px;letter-spacing:.5px;line-height:1.8}.question-sub{font-size:11px;line-height:1.8;margin-bottom:19px}.choices{gap:9px}.choices.filter{grid-template-columns:repeat(3,1fr)}.choice{padding:31px 8px 14px;min-height:154px;gap:10px}.choice-index{left:9px;top:9px;font-size:11px}.choice-mark{right:8px;top:7px;font-size:13px}.shape-stage{height:64px;margin-top:2px}.shape-stage svg{width:51px;height:51px}.shape-stage.small svg{width:27px;height:27px}.choice-label{font-size:12px;line-height:1.7}.choices.order{grid-template-columns:1fr}.choices.order .choice{min-height:69px;padding:20px 25px}.choices.order .choice-index{top:25px;left:14px}.choices.order .choice-mark{top:23px;right:13px}.choices.order .choice-label{font-size:21px;letter-spacing:5px}.choices.conflict{grid-template-columns:1fr}.choices.conflict .choice{padding:19px 35px 19px 43px;min-height:77px}.choices.conflict .choice-index{top:24px;left:15px}.choices.conflict .choice-mark{top:23px;right:12px}.choices.conflict .choice-label{font-size:15px}.answer-bar{min-height:80px;gap:8px}.answer-hint{font-size:10px}.confirm{min-height:47px;padding:12px 16px;font-size:13px;gap:10px}.feedback-line{font-size:12px;padding:12px;gap:9px;min-height:62px}.feedback-code{font-size:9px}.session-progress{margin-top:18px}.results{padding:30px 0}.results h1{font-size:31px;letter-spacing:3px}.result-seal{width:60px;height:60px;font-size:9px;flex-shrink:0}.result-note{font-size:11px}.scoreboard{grid-template-columns:repeat(2,1fr)}.score-cell{padding:20px}.score-cell:nth-child(3){border-left:0;border-top:1px solid var(--line)}.score-cell:nth-child(4){border-top:1px solid var(--line)}.score-num{font-size:40px}.type-stats th,.type-stats td{padding:15px 8px;font-size:12px}.type-stats th{font-size:10px}.result-actions{gap:10px}.result-actions .primary{flex:1}.result-actions .secondary{min-height:52px}.result-actions .text-button{width:100%}.review-item summary{font-size:13px;padding:14px}.review-body{font-size:13px;padding:0 15px 15px}.review-state{font-size:10px;margin-right:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scanlines{opacity:.25}}
+
+.development-badge{display:inline-block;margin:0 0 18px;padding:4px 11px;border:1px solid #655632;background:#ffd2770b;color:var(--amber);font-size:12px;letter-spacing:1.2px;line-height:1.8}
+
+</style>
+  
+  
+  
+<!--IZ-GAME-BASE:START-->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+/* iz-game-base v1 — 全ゲーム共通の基本設計
+ *  1. iOS の「ダブルタップで拡大」「ピンチ拡大」を無効にする
+ *  2. 全画面表示の切り替え（Fullscreen API。iPhone は非対応のため「ホーム画面に追加」を案内）
+ *  3. 画面の向き（自動 / 縦 / 横）の選択（Androidは全画面時に固定、非対応端末は回転の案内を出す）
+ * 各作品の <head> へ tools/apply_game_base.py が埋め込む（作品は1ファイル完結のため、外部読み込みはしない）。
+ * 位置を変えたいときは、この前に window.IZ_BASE={pos:'tr'|'tl'|'br'|'bl'} を書く。
+ */
+(function () {
+  'use strict';
+  if (window.__izGameBase) return;
+  window.__izGameBase = 1;
+  var D = document, W = window, DE = D.documentElement;
+  var KEY = 'izGameBase.orient';
+  var cfg = W.IZ_BASE || {};
+  /* 表示文言。作品側で window.IZ_BASE={lang:'en'} を書くと英語になる（既定は日本語） */
+  var T = cfg.lang === 'en'
+    ? { set: 'Display settings', scr: 'SCREEN', fs: 'Go full screen', fsOff: 'Exit full screen', ori: 'ORIENTATION', auto: 'Auto', port: 'Portrait', land: 'Landscape', close: 'Close', nAuto: 'Follows your device orientation.', nFix: 'Locks the orientation in full screen. If it cannot be locked, please rotate your device.', rot: function (m) { return '\u21bb Please turn your device to ' + (m === 'land' ? 'landscape' : 'portrait'); } }
+    : { set: '表示設定', scr: '画面', fs: '全画面にする', fsOff: '全画面をやめる', ori: '向き', auto: '自動', port: '縦', land: '横', close: '閉じる', nAuto: '端末の向きに合わせます。', nFix: '全画面のときに向きを固定します。固定できない場合は、端末を回してください。', rot: function (m) { return '\u21bb 端末を' + (m === 'land' ? '横' : '縦') + '向きにしてください'; } };
+
+  /* ---------- 1. 拡大の無効化 ---------- */
+  function fixViewport() {
+    var m = D.querySelector('meta[name="viewport"]');
+    if (!m) {
+      m = D.createElement('meta');
+      m.name = 'viewport';
+      (D.head || DE).appendChild(m);
+      m.content = 'width=device-width,initial-scale=1,viewport-fit=cover';
+    }
+    var c = m.getAttribute('content') || '';
+    c = c.replace(/(^|,)\s*(maximum-scale|minimum-scale|user-scalable)\s*=\s*[^,]*/gi, '').replace(/^,/, '');
+    m.setAttribute('content', c + ',maximum-scale=1,user-scalable=no');
+  }
+  fixViewport();
+
+  var st = D.createElement('style');
+  st.textContent = 'html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}';
+  (D.head || DE).appendChild(st);
+
+  // iOS Safari はピンチを gesture イベントで受ける
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
+    D.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  // 2本指の拡大（scale が 1 から動いたとき）だけを止める。マルチタッチ操作そのものは妨げない
+  D.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1 && e.scale && e.scale !== 1) e.preventDefault();
+  }, { passive: false });
+  // ダブルタップ拡大の保険。ボタン・入力欄などは click を壊さないよう除外し、CSS の touch-action に任せる
+  var lastEnd = 0;
+  var SKIP = 'input,textarea,select,button,a,label,summary,video,audio,[contenteditable],[role="button"],[data-iz-base-ui]';
+  D.addEventListener('touchend', function (e) {
+    var now = Date.now();
+    var t = e.target;
+    var skip = t && t.closest && t.closest(SKIP);
+    if (!skip && now - lastEnd < 350 && e.cancelable) e.preventDefault();
+    lastEnd = now;
+  }, { passive: false });
+
+  /* ---------- 2・3. 全画面と向き ---------- */
+  var fsEl = DE;
+  var fsReq = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen || fsEl.msRequestFullscreen;
+  var fsOk = !!fsReq && (D.fullscreenEnabled !== false) && (D.webkitFullscreenEnabled !== false);
+  function isFs() { return !!(D.fullscreenElement || D.webkitFullscreenElement); }
+  function standalone() {
+    return !!(navigator.standalone || (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches));
+  }
+  function enterFs() {
+    try {
+      var p = fsReq.call(fsEl, { navigationUI: 'hide' });
+      if (p && p.catch) p.catch(function () {});
+      return p;
+    } catch (e) { return null; }
+  }
+  function exitFs() {
+    var f = D.exitFullscreen || D.webkitExitFullscreen || D.msExitFullscreen;
+    try { var p = f && f.call(D); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function lockApi() { return W.screen && screen.orientation && screen.orientation.lock; }
+  // 変更できない機能は表示しない（iPhone は両方とも不可なので、ボタン自体を出さない）
+  var orOk = !!lockApi() && (navigator.maxTouchPoints > 0);
+  var uiOk = fsOk || orOk;
+  function applyOrient(mode, wantFs) {
+    // 戻り値は使わず、結果は banner() が画面の向きで判定する
+    if (mode === 'auto') {
+      try { if (W.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+      return;
+    }
+    var tgt = mode === 'land' ? 'landscape' : 'portrait';
+    function lock() {
+      if (!lockApi()) return;
+      try { var p = screen.orientation.lock(tgt); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    if (isFs() || standalone()) lock();
+    else if (wantFs && fsOk) {
+      var p = enterFs();
+      if (p && p.then) p.then(lock, function () {}); else lock();
+    }
+  }
+  var mode = 'auto';
+  try { mode = localStorage.getItem(KEY) || 'auto'; } catch (e) {}
+  if ((mode !== 'land' && mode !== 'port') || !orOk) mode = 'auto';
+
+  /* ---------- UI ---------- */
+  var ui, btn, panel, banner, bT;
+  var pos = cfg.pos || 'tr';
+  function build() {
+    if (ui || !D.body || !uiOk) return;
+    var css = D.createElement('style');
+    css.textContent =
+      '#izb{position:fixed;z-index:2147483646;font:12px/1.4 "Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}' +
+      '#izb *{box-sizing:border-box}' +
+      '#izb.tr{top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px))}' +
+      '#izb.tl{top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px))}' +
+      '#izb.br{bottom:calc(6px + env(safe-area-inset-bottom,0px));right:calc(6px + env(safe-area-inset-right,0px))}' +
+      '#izb.bl{bottom:calc(6px + env(safe-area-inset-bottom,0px));left:calc(6px + env(safe-area-inset-left,0px))}' +
+      '#izb button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}' +
+      '#izb .iz-b{width:30px;height:30px;border-radius:8px;background:rgba(20,20,24,.45);border:1px solid rgba(255,255,255,.25);font-size:16px;line-height:28px;text-align:center;padding:0;opacity:.45;transition:opacity .2s}' +
+      '#izb .iz-b:active,#izb.open .iz-b{opacity:1}' +
+      '#izb .iz-p{display:none;position:absolute;width:210px;padding:10px;border-radius:10px;background:rgba(18,18,22,.94);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 18px rgba(0,0,0,.5)}' +
+      '#izb.open .iz-p{display:block}' +
+      '#izb.tr .iz-p,#izb.tl .iz-p{top:36px}#izb.br .iz-p,#izb.bl .iz-p{bottom:36px}' +
+      '#izb.tr .iz-p,#izb.br .iz-p{right:0}#izb.tl .iz-p,#izb.bl .iz-p{left:0}' +
+      '#izb .iz-h{font-size:11px;color:#aab;margin:0 0 5px}' +
+      '#izb .iz-r{display:flex;gap:4px;margin-bottom:9px}' +
+      '#izb .iz-r button{flex:1;padding:8px 0;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13px}' +
+      '#izb .iz-r button.on{background:#e8c13a;color:#111;border-color:#e8c13a;font-weight:700}' +
+      '#izb .iz-r button[disabled]{opacity:.4}' +
+      '#izb .iz-n{font-size:10.5px;color:#9a9aa8;margin:-3px 0 6px}' +
+      '#izb .iz-x{display:block;width:100%;padding:6px 0;border-radius:7px;background:transparent;border:1px solid rgba(255,255,255,.18);font-size:12px;color:#ccd}' +
+      '#izbn{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:2147483645;padding:7px 14px;border-radius:18px;background:rgba(18,18,22,.88);border:1px solid rgba(255,255,255,.25);color:#fff;font:13px/1.3 "Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;pointer-events:none;display:none;white-space:nowrap}';
+    (D.head || DE).appendChild(css);
+
+    ui = D.createElement('div');
+    ui.id = 'izb';
+    ui.className = pos;
+    ui.setAttribute('data-iz-base-ui', '');
+    ui.innerHTML =
+      '<button type="button" class="iz-b" tabindex="-1" aria-label="' + T.set + '">⛶</button>' +
+      '<div class="iz-p">' +
+      (fsOk ? '<div class="iz-h">' + T.scr + '</div><div class="iz-r"><button type="button" tabindex="-1" data-fs="1">' + T.fs + '</button></div>' : '') +
+      (orOk ? '<div class="iz-h">' + T.ori + '</div><div class="iz-r" id="izor"><button type="button" tabindex="-1" data-o="auto">' + T.auto + '</button><button type="button" tabindex="-1" data-o="port">' + T.port + '</button><button type="button" tabindex="-1" data-o="land">' + T.land + '</button></div><div class="iz-n" id="izon"></div>' : '') +
+      '<button type="button" class="iz-x" tabindex="-1" data-close="1">' + T.close + '</button>' +
+      '</div>';
+    D.body.appendChild(ui);
+    btn = ui.querySelector('.iz-b');
+    panel = ui.querySelector('.iz-p');
+
+    banner = D.createElement('div');
+    banner.id = 'izbn';
+    D.body.appendChild(banner);
+
+    // UI 上の操作はゲーム側へ伝えない
+    ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'keydown', 'keyup'].forEach(function (t) {
+      ui.addEventListener(t, function (e) { e.stopPropagation(); });
+    });
+    ui.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t === btn) { ui.classList.toggle('open'); refresh(); }
+      else if (t.getAttribute('data-close')) ui.classList.remove('open');
+      else if (t.getAttribute('data-fs')) { isFs() ? exitFs() : enterFs(); setTimeout(refresh, 250); }
+      else if (t.getAttribute('data-o')) setMode(t.getAttribute('data-o'), true);
+      if (t.blur) t.blur();
+    });
+    refresh();
+  }
+  function setMode(m, fromUser) {
+    mode = m;
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    applyOrient(m, fromUser);
+    refresh();
+    setTimeout(banner_, 400);
+  }
+  function refresh() {
+    if (!ui) return;
+    var fb = ui.querySelector('[data-fs]');
+    if (fb) fb.textContent = isFs() ? T.fsOff : T.fs;
+    var bs = ui.querySelectorAll('[data-o]');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-o') === mode);
+    var on = ui.querySelector('#izon');
+    if (on) on.textContent = mode === 'auto' ? T.nAuto : T.nFix;
+  }
+  function banner_() {
+    if (!banner) return;
+    var land = W.innerWidth > W.innerHeight;
+    var bad = (mode === 'land' && !land) || (mode === 'port' && land);
+    if (bad) {
+      banner.textContent = T.rot(mode);
+      banner.style.display = 'block';
+      clearTimeout(bT);
+      bT = setTimeout(function () { banner.style.display = 'none'; }, 6000);
+    } else banner.style.display = 'none';
+  }
+  function onChange() { refresh(); setTimeout(banner_, 300); }
+  D.addEventListener('fullscreenchange', onChange);
+  D.addEventListener('webkitfullscreenchange', onChange);
+  W.addEventListener('orientationchange', onChange);
+  W.addEventListener('resize', function () { setTimeout(banner_, 300); });
+
+  function init() {
+    build();
+    if (mode !== 'auto') { applyOrient(mode, false); setTimeout(banner_, 600); }
+  }
+  if (D.body) init(); else D.addEventListener('DOMContentLoaded', init);
+
+  W.IZBase = { fullscreen: function (on) { on === false ? exitFs() : enterFs(); }, orientation: setMode, get mode() { return mode; } };
+})();
+</script>
+<!--IZ-GAME-BASE:END-->
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#" id="brand" aria-label="洗脳教育 タイトルへ"><span class="brand-icon" aria-hidden="true">▥</span> NEURAL<span class="brand-light"> / LAB</span></a>
+      <span class="header-caption">COGNITIVE TRAINING SYSTEM</span>
+      <span class="connection"><i></i> 端末接続 <span class="muted">/ LOCAL</span></span>
+    </header>
+    <main id="app"></main>
+    <footer class="footer"><span>NL–03 <span class="muted">/</span> LOGIC CONDITIONING TERMINAL</span><span>あなたの判断で、続行せよ。</span><span class="footer-version">SYS.VER 1.0.0</span></footer>
+  </div>
+<script>
+(function (root) {
+  'use strict';
+  const choices = (texts) => texts.map((text, i) => ({ id: 'ABCD'[i], text }));
+  const f = (id, prompt, texts, answer, explanation, shapes) => ({ id, type: 'filter', prompt, choices: choices(texts).map((c, i) => ({ ...c, ...shapes[i] })), answer: [answer], explanation });
+  const o = (id, subtype, prompt, texts, answer, explanation) => ({ id, type: 'order', subtype, prompt, choices: choices(texts), answer: [answer], explanation });
+  const c = (id, texts, answer, explanation) => ({ id, type: 'conflict', prompt: '同じ時点に、この中で同時に成り立たない2枚を選べ。', choices: choices(texts), answer, explanation });
+  const shape = (color, shape, outline = false, size = 'large') => ({ color, shape, outline, size });
+  const questions = [
+    f('F01', '赤い・丸ではない', ['赤い丸', '赤い三角', '青い三角'], 'B', '赤で、丸ではないのは「赤い三角」。', [shape('red','circle'), shape('red','triangle'), shape('blue','triangle')]),
+    f('F02', '三角・黄色ではない', ['黄色い三角', '青い四角', '緑の三角'], 'C', '「緑の三角」は三角で、黄色ではない。', [shape('yellow','triangle'), shape('blue','square'), shape('green','triangle')]),
+    f('F03', '青い・枠線だけ', ['青い丸の枠線', '青で塗りつぶした丸', '赤い丸の枠線'], 'A', '「青い丸の枠線」は青で、内側に色が塗られていない。', [shape('blue','circle',true), shape('blue','circle'), shape('red','circle',true)]),
+    f('F04', '緑ではない・四角', ['緑の四角', '黄色い四角', '黄色い丸'], 'B', '「黄色い四角」は四角で、緑ではない。', [shape('green','square'), shape('yellow','square'), shape('yellow','circle')]),
+    f('F05', '丸・大', ['小さい丸', '大きな三角', '大きな丸'], 'C', '「大きな丸」は大きさが大で、形は丸。', [shape('white','circle',false,'small'), shape('white','triangle'), shape('white','circle')]),
+    f('F06', '赤または青・三角ではない', ['青い四角', '赤い三角', '黄色い四角'], 'A', '「青い四角」は青で、三角ではない。', [shape('blue','square'), shape('red','triangle'), shape('yellow','square')]),
+    o('O01', 'sequence', '青は赤より前。黄は青より後。赤は黄より前。', ['赤 → 青 → 黄', '青 → 赤 → 黄', '青 → 黄 → 赤', '黄 → 青 → 赤'], 'B', '青が赤より先で、黄は赤より後。青 → 赤 → 黄の順になる。'),
+    o('O02', 'sequence', '「い」が先頭。「ろ」は「は」より後。', ['い → は → ろ', 'い → ろ → は', 'は → い → ろ', 'ろ → い → は'], 'A', '「い」が先頭に立ち、「は」の後に「ろ」が来る。'),
+    o('O03', 'sequence', '緑は最後。白は黒より前。赤は白のすぐ後。', ['白 → 黒 → 赤 → 緑', '赤 → 白 → 黒 → 緑', '白 → 赤 → 黒 → 緑', '黒 → 白 → 赤 → 緑'], 'C', '白と赤がその順で隣り合い、その後に黒と緑が来る。'),
+    o('O04', 'position', '△は○の左。□は○のすぐ右。', ['○　□　△', '△　□　○', '□　△　○', '△　○　□'], 'D', '△が○の左側で、□が○の右隣。'),
+    o('O05', 'position', '☆は一番右。△は□のすぐ左。', ['□　△　☆', '△　□　☆', '△　☆　□', '☆　△　□'], 'B', '△と□がその順で隣り合い、☆が一番右。'),
+    o('O06', 'position', '○は一番左。☆は□のすぐ右。△は□の左。', ['○　△　□　☆', '○　□　△　☆', '△　○　□　☆', '○　△　☆　□'], 'A', '○が左端で、△が□の左、☆が□の右隣。'),
+    c('C01', ['鍵は箱の中にある。', '箱の中には何も入っていない。', '机は木でできている。'], ['A','B'], '鍵が入っていれば、箱の中は空ではない。'),
+    c('C02', ['廊下の照明は点いている。', '端末1の電源は入っている。', '端末1の電源は切れている。'], ['B','C'], '同じ端末の電源について、入っている状態と切れている状態は同時に成り立たない。'),
+    c('C03', ['この棚には本が3冊ある。', '壁に時計がある。', 'この棚には本が1冊もない。'], ['A','C'], '同じ棚の本の冊数が、同時に3冊と0冊になることはない。'),
+    c('C04', ['カードは封筒の外にある。', '封筒は白い。', 'カードは封筒の中に完全に入っている。'], ['A','C'], '同じカードが同時に封筒の内と外にあることはできない。'),
+    c('C05', ['ランプは机の上にある。', '箱は開いている。', '箱は完全に閉じている。'], ['B','C'], '同じ箱の開いている状態と完全に閉じている状態は両立しない。'),
+    c('C06', ['全部で4枚あるカードはすべて赤い。', '4枚のうち1枚は青一色だ。', '4枚とも形は四角い。'], ['A','B'], '青一色の1枚があるなら、全カードが赤いとはいえない。')
+  ];
+  const data = { questions, types: ['filter', 'order', 'conflict'], names: { mixed: '混合訓練', filter: '瞬間仕分け', order: '順序・配置', conflict: '矛盾タップ' } };
+  root.DrillData = data;
+  if (typeof module !== 'undefined') module.exports = data;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  function shuffle(items, random = Math.random) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [result[i], result[j]] = [result[j], result[i]]; }
+    return result;
+  }
+  class DrillEngine {
+    constructor(data, now = () => performance.now(), random = Math.random) { this.data = data; this.now = now; this.random = random; this.state = 'title'; this.answers = []; }
+    start(mode) {
+      if (!['mixed', ...this.data.types].includes(mode)) throw new Error('Unknown mode');
+      this.mode = mode; this.answers = []; this.selected = []; this.score = 0; this.index = 0; this.reason = null;
+      const decks = Object.fromEntries(this.data.types.map(t => [t, shuffle(this.data.questions.filter(q => q.type === t), this.random)]));
+      if (mode === 'mixed') {
+        // A mixed block always includes both sequence and spatial reasoning.
+        const orders = decks.order;
+        const first = orders[0];
+        const opposite = orders.find(q => q.subtype !== first.subtype);
+        const third = orders.find(q => q.id !== first.id && q.id !== opposite.id);
+        this.deck = [...decks.filter.slice(0,3), ...shuffle([first, opposite, third],this.random), ...decks.conflict.slice(0,3)];
+      } else this.deck = decks[mode];
+      this.deck = this.deck.map(q => ({ ...q, choices: shuffle(q.choices, this.random) }));
+      this.deadline = this.now() + 30000; this.state = 'active'; this.changedType = false;
+    }
+    get question() { return this.deck?.[this.index]; }
+    get remaining() { return Math.max(0, this.deadline - this.now()); }
+    tick() { if (['active','feedback'].includes(this.state) && this.now() >= this.deadline) this.finish('timeout'); return this.state; }
+    choose(id) {
+      this.tick();
+      if (this.state !== 'active' || !this.question.choices.some(c => c.id === id)) return false;
+      if (this.question.type === 'conflict') {
+        if (this.selected.includes(id)) this.selected = this.selected.filter(x => x !== id);
+        else if (this.selected.length < 2) this.selected.push(id);
+        return true;
+      }
+      return this.commit([id]);
+    }
+    commit(ids = this.selected) {
+      this.tick();
+      if (this.state !== 'active') return false;
+      const q = this.question;
+      if (ids.length !== q.answer.length || new Set(ids).size !== ids.length || ids.some(id => !q.choices.some(c => c.id === id))) return false;
+      this.state = 'feedback'; // Lock before recording: double clicks cannot score twice.
+      const correct = [...ids].sort().join('|') === [...q.answer].sort().join('|');
+      this.selected = [...ids]; this.score += correct ? 1 : -1;
+      this.answers.push({ question: q, selected: [...ids], correct });
+      this.feedbackUntil = this.now() + 620;
+      return true;
+    }
+    advance() {
+      this.tick();
+      if (this.state !== 'feedback' || this.now() < this.feedbackUntil) return false;
+      if (this.index + 1 === this.deck.length) { this.finish('complete'); return true; }
+      const oldType = this.question.type; this.index++; this.selected = []; this.state = 'active';
+      this.changedType = oldType !== this.question.type;
+      return true;
+    }
+    finish(reason = 'manual') { if (['active','feedback'].includes(this.state)) { this.state = 'results'; this.reason = reason; this.selected = []; } }
+    stats() {
+      const correct = this.answers.filter(a => a.correct).length;
+      return { score: this.score, correct, wrong: this.answers.length - correct, accuracy: this.answers.length ? Math.round(correct / this.answers.length * 100) : null, byType: Object.fromEntries(this.data.types.map(t => [t, { correct: this.answers.filter(a => a.question.type === t && a.correct).length, wrong: this.answers.filter(a => a.question.type === t && !a.correct).length }])) };
+    }
+  }
+  root.DrillEngine = DrillEngine;
+  if (typeof module !== 'undefined') module.exports = { DrillEngine, shuffle };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const { names, types } = DrillData;
+  const engine = new DrillEngine(DrillData);
+  const app = document.getElementById('app');
+  let timer = null;
+  let reviewOpen = false;
+  const pad = n => String(n).padStart(2,'0');
+  const score = n => n > 0 ? `+${n}` : String(n);
+  const esc = s => String(s).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+  const glyphs = { filter:'○ △ □', order:'≡ ≡ ≡', conflict:'[ ≠ ]' };
+  function core() {
+    const lines = Array.from({length:18},(_,i) => { const y = 104 + i * 9; const w = Math.sqrt(Math.max(0,76**2-(y-180)**2)); return `<ellipse cx="230" cy="${y}" rx="${w}" ry="${w*.19}" fill="none" stroke="#a8ed65" stroke-width=".7" opacity=".6"/>`; }).join('');
+    return `<div class="core-panel" aria-hidden="true"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><span class="core-tag top">NEURAL INTERFACE<br>LOGIC / CORE_03</span><span class="core-tag top-right">SYSTEM READY<br>● STANDBY</span>
+    <svg class="core-svg" viewBox="0 0 460 360"><defs><radialGradient id="coreGlow"><stop stop-color="#b4ff56" stop-opacity=".13"/><stop offset="1" stop-color="#b4ff56" stop-opacity="0"/></radialGradient></defs><circle cx="230" cy="180" r="154" fill="url(#coreGlow)"/><g stroke="#506f38" fill="none" stroke-width=".7"><path d="M230 22V62M230 298v40M72 180h40M348 180h40"/><circle cx="230" cy="180" r="133" stroke-dasharray="2 7"/><circle cx="230" cy="180" r="115"/><ellipse cx="230" cy="180" rx="154" ry="52" transform="rotate(-31 230 180)"/><ellipse cx="230" cy="180" rx="154" ry="52" transform="rotate(31 230 180)"/></g><g class="orbit"><circle cx="230" cy="180" r="141" fill="none" stroke="#b4ff56" stroke-width="2" stroke-dasharray="50 240 90 500"/><circle cx="371" cy="180" r="3" fill="#b4ff56"/></g><g class="orbit orbit-reverse" stroke="#87bc51" fill="none"><circle cx="230" cy="180" r="101" stroke-dasharray="28 290"/><path d="M230 74v12M230 274v12M124 180h12M324 180h12"/></g><g class="breath">${lines}<g fill="none" stroke="#b4ff56" stroke-width=".9"><ellipse cx="230" cy="180" rx="76" ry="76"/><ellipse cx="230" cy="180" rx="50" ry="76"/><ellipse cx="230" cy="180" rx="22" ry="76"/><path d="M154 180h152M230 104v152"/></g></g><g font-family="monospace" font-size="8" fill="#93ac7a"><text x="33" y="166">INPUT</text><text x="380" y="198">OUTPUT</text><text x="211" y="326">30.000</text></g><path d="M78 172h36M345 188h35" stroke="#8baa65" stroke-width=".7"/><rect x="226" y="176" width="8" height="8" fill="#c3ff7a"/><circle cx="230" cy="180" r="13" stroke="#c3ff7a" fill="none" stroke-width=".5"/></svg><span class="core-tag bottom">SIGNAL ▰▰▰▰▰▰▱▱<br>LATENCY &lt; 1ms</span><span class="core-tag bottom-right">判断回路 / 接続待機</span></div>`;
+  }
+  function home(focus = false) {
+    clearInterval(timer); timer = null; engine.state = 'title';
+    app.innerHTML = `<section class="home-hero"><div class="hero-copy"><div class="eyebrow">REWIRE YOUR LOGIC.</div><p class="title-meta">思考訓練プロトコル / 30 SEC.</p><h1>洗脳教育</h1><p class="subtitle">論理判断ドリル</p><span class="development-badge">ゆっくり開発中</span><p class="hero-description">迷いを切り離せ。条件だけを見ろ。<br><strong>3つの判断回路を、30秒で起動する。</strong></p><div class="hero-bottom"><button class="primary" data-start="mixed"><span class="play" aria-hidden="true">▶</span>混合訓練を開始</button><div class="hero-note"><b>30 SEC / MAX 9 TRIALS</b><br>3つのモジュールを連続実行</div></div></div>${core()}</section>
+    <div class="system-strip"><span class="strip-log"><span class="terminal">&gt;_</span> 端末接続完了<span class="log-extra"> / 判定を開始してください</span></span><div class="strip-metrics"><span><b>18</b> QUESTIONS</span><span><b>03</b> MODULES</span></div></div>
+    <section class="modules" aria-labelledby="modules-heading"><h2 class="section-label" id="modules-heading"><span>SELECT TRAINING MODULE</span><span>単独訓練 / 各6問</span></h2><div class="module-grid">${types.map((t,i)=>`<button class="module-card" data-start="${t}"><div class="module-top"><span>MODULE / ${pad(i+1)}</span><span class="module-glyph" aria-hidden="true">${glyphs[t]}</span></div><h2>${names[t]}</h2><p>${{filter:'条件をすべて満たす、ただ1枚を選別せよ。',order:'散らばる条件から、正しい並びを復元せよ。',conflict:'記録に潜む、両立しない2枚を特定せよ。'}[t]}</p><div class="module-bottom"><span>30 SEC · 6 TRIALS</span><b>単独で開始 ＋</b></div></button>`).join('')}</div></section>
+    <details class="help"><summary>操作・採点について</summary><div class="help-content"><p>正解 +1 ／ 誤答 −1。30秒、または混合9問・単独6問で「訓練区切り」。得点はマイナスにもなります。未確定の回答は採点されません。</p><p>数字キー <span class="key">1</span> 〜 <span class="key">4</span> またはタップで選択。矛盾タップは2枚を選んで <span class="key">Enter</span> で確定。同じカードを押すと解除できます。TabとEnterでも操作できます。</p><p>混合訓練は瞬間仕分け → 順序・配置 → 矛盾タップを3問ずつ実行。訓練終了後に選択と根拠を確認できます。</p></div></details>`;
+    if(focus) app.querySelector('[data-start]').focus();
+  }
+  function start(mode) {
+    clearInterval(timer); reviewOpen = false; engine.start(mode); renderQuestion();
+    timer = setInterval(frame, 40);
+  }
+  function shapeSvg(c) {
+    const colors = {red:'#ff646b',blue:'#6daaff',yellow:'#ffda6c',green:'#61ef8e',white:'#d7e8cb'};
+    const fill = c.outline ? 'none' : colors[c.color];
+    const body = c.shape === 'circle' ? '<circle cx="40" cy="40" r="29"/>' : c.shape === 'triangle' ? '<path d="M40 9 73 67H7Z" stroke-linejoin="round"/>' : '<rect x="12" y="12" width="56" height="56"/>';
+    return `<div class="shape-stage ${c.size}" aria-hidden="true"><svg viewBox="0 0 80 80" fill="${fill}" stroke="${colors[c.color]}" stroke-width="3">${body}</svg></div>`;
+  }
+  function feedback() {
+    if(engine.state === 'feedback') {
+      const answer = engine.answers.at(-1);
+      return `<div class="feedback-line ${answer.correct?'good':'bad'}" role="status"><span class="feedback-code">${answer.correct?'MATCH':'MISMATCH'}</span><span>${answer.correct?'一致。 +1':'不一致。 −1'} <span class="muted">判定を記録しました。</span></span></div>`;
+    }
+    if(engine.changedType) return `<div class="feedback-line update" role="status"><span class="feedback-code">UPDATE</span><span>指示更新。判定を続行してください ／ ${names[engine.question.type]}</span></div>`;
+    return `<div class="feedback-line" role="status"><span class="feedback-code">AWAITING INPUT</span><span>${engine.question.type === 'conflict'?'2枚を選択し、確定してください。':'条件を照合。判定を続行してください。'}</span></div>`;
+  }
+  function renderQuestion(restoreId) {
+    const q = engine.question; const conflict = q.type === 'conflict'; const locked = engine.state !== 'active'; const last = engine.answers.at(-1);
+    app.innerHTML = `<section class="session"><div class="session-top"><span class="session-mode">TRAINING SESSION / ${names[engine.mode]}</span><button class="secondary" data-action="end">終了</button></div><div class="dashboard"><div class="dash-type"><div class="micro-label">ACTIVE MODULE / ${pad(types.indexOf(q.type)+1)}</div><h1 id="question-heading" tabindex="-1">${names[q.type]}</h1></div><div class="dash-stat"><div class="micro-label">TIME REMAINING</div><div class="dash-value" id="clock">30<small>SEC</small></div></div><div class="dash-stat"><div class="micro-label">SCORE</div><div class="dash-value">${score(engine.score)}</div></div></div><div class="time-track" aria-hidden="true"><span id="time-fill"></span></div>
+    <div class="question-area"><div class="question-meta"><span>TRIAL ${pad(engine.index+1)} / ${pad(engine.deck.length)} <span class="muted">[ ${q.id} ]</span></span><span class="instruction">${conflict?'記録3枚から、2枚を選んで確定':q.type==='filter'?'カード3枚から、1枚を選択':'候補4つから、1つを選択'}</span></div><h2 class="question-title">${esc(q.prompt)}</h2><p class="question-sub">${conflict?'記録はすべて、同じ時点の情報として扱う。':q.type==='filter'?'条件をすべて満たすカードを選べ。':q.subtype==='position'?'左から右に読む。「すぐ右」「すぐ左」は隣り合う位置を示す。':'先頭から末尾の順に読む。「すぐ後」は隣り合う位置を示す。'}</p>
+    <div class="choices ${q.type}">${q.choices.map((c,i)=>{const selected = engine.selected.includes(c.id); const resultClass = locked && selected ? (last.correct?'correct':'incorrect') : selected?'selected':'';return `<button class="choice ${resultClass}" data-choice="${c.id}" ${conflict?`aria-pressed="${selected}"`:''} ${locked?'disabled':''}><span class="choice-index">${i+1}</span><span class="choice-mark" aria-hidden="true">${selected?(locked?(last.correct?'✓':'×'):'✓'):''}</span>${q.type==='filter'?shapeSvg(c):''}<span class="choice-label">${esc(c.text)}</span><span class="visually-hidden">${locked && selected?(last.correct?' 一致':' 不一致'):''}</span></button>`;}).join('')}</div></div>
+    <div class="answer-bar"><div class="answer-hint">${conflict?`選択 ${engine.selected.length} / 2 枚<br>同じカードで解除 / Enterで確定`:'数字キー '+(q.type==='filter'?'1〜3':'1〜4')+' / タップで即確定'} </div>${conflict?`<button class="primary confirm" data-action="confirm" ${engine.selected.length!==2 || locked?'disabled':''}>2枚を確定 <span class="key">↵</span></button>`:'<span class="micro-label">LOGIC OVER INSTINCT.</span>'}</div>${feedback()}<div class="session-progress" aria-label="${engine.answers.length}問回答済み / ${engine.deck.length}問">${engine.deck.map((_,i)=>`<span class="${i < engine.answers.length?(engine.answers[i].correct?'done':'wrong'):i===engine.index?'current':''}"></span>`).join('')}</div></section>`;
+    updateClock();
+    if(restoreId) app.querySelector(`[data-choice="${restoreId}"]`)?.focus({preventScroll:true});
+  }
+  function updateClock() {
+    const clock = document.getElementById('clock'); if(!clock) return;
+    const remaining = engine.remaining;
+    clock.innerHTML = `${(remaining/1000).toFixed(1)}<small>SEC</small>`;
+    clock.classList.toggle('urgent',remaining<6000);
+    document.getElementById('time-fill').style.width = `${remaining / 300}%`;
+  }
+  function frame() {
+    engine.tick();
+    if(engine.state === 'results') { renderResults(); return; }
+    if(engine.advance()) { if(engine.state==='results') renderResults(); else {renderQuestion();app.querySelector('#question-heading').focus({preventScroll:true});} }
+    else updateClock();
+  }
+  function choose(id, fromKeyboard = false) {
+    const oldState = engine.state; const accepted = engine.choose(id);
+    if(engine.state === 'results') renderResults();
+    else if(accepted) renderQuestion(fromKeyboard && engine.state === 'active'?id:undefined);
+    else if(oldState !== engine.state) frame();
+  }
+  function confirm() { if(engine.commit()) renderQuestion(); else if(engine.state==='results') renderResults(); }
+  function renderResults() {
+    clearInterval(timer); timer = null;
+    const s = engine.stats();
+    app.innerHTML = `<section class="results"><div class="eyebrow">SESSION COMPLETE / ${names[engine.mode]}</div><div class="results-heading"><div><h1 tabindex="-1" id="result-heading">訓練区切り</h1><p class="result-note">${{complete:'規定の判定を完了しました。',timeout:'制限時間に達しました。',manual:'訓練を終了しました。'}[engine.reason]} ${engine.answers.length}問の判定を記録。</p></div><div class="result-seal" aria-hidden="true">RECORDED</div></div><div class="scoreboard"><div class="score-cell"><div class="micro-label">TOTAL SCORE / 得点</div><div class="score-num">${score(s.score)}</div></div><div class="score-cell"><div class="micro-label">CORRECT / 正解</div><div class="score-num">${s.correct}<small>問</small></div></div><div class="score-cell"><div class="micro-label">ERROR / 誤答</div><div class="score-num">${s.wrong}<small>問</small></div></div><div class="score-cell"><div class="micro-label">ACCURACY / 正答率</div><div class="score-num">${s.accuracy===null?'—':`${s.accuracy}<small>%</small>`}</div></div></div><table class="type-stats"><thead><tr><th scope="col">訓練モジュール</th><th scope="col">一致 / 正解</th><th scope="col">不一致 / 誤答</th></tr></thead><tbody>${types.map(t=>`<tr><td>${names[t]}</td><td>${s.byType[t].correct}</td><td>${s.byType[t].wrong}</td></tr>`).join('')}</tbody></table><div class="result-actions"><button class="primary" data-action="retry"><span class="play" aria-hidden="true">▶</span>再訓練</button><button class="secondary" data-action="review" aria-expanded="${reviewOpen}" aria-controls="review">${reviewOpen?'解答を閉じる':'解答を確認'}</button><button class="text-button" data-action="home">タイトルへ</button></div><div id="review" ${reviewOpen?'':'hidden'}>${reviewMarkup()}</div></section>`;
+    app.querySelector('#result-heading').focus({preventScroll:true});
+  }
+  function reviewMarkup() {
+    if(!engine.answers.length) return '<div class="review"><p class="empty-review">確定した解答はありません。未確定の回答は集計に含まれません。</p></div>';
+    const texts = (q, ids) => ids.map(id=>q.choices.find(c=>c.id===id).text).map(esc).join(' ＋ ');
+    return `<section class="review"><h2>判定記録・解説</h2>${engine.answers.map((a,i)=>`<details class="review-item" open><summary><span class="review-state ${a.correct?'good-text':'bad-text'}">${a.correct?'✓ 一致':'× 不一致'}</span>${pad(i+1)} / ${names[a.question.type]} / ${a.question.id}</summary><div class="review-body"><p>${esc(a.question.prompt)}</p><p><span class="review-label">あなたの選択</span>${texts(a.question,a.selected)}</p><p><span class="review-label">正解</span>${texts(a.question,a.question.answer)}</p><p class="review-explanation"><span class="review-label">根拠</span>${esc(a.question.explanation)}</p></div></details>`).join('')}</section>`;
+  }
+  app.addEventListener('click', e => {
+    const button = e.target.closest('button'); if(!button || button.disabled) return;
+    if(button.dataset.start) {start(button.dataset.start);return;}
+    if(button.dataset.choice) {choose(button.dataset.choice, e.detail===0);return;}
+    switch(button.dataset.action) {
+      case 'confirm': confirm();break;
+      case 'end': engine.finish('manual');renderResults();break;
+      case 'retry': start(engine.mode);break;
+      case 'home': home(true);break;
+      case 'review': reviewOpen=!reviewOpen;document.getElementById('review').hidden=!reviewOpen;button.setAttribute('aria-expanded',String(reviewOpen));button.textContent=reviewOpen?'解答を閉じる':'解答を確認';break;
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.repeat) { if(['active','feedback'].includes(engine.state) && (e.key==='Enter' || /^[1-4]$/.test(e.key))) e.preventDefault(); return; }
+    if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || engine.state !== 'active') return;
+    const index = Number(e.key)-1;
+    if(/^[1-4]$/.test(e.key) && engine.question.choices[index]) {e.preventDefault();choose(engine.question.choices[index].id,true);}
+    else if(e.key==='Enter' && engine.question.type==='conflict' && !e.target.closest('button,a,summary')) {e.preventDefault();confirm();}
+    else if(e.key==='Enter' && engine.question.type==='conflict' && e.target.closest('[data-choice]') && engine.selected.length===2) {e.preventDefault();confirm();}
+  });
+  document.getElementById('brand').addEventListener('click',e=>{e.preventDefault();if(['active','feedback'].includes(engine.state)){engine.finish('manual');renderResults();}else home(true);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && ['active','feedback'].includes(engine.state))frame();});
+  home();
+})();
+
+</script>
+</body>
+</html>
