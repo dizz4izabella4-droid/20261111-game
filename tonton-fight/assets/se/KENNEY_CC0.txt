@@ -1,0 +1,3 @@
+打撃以外の効果音（swing0〜2・block0〜1・grab・tech・land・fall・crush・gong・decide・cancel・cursor・tick・beep・stamp の _1・_2）は、
+Kenney（www.kenney.nl）の Impact Sounds・Interface Sounds・RPG Audio を切り詰め・重ね・音量をそろえて作ったものです。
+ライセンス：Creative Commons Zero（CC0）。作り方は crime-fight/s/_src/tools/make_se_kit.py（素材のzipを展開したフォルダを渡す）。

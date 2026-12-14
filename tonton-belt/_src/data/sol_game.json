@@ -1,0 +1,2939 @@
+{
+ "schema_version": "1.0",
+ "subject": {
+  "game": "GUILTY GEAR -STRIVE-",
+  "character_id": "SO",
+  "character_name": "Sol Badguy"
+ },
+ "versions": {
+  "target_game_patch": "2.03",
+  "target_battle_version": "5.03",
+  "source_snapshot_date_jst": "2026-12-05",
+  "frame_data_status": "community_2.x_checked_against_patch_notes_no_runtime_measurement"
+ },
+ "conventions": {
+  "primary_key": "moves object keys are canonical move IDs; all move_id references resolve here",
+  "null": "unknown, not published, or not applicable; never interpret as zero, false, empty collision boxes or unlimited duration",
+  "frame_index_base": 1,
+  "startup_includes_first_active_frame": true,
+  "range_ends_inclusive": true,
+  "simple_total_f_formula": "startup_f - 1 + active_f + recovery_f; only uninterrupted single attacks with fixed durations",
+  "positive_advantage": "attacker_can_act_first",
+  "directions": {
+   "2": "down",
+   "4": "back",
+   "6": "forward",
+   "8": "up"
+  },
+  "abbreviations": {
+   "IAD": "instant_air_dash",
+   "IAS": "instant_air_special",
+   "KD": "knockdown",
+   "HKD": "hard_knockdown",
+   "FD": "Faultless Defense"
+  },
+  "numeric_variants": "Preserved with per-move condition when known. as_listed retains every unresolved timing or numeric qualifier.",
+  "hitbox_coordinates_are_missing": true,
+  "stats_direction": "Sol wins divided by Sol games against the named opponent; mirror included; not a causal or theoretical matchup estimate",
+  "risc_migration": {
+   "old_field": "proration_as_listed",
+   "new_field": "risc.gain",
+   "initial_or_forced_proration_field": "proration.percent"
+  }
+ },
+ "movement": {
+  "defense": {
+   "value": -16,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "Dustloop独自の防御表記。被ダメージ-16%としては扱わない。"
+  },
+  "guts": {
+   "value": 2,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "低体力時の耐久に関わる。"
+  },
+  "risc_gain_modifier": {
+   "value": 32.0,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "公開表の値。技ごとのRISC Gainとは別。"
+  },
+  "prejump": {
+   "value": 4,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "フレーム。"
+  },
+  "backdash_total": {
+   "value": 20,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "フレーム。"
+  },
+  "backdash_invuln": {
+   "value": {
+    "start_f": 1,
+    "end_f": 5
+   },
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "無敵。"
+  },
+  "backdash_airborne": {
+   "value": {
+    "start_f": 1,
+    "end_f": 15
+   },
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "空中状態。"
+  },
+  "movement_tension_gain": {
+   "value": 10,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の値。"
+  },
+  "jump_duration": {
+   "value": 43,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "フレーム。"
+  },
+  "high_jump_duration": {
+   "value": 53,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "フレーム。"
+  },
+  "jump_height": {
+   "value": 340.1,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の距離単位。"
+  },
+  "high_jump_height": {
+   "value": 524.4,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の距離単位。"
+  },
+  "pre_instant_air_dash": {
+   "value": {
+    "normal_jump_f": 8,
+    "high_jump_f": 7
+   },
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表のフレーム表記。"
+  },
+  "air_dash_duration": {
+   "value": "18/24",
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の定義を維持。"
+  },
+  "air_backdash_duration": {
+   "value": "6/11",
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の定義を維持。"
+  },
+  "air_dash_distance": {
+   "value": 735.625,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の距離単位。"
+  },
+  "air_backdash_distance": {
+   "value": 228.367,
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の距離単位。"
+  },
+  "jumping_tension_gain": {
+   "value": "4×19 [high jump: 4×23]",
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の表記。"
+  },
+  "air_dash_tension_gain": {
+   "value": "5×24",
+   "source_id": "dustloop_frame_data",
+   "notes_ja": "原表の表記。"
+  },
+  "hurtbox_class": {
+   "value": "standard",
+   "source_id": "release_2.00",
+   "notes_ja": "公式2.00。ダメージ中・ガード中などの標準サイズ分類。"
+  }
+ },
+ "moves": {
+  "5P": {
+   "name_ja": "立ちP",
+   "name_en": "5P",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 5,
+    "active_f": 5,
+    "recovery_f": 9
+   },
+   "advantage": {
+    "on_block": -2,
+    "on_hit": 1
+   },
+   "damage": 28,
+   "attack_level": 1,
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 800,
+    "loss": 1500
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "5P",
+     "2P",
+     "6P",
+     "6S",
+     "6H"
+    ],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "5P",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "公式2.00で発生4→5F。"
+  },
+  "5K": {
+   "name_ja": "立ちK",
+   "name_en": "5K",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 5,
+    "active_f": {
+     "hits": [
+      1,
+      3
+     ],
+     "as_listed": "1, 3"
+    },
+    "recovery_f": 25
+   },
+   "advantage": {
+    "on_block": -14,
+    "on_hit": -11
+   },
+   "damage": {
+    "hits": [
+     14,
+     28
+    ],
+    "as_listed": "14, 28"
+   },
+   "attack_level": {
+    "hits": [
+     0,
+     2
+    ],
+    "as_listed": "0, 2"
+   },
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "hits": [
+      200,
+      500
+     ],
+     "as_listed": "200, 500"
+    },
+    "loss": 1500
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "6P",
+     "6S",
+     "6H",
+     "5D",
+     "2D"
+    ],
+    "types": [
+     "jump",
+     "forward_dash",
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "5K",
+    "note_ja": "5Fと6〜8Fの二段の図",
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "5F目が第1段、6〜8Fが第2段。主に段別に判定が変化。",
+   "properties": {
+    "active_segments": [
+     {
+      "start_f": 5,
+      "end_f": 5,
+      "hit": 1
+     },
+     {
+      "start_f": 6,
+      "end_f": 8,
+      "hit": 2
+     }
+    ]
+   }
+  },
+  "c.S": {
+   "name_ja": "近距離立ちS",
+   "name_en": "c.S",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 7,
+    "active_f": 6,
+    "recovery_f": 10
+   },
+   "advantage": {
+    "on_block": 3,
+    "on_hit": 13
+   },
+   "damage": 44,
+   "attack_level": 4,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 100,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1700,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "6P",
+     "f.S",
+     "2S",
+     "6S",
+     "5H",
+     "2H",
+     "6H",
+     "5D",
+     "2D"
+    ],
+    "types": [
+     "jump",
+     "forward_dash",
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "c.S",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "上側の一部は被コンボ中・ガード中の相手向け追撃判定。",
+   "properties": {
+    "upper_region_requires_target_hitstun_or_blockstun": true,
+    "repeated_close_slash_gap_f": 5
+   }
+  },
+  "f.S": {
+   "name_ja": "遠距離立ちS",
+   "name_en": "f.S",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 10,
+    "active_f": 2,
+    "recovery_f": 13
+   },
+   "advantage": {
+    "on_block": 2,
+    "on_hit": 5
+   },
+   "damage": 29,
+   "attack_level": 3,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1400,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "5H",
+     "2H"
+    ],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "f.S",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "5H": {
+   "name_ja": "立ちHS",
+   "name_en": "5H",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 11,
+    "active_f": 4,
+    "recovery_f": 20
+   },
+   "advantage": {
+    "on_block": -5,
+    "on_hit": -2
+   },
+   "damage": 52,
+   "attack_level": 4,
+   "counter_hit_category": "Large",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1700,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "5H",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "2P": {
+   "name_ja": "しゃがみP",
+   "name_en": "2P",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 5,
+    "active_f": 4,
+    "recovery_f": 8
+   },
+   "advantage": {
+    "on_block": -2,
+    "on_hit": 1
+   },
+   "damage": 22,
+   "attack_level": 0,
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 1500
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "5P",
+     "2P",
+     "6P",
+     "6S",
+     "6H"
+    ],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "2P",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "2K": {
+   "name_ja": "しゃがみK",
+   "name_en": "2K",
+   "category": "normal",
+   "guard": "crouching",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 3,
+    "recovery_f": 11
+   },
+   "advantage": {
+    "on_block": -2,
+    "on_hit": 1
+   },
+   "damage": 28,
+   "attack_level": 1,
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 70,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 600,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "6P",
+     "6S",
+     "6H",
+     "5D",
+     "2D"
+    ],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "2K",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "公式2.00で発生5→6F。"
+  },
+  "2S": {
+   "name_ja": "しゃがみS",
+   "name_en": "2S",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 10,
+    "active_f": 6,
+    "recovery_f": 15
+   },
+   "advantage": {
+    "on_block": -7,
+    "on_hit": -4
+   },
+   "damage": 34,
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1100,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "5H",
+     "2H"
+    ],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "2S",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "2H": {
+   "name_ja": "しゃがみHS",
+   "name_en": "2H",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 11,
+    "active_f": 5,
+    "recovery_f": 31
+   },
+   "advantage": {
+    "on_block": -17,
+    "on_hit": -2
+   },
+   "damage": 46,
+   "attack_level": 4,
+   "counter_hit_category": "Large",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1700,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "2H",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "j.P": {
+   "name_ja": "ジャンプP",
+   "name_en": "j.P",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 3,
+    "recovery_f": 8
+   },
+   "advantage": {
+    "on_block": {
+     "frames": {
+      "min": 4,
+      "max": 6,
+      "as_listed": "+4~+6"
+     },
+     "condition": "instant_air_dash_triple_jp",
+     "as_listed": "+4~+6 (IAD j.PPP)"
+    },
+    "on_hit": {
+     "frames": {
+      "min": 7,
+      "max": 9,
+      "as_listed": "+7~+9"
+     },
+     "condition": "instant_air_dash_triple_jp",
+     "as_listed": "+7~+9 (IAD j.PPP)"
+    }
+   },
+   "damage": 24,
+   "attack_level": 0,
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 375,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "j.P"
+    ],
+    "types": [
+     "special"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "j.P",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "IAD j.PPPの硬直差。公式2.00で発生5→6F。"
+  },
+  "j.K": {
+   "name_ja": "ジャンプK",
+   "name_en": "j.K",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 3,
+    "recovery_f": 20
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": null
+   },
+   "damage": 30,
+   "attack_level": 1,
+   "counter_hit_category": "Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 600,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "j.D"
+    ],
+    "types": [
+     "jump",
+     "forward_air_dash",
+     "special"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "j.K",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 6,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "j.S": {
+   "name_ja": "ジャンプS",
+   "name_en": "j.S",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 10,
+    "active_f": 3,
+    "recovery_f": 23
+   },
+   "advantage": {
+    "on_block": {
+     "frames": 2,
+     "condition": "instant_air_dash",
+     "as_listed": "+2 (IAD)"
+    },
+    "on_hit": {
+     "frames": 5,
+     "condition": "instant_air_dash",
+     "as_listed": "+5 (IAD)"
+    }
+   },
+   "damage": 36,
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 825,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "j.H",
+     "j.D"
+    ],
+    "types": [
+     "jump",
+     "forward_air_dash",
+     "special"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "j.S",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "j.H": {
+   "name_ja": "ジャンプHS",
+   "name_en": "j.H",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 11,
+    "active_f": {
+     "hits": [
+      4,
+      8
+     ],
+     "as_listed": "4, 8"
+    },
+    "recovery_f": 0
+   },
+   "advantage": {
+    "on_block": {
+     "frames": 7,
+     "condition": "instant_air_dash",
+     "as_listed": "+7 (IAD)"
+    },
+    "on_hit": {
+     "frames": 10,
+     "condition": "instant_air_dash",
+     "as_listed": "+10 (IAD)"
+    }
+   },
+   "damage": {
+    "per_hit": 24,
+    "count": 2,
+    "as_listed": "24×2"
+   },
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "per_hit": 375,
+     "count": 2,
+     "as_listed": "375×2"
+    },
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [
+     "j.D"
+    ],
+    "types": [
+     "jump",
+     "forward_air_dash",
+     "special"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "j.H",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "j.D": {
+   "name_ja": "ジャンプD",
+   "name_en": "j.D",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 9,
+    "active_f": 3,
+    "recovery_f": 17
+   },
+   "advantage": {
+    "on_block": {
+     "frames": 4,
+     "condition": "instant_air_dash",
+     "as_listed": "+4 (IAD)"
+    },
+    "on_hit": {
+     "frames": 37,
+     "knockdown": "knockdown",
+     "condition": "instant_air_dash",
+     "as_listed": "KD +37 (IAD)"
+    }
+   },
+   "damage": 45,
+   "attack_level": 3,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1050,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "jump",
+     "forward_air_dash",
+     "special"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "j.D",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "6P": {
+   "name_ja": "前P",
+   "name_en": "6P",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 9,
+    "active_f": 5,
+    "recovery_f": 22
+   },
+   "advantage": {
+    "on_block": -13,
+    "on_hit": -10
+   },
+   "damage": 36,
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1100,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 1,
+     "end_f": 3,
+     "end_event": null,
+     "states": [
+      "below_crouching_hurtbox"
+     ]
+    },
+    {
+     "start_f": 4,
+     "end_f": 13,
+     "end_event": null,
+     "states": [
+      "low_profile"
+     ]
+    }
+   ],
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "6P",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "公式2.00で上のやられ判定が最小になるタイミングを3→4Fへ。"
+  },
+  "6S": {
+   "name_ja": "前S",
+   "name_en": "6S",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 15,
+    "active_f": 6,
+    "recovery_f": 24
+   },
+   "advantage": {
+    "on_block": -13,
+    "on_hit": -10
+   },
+   "damage": 45,
+   "attack_level": 3,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1400,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "6S",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "properties": {
+    "kara_cancel_to_special": true
+   }
+  },
+  "6H": {
+   "name_ja": "前HS",
+   "name_en": "6H",
+   "category": "normal",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 9,
+    "active_f": 3,
+    "recovery_f": 43
+   },
+   "advantage": {
+    "on_block": -27,
+    "on_hit": {
+     "frames": 9,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +9"
+    }
+   },
+   "damage": 60,
+   "attack_level": 4,
+   "counter_hit_category": "Large",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1700,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "6H",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "2D": {
+   "name_ja": "足払い",
+   "name_en": "2D",
+   "category": "normal",
+   "guard": "crouching",
+   "frame": {
+    "startup_f": 10,
+    "active_f": 3,
+    "recovery_f": 18
+   },
+   "advantage": {
+    "on_block": -4,
+    "on_hit": {
+     "frames": 49,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +49"
+    }
+   },
+   "damage": 36,
+   "attack_level": 3,
+   "counter_hit_category": "Large",
+   "proration": {
+    "percent": 90,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1100,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 5,
+     "end_f": 24,
+     "end_event": null,
+     "states": [
+      "low_profile"
+     ]
+    },
+    {
+     "start_f": 25,
+     "end_f": 27,
+     "end_event": null,
+     "states": [
+      "below_crouching_hurtbox"
+     ]
+    }
+   ],
+   "cancels": {
+    "gatling_to": [],
+    "types": [
+     "special",
+     "overdrive"
+    ],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "2D",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "5D": {
+   "name_ja": "ダストアタック",
+   "name_en": "5D",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 20,
+    "active_f": 3,
+    "recovery_f": 26
+   },
+   "advantage": {
+    "on_block": -15,
+    "on_hit": 0
+   },
+   "damage": 50,
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 825,
+    "loss": {
+     "base": 3000,
+     "variant": {
+      "condition": "unresolved_source_condition",
+      "value": 1000
+     },
+     "as_listed": "3000 [1000]"
+    }
+   },
+   "states_by_frame": null,
+   "cancels": {
+    "gatling_to": [],
+    "types": [],
+    "exact_windows_f": null
+   },
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "5D",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "5[D]": {
+   "name_ja": "溜めダストアタック",
+   "name_en": "5[D]",
+   "category": "normal",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 28,
+    "active_f": 3,
+    "recovery_f": 26
+   },
+   "advantage": {
+    "on_block": -10,
+    "on_hit": {
+     "frames": 36,
+     "knockdown": "knockdown",
+     "as_listed": "KD +36"
+    }
+   },
+   "damage": 62,
+   "attack_level": 2,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 100,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1275,
+    "loss": {
+     "base": 1500,
+     "variant": {
+      "condition": "unresolved_source_condition",
+      "value": 1000
+     },
+     "as_listed": "1500 [1000]"
+    }
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "5[D]",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "236P": {
+   "name_ja": "ガンフレイム",
+   "name_en": "Gun Flame",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 16,
+    "active_f": {
+     "pillars": [
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "as_listed": "6, 6, 6, 6, 6"
+    },
+    "recovery_f": {
+     "total_move_f": 54,
+     "as_listed": "Total 54"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -12,
+     "condition": "point_blank"
+    },
+    "on_hit": {
+     "frames": 35,
+     "knockdown": "knockdown",
+     "as_listed": "KD +35"
+    }
+   },
+   "damage": {
+    "pillars": [
+     40,
+     35,
+     30,
+     25,
+     20
+    ],
+    "as_listed": "40→35→30→25→20"
+   },
+   "attack_level": 2,
+   "counter_hit_category": "Very Small",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 2000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Gun Flame",
+    "note_ja": "初段発生時と飛び道具の届く範囲の図",
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "ガード-12Fは密着。奥の火柱では距離・接触時点で変化する。ダメージの矢印は火柱ごとの値であり、5ヒットの合計を意味しない。",
+   "properties": {
+    "projectile_pillar_count": 5,
+    "damage_sequence_semantics": "depends_on_pillar_that_connects",
+    "frame_advantage_depends_on_contact": true
+   }
+  },
+  "214P": {
+   "name_ja": "ガンフレイムフェイント",
+   "name_en": "Gun Flame (Feint)",
+   "category": "special",
+   "guard": null,
+   "frame": {
+    "startup_f": null,
+    "active_f": null,
+    "recovery_f": {
+     "total_move_f": 25,
+     "as_listed": "Total 25"
+    }
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": null
+   },
+   "damage": null,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": null,
+   "risc": {
+    "gain": null,
+    "loss": null
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Gun Flame (Feint)",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 1,
+     "text_disagreement_fields": []
+    }
+   },
+   "properties": {
+    "advances_partway_through_move": true
+   }
+  },
+  "623S": {
+   "name_ja": "Sヴォルカニックヴァイパー",
+   "name_en": "S Volcanic Viper",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 9,
+    "active_f": 14,
+    "recovery_f": 40
+   },
+   "advantage": {
+    "on_block": -40,
+    "on_hit": {
+     "frames": 5,
+     "knockdown": "knockdown",
+     "as_listed": "KD +5"
+    }
+   },
+   "damage": 40,
+   "attack_level": 2,
+   "counter_hit_category": "None",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1100,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 1,
+     "end_f": 11,
+     "end_event": null,
+     "states": [
+      "full_invulnerability"
+     ]
+    },
+    {
+     "start_f": 12,
+     "end_f": 40,
+     "end_event": null,
+     "states": [
+      "airborne"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "S Volcanic Viper",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "ガード-40F、着地硬直22Fは公式2.00。表の硬直40Fと着地硬直22Fは同義ではない。RC不可。",
+   "properties": {
+    "landing_recovery_f_official": 22,
+    "roman_cancel_allowed": false
+   }
+  },
+  "623H": {
+   "name_ja": "HSヴォルカニックヴァイパー",
+   "name_en": "H Volcanic Viper",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 14,
+    "active_f": {
+     "hits": [
+      5,
+      11
+     ],
+     "as_listed": "5, 11"
+    },
+    "recovery_f": 29
+   },
+   "advantage": {
+    "on_block": -31,
+    "on_hit": {
+     "frames": 31,
+     "knockdown": "knockdown",
+     "as_listed": "KD +31"
+    }
+   },
+   "damage": {
+    "hits": [
+     35,
+     50
+    ],
+    "as_listed": "35, 50"
+   },
+   "attack_level": 2,
+   "counter_hit_category": "Large, Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "per_hit": 500,
+     "count": 2,
+     "as_listed": "500×2"
+    },
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 15,
+     "end_f": 47,
+     "end_event": null,
+     "states": [
+      "airborne"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "H Volcanic Viper",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "公式2.00で旧クリーンヒット削除。地上発生13→14F。",
+   "properties": {
+    "followup_move_id": "623H~6H",
+    "own_clean_hit": false
+   }
+  },
+  "j.623S": {
+   "name_ja": "空中Sヴォルカニックヴァイパー",
+   "name_en": "Aerial S Volcanic Viper",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 9,
+    "active_f": 9,
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 22,
+     "as_listed": "Until Landing+22"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -26,
+     "condition": "instant_air_special",
+     "as_listed": "-26 (IAS)"
+    },
+    "on_hit": {
+     "frames": 21,
+     "knockdown": "knockdown",
+     "condition": "instant_air_special",
+     "as_listed": "KD +21 (IAS)"
+    }
+   },
+   "damage": 40,
+   "attack_level": 2,
+   "counter_hit_category": "None",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1100,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 1,
+     "end_f": 10,
+     "end_event": null,
+     "states": [
+      "full_invulnerability"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "S Volcanic Viper",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "RC不可。IAS時の硬直差。",
+   "properties": {
+    "roman_cancel_allowed": false
+   }
+  },
+  "j.623H": {
+   "name_ja": "空中HSヴォルカニックヴァイパー",
+   "name_en": "Aerial H Volcanic Viper",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 13,
+    "active_f": {
+     "hits": [
+      5,
+      11
+     ],
+     "as_listed": "5, 11"
+    },
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 10,
+     "as_listed": "Until Landing+10"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -31,
+     "condition": "instant_air_special",
+     "as_listed": "-31 (IAS)"
+    },
+    "on_hit": {
+     "frames": 31,
+     "knockdown": "knockdown",
+     "condition": "instant_air_special",
+     "as_listed": "KD +31 (IAS)"
+    }
+   },
+   "damage": {
+    "hits": [
+     35,
+     50
+    ],
+    "as_listed": "35, 50"
+   },
+   "attack_level": 2,
+   "counter_hit_category": "Large, Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "per_hit": 500,
+     "count": 2,
+     "as_listed": "500×2"
+    },
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "H Volcanic Viper",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "公式2.00で旧クリーンヒット削除。空中入力でも6H派生可。",
+   "properties": {
+    "followup_move_id": "623H~6H",
+    "own_clean_hit": false
+   }
+  },
+  "623H~6H": {
+   "name_ja": "サイドワインダー・イグナイテッド",
+   "name_en": "Sidewinder Ignited",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 12,
+    "active_f": 5,
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 8,
+     "as_listed": "Until Landing+8"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -10,
+     "condition": "minimum_height",
+     "as_listed": "-10 (Min. height)"
+    },
+    "on_hit": {
+     "base": {
+      "frames": {
+       "min": 30,
+       "max": 52,
+       "as_listed": "+30~+52"
+      },
+      "knockdown": "hard_knockdown",
+      "as_listed": "HKD+30~+52"
+     },
+     "variant": {
+      "condition": "clean_hit",
+      "value": {
+       "frames": 51,
+       "knockdown": "hard_knockdown",
+       "as_listed": "HKD +51"
+      }
+     },
+     "as_listed": "HKD+30~+52 [HKD +51]"
+    }
+   },
+   "damage": {
+    "base": 50,
+    "variant": {
+     "condition": "clean_hit",
+     "value": 90
+    },
+    "as_listed": "50 [90]"
+   },
+   "attack_level": 4,
+   "counter_hit_category": "Mid",
+   "proration": null,
+   "risc": {
+    "gain": null,
+    "loss": null
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Sidewinder Ignited",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "地上・空中HS版から6H派生。ダメージは通常/クリーンヒット。2.01で壁張り付き再発を修正、2.02でクリーンヒット範囲拡張。",
+   "properties": {
+    "parents": [
+     "623H",
+     "j.623H"
+    ],
+    "additional_input": "6H",
+    "clean_hit_wall_bounce_near_corner": true
+   }
+  },
+  "236K": {
+   "name_ja": "バンディットリヴォルヴァー初段",
+   "name_en": "Bandit Revolver (1)",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 12,
+    "active_f": 6,
+    "recovery_f": {
+     "source_parts_f": [
+      15,
+      6
+     ],
+     "current_breakdown_status": "conflicts_with_official_2.00",
+     "as_listed": "15+6 Landing"
+    }
+   },
+   "advantage": {
+    "on_block": -13,
+    "on_hit": -10
+   },
+   "damage": 20,
+   "attack_level": 2,
+   "counter_hit_category": "Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 6,
+     "end_f": 26,
+     "end_event": null,
+     "states": [
+      "airborne"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Revolver (1)",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "表の硬直内訳15+6 Landingは旧版にも同じ表記あり。公式2.00は着地硬直12→13F、着地前倒し、ガード差維持と明記。現行の硬直内訳は要実測。",
+   "properties": {
+    "landing_recovery_f_official": 13,
+    "followup_move_id": "236KK"
+   }
+  },
+  "236KK": {
+   "name_ja": "バンディットリヴォルヴァー派生",
+   "name_en": "Bandit Revolver (2)",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 2,
+    "recovery_f": {
+     "source_parts_f": [
+      7,
+      17
+     ],
+     "current_breakdown_status": "community_reference",
+     "as_listed": "7+17 Landing"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": {
+      "min": -14,
+      "max": -11,
+      "as_listed": "-11~-14"
+     },
+     "as_listed": "-11~-14"
+    },
+    "on_hit": {
+     "frames": 21,
+     "knockdown": "knockdown",
+     "as_listed": "KD +21"
+    }
+   },
+   "damage": 25,
+   "attack_level": 2,
+   "counter_hit_category": "Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 9,
+     "end_f": 36,
+     "end_event": null,
+     "states": [
+      "airborne"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Revolver",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "j.236K": {
+   "name_ja": "空中バンディットリヴォルヴァー初段",
+   "name_en": "Aerial Bandit Revolver (1)",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 10,
+    "active_f": 6,
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 6,
+     "as_listed": "Until Landing+6"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -13,
+     "condition": "instant_air_special",
+     "as_listed": "-13 (IAS)"
+    },
+    "on_hit": {
+     "frames": -10,
+     "condition": "instant_air_special",
+     "as_listed": "-10 (IAS)"
+    }
+   },
+   "damage": 20,
+   "attack_level": 2,
+   "counter_hit_category": "Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Revolver",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 7,
+     "text_disagreement_fields": [
+      "on_hit_f"
+     ]
+    }
+   },
+   "notes_ja": "ヒット欄は原表の閉じ括弧欠落を補正。",
+   "properties": {
+    "followup_move_id": "j.236KK"
+   }
+  },
+  "j.236KK": {
+   "name_ja": "空中バンディットリヴォルヴァー派生",
+   "name_en": "Aerial Bandit Revolver (2)",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 2,
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 17,
+     "as_listed": "Until Landing+17"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": -13,
+     "condition": "instant_air_special",
+     "as_listed": "-13 (IAS)"
+    },
+    "on_hit": {
+     "frames": 20,
+     "knockdown": "knockdown",
+     "condition": "instant_air_special",
+     "as_listed": "KD +20 (IAS)"
+    }
+   },
+   "damage": 25,
+   "attack_level": 2,
+   "counter_hit_category": "Very Small",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 500,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Revolver",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "214K": {
+   "name_ja": "バンディットブリンガー",
+   "name_en": "Bandit Bringer",
+   "category": "special",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 30,
+    "active_f": 7,
+    "recovery_f": 16
+   },
+   "advantage": {
+    "on_block": {
+     "frames": {
+      "min": -4,
+      "max": 2,
+      "as_listed": "-4~+2"
+     },
+     "as_listed": "-4~+2"
+    },
+    "on_hit": {
+     "frames": 52,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +52"
+    }
+   },
+   "damage": 60,
+   "attack_level": 4,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 70,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1275,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Bringer",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "先端や接触時点でガード差が変動。押し合い判定より後ろには当たらない。",
+   "properties": {
+    "blocks_hits_behind_own_pushbox": true
+   }
+  },
+  "j.214K": {
+   "name_ja": "空中バンディットブリンガー",
+   "name_en": "Aerial Bandit Bringer",
+   "category": "special",
+   "guard": "standing",
+   "frame": {
+    "startup_f": 22,
+    "active_f": {
+     "until_event": "landing",
+     "additional_f": 0,
+     "as_listed": "Until Landing"
+    },
+    "recovery_f": {
+     "until_event": "landing",
+     "additional_f": 16,
+     "as_listed": "Until Landing+16"
+    }
+   },
+   "advantage": {
+    "on_block": {
+     "frames": {
+      "min": -4,
+      "max": 2,
+      "as_listed": "-4~+2"
+     },
+     "as_listed": "-4~+2"
+    },
+    "on_hit": {
+     "frames": 52,
+     "knockdown": "hard_knockdown",
+     "condition": "instant_air_dash",
+     "as_listed": "HKD +52 (IAD)"
+    }
+   },
+   "damage": 50,
+   "attack_level": 4,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 70,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1275,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Bandit Bringer",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "押し合い判定より後ろには当たらない。",
+   "properties": {
+    "blocks_hits_behind_own_pushbox": true
+   }
+  },
+  "623K": {
+   "name_ja": "ぶっきらぼうに投げる",
+   "name_en": "Wild Throw",
+   "category": "special",
+   "guard": "ground_throw",
+   "frame": {
+    "startup_f": 6,
+    "active_f": 2,
+    "recovery_f": 41
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 15,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +15"
+    }
+   },
+   "damage": 110,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": {
+    "percent": 50,
+    "type": "forced"
+   },
+   "risc": {
+    "gain": null,
+    "loss": 2500
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Wild Throw",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 6,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "通常投げより高ダメージ、ヒットで左右入れ替え。公式2.00で投げ無敵削除。空振りRC不可。",
+   "properties": {
+    "swaps_sides_on_hit": true,
+    "throw_techable": false,
+    "throw_invulnerability": false,
+    "roman_cancel_on_whiff": false
+   }
+  },
+  "214S": {
+   "name_ja": "ナイトレイドヴォルテックス",
+   "name_en": "Night Raid Vortex",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": {
+     "base": {
+      "min": 15,
+      "max": 29,
+      "as_listed": "15~29"
+     },
+     "variant": {
+      "condition": "max_charge",
+      "value": 30
+     },
+     "as_listed": "15~29 [30]"
+    },
+    "active_f": 2,
+    "recovery_f": 32
+   },
+   "advantage": {
+    "on_block": {
+     "base": {
+      "frames": -17,
+      "as_listed": "-17"
+     },
+     "variant": {
+      "condition": "max_charge",
+      "value": {
+       "frames": -15,
+       "as_listed": "-15"
+      }
+     },
+     "as_listed": "-17[-15]"
+    },
+    "on_hit": {
+     "base": {
+      "frames": 35,
+      "knockdown": "knockdown",
+      "as_listed": "KD +35"
+     },
+     "variant": {
+      "condition": "max_charge",
+      "value": {
+       "frames": 64,
+       "knockdown": "hard_knockdown",
+       "as_listed": "HKD +64"
+      }
+     },
+     "as_listed": "KD +35 [HKD +64]"
+    }
+   },
+   "damage": {
+    "base": 40,
+    "variant": {
+     "condition": "max_charge",
+     "value": 60
+    },
+    "as_listed": "40 [60]"
+   },
+   "attack_level": {
+    "base": 3,
+    "variant": {
+     "condition": "max_charge",
+     "value": 4
+    },
+    "as_listed": "3[4]"
+   },
+   "counter_hit_category": "Large",
+   "proration": {
+    "percent": 60,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "base": 1400,
+     "variant": {
+      "condition": "max_charge",
+      "value": 1700
+     },
+     "as_listed": "1400 [1700]"
+    },
+    "loss": 2000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 3,
+     "end_f": 6,
+     "end_event": null,
+     "states": [
+      "gradually_lowered_hurtbox"
+     ]
+    },
+    {
+     "start_f": 7,
+     "end_f": null,
+     "end_event": "one_frame_before_active",
+     "states": [
+      "low_profile"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Night Raid Vortex",
+    "note_ja": "初期、姿勢の変化、低姿勢、初段発生を示す図",
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "角括弧は最大溜め時。準備中の低姿勢で上の打撃などを回避できるが、無敵とは別。"
+  },
+  "41236H": {
+   "name_ja": "ファフニール",
+   "name_en": "Fafnir",
+   "category": "special",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": 20,
+    "active_f": 4,
+    "recovery_f": 18
+   },
+   "advantage": {
+    "on_block": -3,
+    "on_hit": {
+     "frames": 24,
+     "knockdown": "knockdown",
+     "as_listed": "KD +24"
+    }
+   },
+   "damage": {
+    "base": 60,
+    "variant": {
+     "condition": "clean_hit",
+     "value": 80
+    },
+    "as_listed": "60 [80]"
+   },
+   "attack_level": 4,
+   "counter_hit_category": "Mid",
+   "proration": {
+    "percent": 80,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": 1700,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Fafnir",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "角括弧はクリーンヒット。クリーン時は転がりやられ。追撃は基本的に画面端付近。",
+   "properties": {
+    "clean_hit_causes_tumble": true,
+    "clean_hit_wall_bounce": false
+   }
+  },
+  "632146H": {
+   "name_ja": "タイランレイブ",
+   "name_en": "Tyrant Rave",
+   "category": "overdrive",
+   "guard": "standing_or_crouching",
+   "frame": {
+    "startup_f": {
+     "pre_flash_f": 7,
+     "post_flash_f": 2,
+     "as_listed": "7+2"
+    },
+    "active_f": {
+     "hits": [
+      3,
+      20
+     ],
+     "inactive_gap_f": 20,
+     "as_listed": "3(20)20"
+    },
+    "recovery_f": 41
+   },
+   "advantage": {
+    "on_block": -44,
+    "on_hit": {
+     "base": {
+      "frames": 20,
+      "knockdown": "hard_knockdown",
+      "as_listed": "HKD +20"
+     },
+     "variant": {
+      "condition": "clean_hit",
+      "value": {
+       "frames": 48,
+       "knockdown": "hard_knockdown",
+       "as_listed": "HKD +48"
+      }
+     },
+     "as_listed": "HKD +20 [HKD +48]"
+    }
+   },
+   "damage": {
+    "base": {
+     "hits": [
+      40,
+      100
+     ],
+     "as_listed": "40, 100"
+    },
+    "variant": {
+     "condition": "clean_hit",
+     "value": {
+      "hits": [
+       60,
+       120
+      ],
+      "as_listed": "60, 120"
+     }
+    },
+    "as_listed": "40, 100 [60, 120]"
+   },
+   "attack_level": {
+    "hits": [
+     4,
+     3
+    ],
+    "as_listed": "4, 3"
+   },
+   "counter_hit_category": "Mid, Very Small",
+   "proration": {
+    "percent": 100,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": {
+     "hits": [
+      800,
+      700
+     ],
+     "as_listed": "800, 700"
+    },
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 1,
+     "end_f": 11,
+     "end_event": null,
+     "states": [
+      "full_invulnerability"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Tyrant Rave",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 8,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "Tension 50%。コンボ始動ではクリーンヒット不可、RC不可、動作終了まで被カウンター。",
+   "properties": {
+    "required_tension_pct": 50,
+    "roman_cancel_allowed": false,
+    "clean_hit_when_combo_starter": false,
+    "counter_hit_state_through_end": true
+   }
+  },
+  "214214H": {
+   "name_ja": "ヘヴィモブセメタリー",
+   "name_en": "Heavy Mob Cemetery",
+   "category": "overdrive",
+   "guard": "throw",
+   "frame": {
+    "startup_f": {
+     "pre_flash_f": 13,
+     "post_flash_f": 1,
+     "as_listed": "13+1"
+    },
+    "active_f": 16,
+    "recovery_f": 49
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 27,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +27"
+    }
+   },
+   "damage": {
+    "hits": [
+     40,
+     230
+    ],
+    "as_listed": "40, 230"
+   },
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": {
+    "percent": 100,
+    "type": "initial"
+   },
+   "risc": {
+    "gain": null,
+    "loss": 1000
+   },
+   "states_by_frame": [
+    {
+     "start_f": 14,
+     "end_f": 35,
+     "end_event": null,
+     "states": [
+      "throw_invulnerability",
+      "guardpoint"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": {
+    "source_id": "dustloop_moves",
+    "lookup_heading": "Heavy Mob Cemetery",
+    "note_ja": null,
+    "coordinates_by_frame": null
+   },
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 6,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "Tension 100%。ガードポイントを持つ長距離コマンド投げ。40,230は段別。",
+   "properties": {
+    "required_tension_pct": 100
+   }
+  },
+  "6D / 4D": {
+   "name_ja": "地上通常投げ",
+   "name_en": "Ground Throw",
+   "category": "universal",
+   "guard": "ground_throw",
+   "frame": {
+    "startup_f": 2,
+    "active_f": 3,
+    "recovery_f": 38
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 40,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +40"
+    }
+   },
+   "damage": 80,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": {
+    "percent": 50,
+    "type": "forced"
+   },
+   "risc": {
+    "gain": null,
+    "loss": 2500
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": null,
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 6,
+     "text_disagreement_fields": []
+    }
+   },
+   "properties": {
+    "input_aliases": [
+     "6D",
+     "4D"
+    ],
+    "roman_cancel_on_whiff": false
+   }
+  },
+  "j.6D / j.4D": {
+   "name_ja": "空中通常投げ",
+   "name_en": "Air Throw",
+   "category": "universal",
+   "guard": "air_throw",
+   "frame": {
+    "startup_f": 2,
+    "active_f": 3,
+    "recovery_f": {
+     "alternatives": [
+      38,
+      {
+       "until_event": "landing",
+       "additional_f": 10
+      }
+     ],
+     "as_listed": "38 or Until Landing+10"
+    }
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 50,
+     "knockdown": "hard_knockdown",
+     "condition": "instant_air_dash",
+     "as_listed": "HKD +50 (IAD)"
+    }
+   },
+   "damage": 80,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": {
+    "percent": 50,
+    "type": "forced"
+   },
+   "risc": {
+    "gain": null,
+    "loss": 2500
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": null,
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 6,
+     "text_disagreement_fields": []
+    }
+   },
+   "properties": {
+    "input_aliases": [
+     "j.6D",
+     "j.4D"
+    ],
+    "roman_cancel_on_whiff": false
+   }
+  },
+  "j.XX (Homing Jump)": {
+   "name_ja": "ホーミングジャンプのフィニッシュ",
+   "name_en": "Finish Blow",
+   "category": "universal",
+   "guard": null,
+   "frame": {
+    "startup_f": 11,
+    "active_f": null,
+    "recovery_f": null
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 23,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +23"
+    }
+   },
+   "damage": 80,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": null,
+   "risc": {
+    "gain": null,
+    "loss": 1000
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": null,
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 3,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "66 (Cancel)": {
+   "name_ja": "前ダッシュキャンセル",
+   "name_en": "Dash Cancel",
+   "category": "universal",
+   "guard": null,
+   "frame": {
+    "startup_f": null,
+    "active_f": null,
+    "recovery_f": {
+     "total_move_f": 22,
+     "as_listed": "Total 22"
+    }
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": null
+   },
+   "damage": null,
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": null,
+   "risc": {
+    "gain": null,
+    "loss": null
+   },
+   "states_by_frame": null,
+   "cancels": null,
+   "collision": null,
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 1,
+     "text_disagreement_fields": []
+    }
+   }
+  },
+  "CH後 6D": {
+   "name_ja": "カウンターブリッツ",
+   "name_en": "Counter Blitz",
+   "category": "universal",
+   "guard": null,
+   "frame": {
+    "startup_f": null,
+    "active_f": null,
+    "recovery_f": null
+   },
+   "advantage": {
+    "on_block": null,
+    "on_hit": {
+     "frames": 65,
+     "knockdown": "hard_knockdown",
+     "as_listed": "HKD +65"
+    }
+   },
+   "damage": {
+    "hits": [
+     20,
+     20,
+     60
+    ],
+    "as_listed": "20, 20, 60"
+   },
+   "attack_level": null,
+   "counter_hit_category": null,
+   "proration": null,
+   "risc": {
+    "gain": null,
+    "loss": null
+   },
+   "states_by_frame": [
+    {
+     "start_f": 1,
+     "end_f": null,
+     "end_event": null,
+     "states": [
+      "full_invulnerability"
+     ]
+    }
+   ],
+   "cancels": null,
+   "collision": null,
+   "reference": {
+    "source_id": "dustloop_frame_data",
+    "status": "community_2.x_reference",
+    "cross_reference": {
+     "source_id": "robkof",
+     "matching_field_count": 2,
+     "text_disagreement_fields": []
+    }
+   },
+   "notes_ja": "2.00追加の共通システム。2.01で押し込み距離を調整。公開表の無敵終了Fは未確定。"
+  }
+ },
+ "attack_level_defaults": {
+  "source_id": "dustloop_moves",
+  "scope": "default ground behavior; move-specific overrides take precedence",
+  "by_level": {
+   "0": {
+    "hitstop_f": 11,
+    "standing_hitstun_f": 12,
+    "crouching_hitstun_f": 13,
+    "ground_blockstun_f": 9
+   },
+   "1": {
+    "hitstop_f": 12,
+    "standing_hitstun_f": 14,
+    "crouching_hitstun_f": 15,
+    "ground_blockstun_f": 11
+   },
+   "2": {
+    "hitstop_f": 13,
+    "standing_hitstun_f": 16,
+    "crouching_hitstun_f": 17,
+    "ground_blockstun_f": 13
+   },
+   "3": {
+    "hitstop_f": 14,
+    "standing_hitstun_f": 19,
+    "crouching_hitstun_f": 20,
+    "ground_blockstun_f": 16
+   },
+   "4": {
+    "hitstop_f": 15,
+    "standing_hitstun_f": 21,
+    "crouching_hitstun_f": 22,
+    "ground_blockstun_f": 18
+   }
+  }
+ },
+ "note_ja": "ゲームに使う部分だけ（技・移動・攻撃レベルの標準）。元の資料（出典・対戦成績・コンボ表・分析など）は非公開で保管している。"
+}
