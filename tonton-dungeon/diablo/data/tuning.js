@@ -128,6 +128,10 @@ DIA.TUNING = {
   parryWin: 8, parryInv: 24, parryStun: 54, parryStunBoss: 30, parryStop: 10, parryPts: 150, heatParry: 12,
   // パリィ後のカウンター：parryCtrWin F のあいだ、その敵へのダメージが parryCtrMul 倍（得点は最初の1発だけ）
   parryCtrWin: 66, parryCtrMul: 2, parryCtrPts: 250,
+  // パリィ連鎖（アーケード化 ④）：パリィが決まるたびに連鎖+1。得点が (1 + (連鎖-1)×chainStep) 倍（1発目は等倍。最大 chainMax 連鎖）。被弾か chainF F（約10秒）パリィなしで途切れる
+  chainStep: .5, chainMax: 7, chainF: 600,
+  // 結果画面のランク（得点のしきい値。仮の数字：遊んでみて調整）
+  ranks: [['S', 30000], ['A', 15000], ['B', 6000], ['C', 0]],
   // カウンターヒット：敵の出だし〜持続を潰すと膝から崩れる
   jugMax: 14, jugBoss: 7,                    // 空中コンボの上限（超えたら落ちる。ボスは短い）
   screwVy: 2.5, screwF: 26, screwPts: 200,   // スクリュー：空中の敵に回し蹴り・旋風脚で、きりもみさせて拾い直す（1コンボ1回）

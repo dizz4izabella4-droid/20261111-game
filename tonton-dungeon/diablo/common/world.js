@@ -19,8 +19,8 @@ DIA.world = (function () {
       frame: 0, seed: o.seed >>> 0, rng: (o.seed >>> 0) || 1, hitstop: 0, np: o.players.length, team: 0, together: false, M: o.method, depth: 1, nextId: 1,
       pl: [], en: [], items: [], props: [], dg: null,
       st: { over: false, clear: false, endT: 0, boss: null, bossKO: false, descendT: 0, room: -1, msgRoom: -1, choose: null, clue: false, solved: false, bossKind: 'boss' },
-      score: { kills: 0, maxCombo: 0, pts: 0, frames: 0, floors: 0, best: null, clues: 0, maxStreak: 0, perfects: 0, blasts: 0, mimics: 0, altars: 0 }, // 後ろの5つは結果画面の記録・称号用（DESIGN 23章）
-      combo: { ent: -1 }, streak: 0, streakT: 0, fm: 0, proj: [], ev: [], quiet: !!o.quiet, hashes: [], log: [], pend: [],
+      score: { kills: 0, maxCombo: 0, pts: 0, frames: 0, floors: 0, best: null, clues: 0, maxStreak: 0, perfects: 0, blasts: 0, mimics: 0, altars: 0, maxChain: 0, parries: 0 }, // 後ろの5つは結果画面の記録・称号用（DESIGN 23章）
+      combo: { ent: -1 }, streak: 0, streakT: 0, chain: 0, chainT: 0, fm: 0, proj: [], ev: [], quiet: !!o.quiet, hashes: [], log: [], pend: [],
     };
     o.players.forEach((f, i) => {
       resetFighter(f);

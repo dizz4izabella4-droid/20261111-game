@@ -126,5 +126,5 @@ DIA.FLOOR_MODS = [null,
   { name: 'もろい階', tag: 'もろい', desc: '敵は打たれ弱いが、一撃が重い' },
   { name: '大群の階', tag: '大群', desc: '敵が多い。倒すと得点が増える' }];
 // 称号（DESIGN 23章）：結果画面に、遊び方でいちばん目立った1つを出す。値／しきい値が最大で、1以上のもの
-DIA.TITLES = [['爆破魔', s => s.blasts / 5], ['完璧主義者', s => s.perfects / 3], ['殲滅屋', s => s.maxStreak / 8], ['ミミック殺し', s => s.mimics / 2], ['血の契約者', s => s.altars / 2]];
+DIA.TITLES = [['爆破魔', s => s.blasts / 5], ['完璧主義者', s => s.perfects / 3], ['殲滅屋', s => s.maxStreak / 8], ['ミミック殺し', s => s.mimics / 2], ['血の契約者', s => s.altars / 2], ['受け流しの達人', s => (s.maxChain || 0) / 4]];
 DIA.titleOf = s => { let best = '', bv = 1; for (const [n, f] of DIA.TITLES) { const v = f(s); if (v >= bv) { bv = v; best = n; } } return best; };

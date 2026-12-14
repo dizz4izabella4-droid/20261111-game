@@ -81,7 +81,8 @@ DIA.sim = (function () {
     if (w.st.choose) { chooseStep(w, bits); return tick(w); } // 階ごとの強化を選んでいる間は止まる
     if (w.hitstop > 0) { w.hitstop--; for (const p of w.pl) p.f.recordDir({ l: 0, r: 0, u: 0, d: (bits[p.pi] || 0) & DIA.BIT.CR ? 1 : 0 }); return tick(w); }
     if (w.st.over || w.st.clear) { w.st.endT++; for (const e of w.pl.concat(w.en)) if (e.alive) local(e, null, () => e.f.update(DIA.ai.blank(), null, false)); return tick(w); }
-    w.score.frames++; if (w.streakT > 0 && --w.streakT === 0) w.streak = 0;
+    w.score.frames++; if (w.streakT > 0 && --w.streakT === 0) w.streak = 0; if (w.chainT > 0 && --w.chainT === 0) breakChain(w);
+    const pts0 = w.score.pts; // このフレームで増えた得点に、連鎖の倍率をかける
     roomStep(w);
     if (w.np > 1) teamStep(w, bits);
     for (const p of w.pl) playerStep(w, p, bits[p.pi] || 0);
@@ -92,6 +93,7 @@ DIA.sim = (function () {
     deaths(w);
     stairsStep(w);
     collectStop(w);
+    if (w.chain > 0 && w.score.pts > pts0) w.score.pts += Math.round((w.score.pts - pts0) * (mulOf(w) - 1));
     return tick(w);
   }
   function tick(w) { if (w.frame % T().hashEvery === 0) w.hashes.push(DIA.world.hash(w)); return w; }
@@ -230,7 +232,9 @@ DIA.sim = (function () {
   function equip(p, it) { if (it) p.gear[it.slot] = it; DIA.world.recalc(p); } // テスト用
 
   /* ---------- 吹き飛んだ敵：壁に叩きつける・ほかの敵を巻き込む・ガラスケースを割る ---------- */
-  function hurtEnv(w, e, dmg) { const f = e.f; f.hp = Math.max(0, f.hp - dmg); if (f.hp <= 0 && f.state !== 'ko') { f.state = 'ko'; ev({ t: 'ko', id: e.id, x: e.px, z: e.pz }); } ev({ t: 'spark', x: e.px, y: .8, z: e.pz, big: true, col: 0xffffff }); }
+  const mulOf = w => 1 + Math.max(0, Math.min(w.chain, T().chainMax) - 1) * T().chainStep; // パリィ連鎖の得点倍率
+  function breakChain(w) { if (w.chain >= 2) ev({ t: 'chainEnd', n: w.chain }); w.chain = 0; w.chainT = 0; }
+  function hurtEnv(w, e, dmg) { const f = e.f; if (e.team === 0 && dmg > 0) breakChain(w); f.hp = Math.max(0, f.hp - dmg); if (f.hp <= 0 && f.state !== 'ko') { f.state = 'ko'; ev({ t: 'ko', id: e.id, x: e.px, z: e.pz }); } ev({ t: 'spark', x: e.px, y: .8, z: e.pz, big: true, col: 0xffffff }); }
   function flight(w, e) {
     const f = e.f, t = T();
     if (f.free() && f.grounded) { e.slam = 0; e.screwed = 0; }
@@ -466,8 +470,9 @@ DIA.sim = (function () {
     d.parryT = 0; D.inv = Math.max(D.inv, t.parryInv);
     A.atk = null; A.state = 'hit'; A.stun = Math.max(A.stun, boss ? t.parryStunBoss : t.parryStun); if (!boss) A.crumple = true;
     a.ctrT = t.parryCtrWin; a.ctrPaid = false;
+    w.chain++; w.chainT = t.chainF; w.score.parries++; w.score.maxChain = Math.max(w.score.maxChain, w.chain);
     w.score.pts += t.parryPts; heatGain(w, d, t.heatParry); w.hitstop = Math.max(w.hitstop, t.parryStop);
-    ev({ t: 'parry', pi: d.pi, x: a.px, z: a.pz, id: a.id }); ev({ t: 'shake', v: .08 });
+    ev({ t: 'parry', pi: d.pi, x: a.px, z: a.pz, id: a.id, pts: Math.round(t.parryPts * mulOf(w)), n: w.chain, mul: mulOf(w) }); ev({ t: 'shake', v: .08 });
     return 'parry';
   }
   // 1発当てる：受ける側を攻撃した側へ向かせ、攻撃の線の上で格闘の landHit を呼ぶ
@@ -517,8 +522,8 @@ DIA.sim = (function () {
     D.vx = -D.vx; D.x = 0; D.facing = 1; A.x = 0; // 攻撃の線 → 受ける側の線（向かい合っているので符号だけ）
     if (r !== 'miss' && A.atk) { A.atk.contact = true; if (r === 'hit') A.atk.hitConfirm = true; }
     if (r === 'hit' && a.team === 0) { a.lock = d.id; w.combo.ent = d.id; if (D.combo > w.score.maxCombo) w.score.maxCombo = D.combo; }
-    if (r === 'hit' && pctr && !d.ctrPaid) { d.ctrPaid = true; w.score.pts += t.parryCtrPts; ev({ t: 'pctr', x: d.px, z: d.pz }); ev({ t: 'shake', v: .1 }); w.hitstop = Math.max(w.hitstop, t.counterStop); }
-    if (r === 'hit' && d.team === 0) { ev({ t: 'hurt' }); d.hurtBy = a.id; d.rage = Math.min(T().gaugeMax, d.rage + (hp0 - D.hp) * T().gaugeHurt); heatGain(w, d, (hp0 - D.hp) * T().heatHurt); }
+    if (r === 'hit' && pctr && !d.ctrPaid) { d.ctrPaid = true; w.score.pts += t.parryCtrPts; ev({ t: 'pctr', x: d.px, z: d.pz, pts: Math.round(t.parryCtrPts * mulOf(w)) }); ev({ t: 'shake', v: .1 }); w.hitstop = Math.max(w.hitstop, t.counterStop); }
+    if (r === 'hit' && d.team === 0) { breakChain(w); ev({ t: 'hurt' }); d.hurtBy = a.id; d.rage = Math.min(T().gaugeMax, d.rage + (hp0 - D.hp) * T().gaugeHurt); heatGain(w, d, (hp0 - D.hp) * T().heatHurt); }
     if (r === 'hit' && a.team === 0) { const t = T(); a.rage = Math.min(t.gaugeMax, a.rage + t.gaugeHitP); const boss = DIA.ENEMIES[d.kind].boss;
       if (!boss && !d.elite && !bl && !wasAir && !inTen(def) && !D.crumple) D.vx *= t.mobPush; // 空中・10連・崩れには押しを足さない（つながるように）
       a.jfA = a.I.frame; heatGain(w, a, t.heatHit + (ctr ? t.heatCounter : 0));

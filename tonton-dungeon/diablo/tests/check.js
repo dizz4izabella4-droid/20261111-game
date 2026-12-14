@@ -227,6 +227,8 @@ const TEST = async () => {
       const q = pr.q, hit1 = win => { q.f.hp = 999; q.f.state = 'idle'; q.f.stun = 0; q.f.crumple = false; q.f.combo = 0; q.ctrT = win ? 60 : 0; q.ctrPaid = false; for (let i = 0; i < 40; i++) DIA.sim.step(W, [0]); q.f.hp = 999; q.f.combo = 0; q.ctrT = win ? 60 : 0; q.ctrPaid = false; DIA.sim.step(W, [B.LP]); for (let i = 0; i < 30; i++) DIA.sim.step(W, [0]); return 999 - q.f.hp; };
       const dOut = hit1(false), dIn = hit1(true); clear();
       ok('パリィ後のカウンター：窓の中はダメージが約2倍', dOut > 0 && dIn >= dOut * 1.6, '窓の中 ' + dIn + '・外 ' + dOut);
+      ok('パリィ連鎖：1発目は等倍で連鎖1', pr.pts === DIA.TUNING.parryPts && W.chain === 1, '点 ' + pr.pts + '・連鎖 ' + W.chain);
+      clear(); const p2 = run(true); ok('パリィ連鎖：2連鎖目から倍率がかかる（×' + (1 + DIA.TUNING.chainStep) + '）', W.chain === 2 && p2.pts >= Math.round(DIA.TUNING.parryPts * (1 + DIA.TUNING.chainStep)), '連鎖 ' + W.chain + '・点 ' + p2.pts + '・最大連鎖 ' + W.score.maxChain);
       clear(); const np = run(false); ok('自動ガードで立っているだけではパリィにならない', !np.ctr && !np.hitSeen, '窓 ' + np.ctr + '・ひるみ ' + np.hitSeen); clear(); }
   }
   // 爆発樽（DESIGN 16章）

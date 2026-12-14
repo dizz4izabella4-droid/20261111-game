@@ -81,8 +81,9 @@ DIA.hud = (function () {
       case 'heatBurst': say('HEAT BURST', { pi: e.pi, col: '#ff7a20', y: .24, size: 1.4, life: 1.1 }); break;
       case 'heatSmash': say('HEAT SMASH', { pi: e.pi, col: '#ffd400', y: .24, size: 1.4, life: 1.1 }); break;
       case 'heatEnd': say('ヒート終了', { pi: e.pi, col: '#aaa', y: .2, size: .55, life: .8 }); break;
-      case 'parry': say('PARRY!', { pi: e.pi, col: '#ffd400', y: .3, size: 1.4, life: .8 }); break;
-      case 'pctr': say('COUNTER ×2', { col: '#ff7a20', y: .36, size: 1.2, life: .8 }); break;
+      case 'parry': say('PARRY! +' + e.pts + (e.n >= 2 ? '　' + e.n + '連鎖 ×' + e.mul.toFixed(1) : ''), { pi: e.pi, col: '#ffd400', y: .3, size: 1.2 + Math.min(.4, e.n * .06), life: .9 }); break;
+      case 'pctr': say('COUNTER ×2 +' + e.pts, { col: '#ff7a20', y: .38, size: 1.1, life: .9 }); break;
+      case 'chainEnd': say('連鎖おわり（' + e.n + '）', { col: '#aaa', y: .22, size: .55, life: .8 }); break;
       case 'counter': say('COUNTER HIT', { col: '#ff4040', y: .3, size: 1.1, life: .8 }); break;
       case 'splat': say('WALL SPLAT', { col: '#fff', y: .36, size: 1.1, life: .9 }); break;
       case 'screw': say('SCREW!', { col: '#9cf', y: .36, size: 1, life: .7 }); break;
@@ -143,6 +144,7 @@ DIA.hud = (function () {
     font(7, true); text('Lv' + p.lv + '　地下' + w.depth + '階' + fmTag() + (w.score.clues ? '　証拠' + w.score.clues : ''), x, y + 5 * u, '#ddd');
     drawEnemy(p, x, 25 * u, bw); drawCombo(p, W, H);
     font(7, true); text(String(w.score.pts).padStart(7, '0'), W / 2, 4 * u, '#fff', 'center');
+    if (w.chain > 0) { const m = 1 + Math.max(0, Math.min(w.chain, T().chainMax) - 1) * T().chainStep; font(6, true); text('PARRY ×' + m.toFixed(1) + '　' + w.chain + '連鎖', W / 2, 11.5 * u, (w.frame >> 3) & 1 && w.chainT < 180 ? '#f66' : '#ffd400', 'center'); } // 連鎖中の倍率（残り3秒で赤く点滅）
     mapMark(); const s = mapScale(54 * u); minimap(g, W - w.dg.W * s - 5 * u, 14 * u, s, 0);
     drawFloat(p, W, H); drawRoom(p, W, H); tickMsgs(dt); drawMsgs(0, W, H); drawChoose(0, W, H);
     if (boxes) drawBoxes(g, W, H, u, 0);
@@ -173,7 +175,7 @@ DIA.hud = (function () {
       text(p.equip ? DIA.gearName(p.equip).slice(0, 8) : '素手', 4, y, rc(p.equip)); y += 13; text('持ち物 ' + p.bag.length + '/' + T().bagMax, 4, y, p.bag.length >= T().bagMax ? '#f99' : '#999'); y += 15;
       text('合体' + (w.team >= 100 ? ' OK!' : ''), 4, y, w.team >= 100 ? '#ffd400' : '#ccc'); bar(4, y + 12, sw, 5, w.team / 100, w.team >= 100 && (w.frame >> 3 & 1) ? '#fff' : '#ff9a3c'); y += 21;
       if (w.together) { text('背中合わせ', 4, y, '#9f9'); } y += 12;
-      text('地下' + w.depth + '階' + fmTag() + (w.score.clues ? ' 証拠' + w.score.clues : ''), 4, y, '#ccc'); y += 13; text(String(w.score.pts).padStart(7, '0'), 4, y, '#fff'); y += 17;
+      text('地下' + w.depth + '階' + fmTag() + (w.score.clues ? ' 証拠' + w.score.clues : ''), 4, y, '#ccc'); y += 13; text(String(w.score.pts).padStart(7, '0') + (w.chain > 0 ? '　×' + (1 + Math.max(0, Math.min(w.chain, T().chainMax) - 1) * T().chainStep).toFixed(1) : ''), 4, y, w.chain > 0 ? '#ffd400' : '#fff'); y += 17;
       const s = mapScale(Math.max(36, Math.min(sw, sd.h - y - 28))); minimap(g, 4, y, s, i); y += w.dg.H * s + 6;
       const q = w.pl[1 - i]; font(9, true); text(q.down ? '相方ダウン ' + Math.round(q.rv / T().reviveF * 100) + '%' : '相方', 4, y, q.down ? '#f66' : '#999'); bar(4, y + 12, sw, 4, q.f.hp / q.hpMax, i ? '#ffd400' : '#5ad8ff');
       g.restore();
