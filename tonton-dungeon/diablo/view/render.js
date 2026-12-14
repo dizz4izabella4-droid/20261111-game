@@ -237,7 +237,11 @@ DIA.view = (function () {
     for (const [id, m] of monM) if (!w.en.some(e => e.id === id && e.alive && !e.gone && DIA.ENEMIES[e.kind].monster)) m.obj && (m.obj.visible = false);
     C.hitstop = 0;
     w.en.forEach((e, i) => { const m = warns[i]; if (!m) return; const a = e.f.atk, on = e.alive && e.f.state === 'attack' && a && a.def.hits[0] && a.f < a.def.hits[0].st;
-      m.visible = !!on; if (on) { const k = a.f / a.def.hits[0].st; m.position.x = e.px; m.position.z = e.pz; m.scale.setScalar((e.scale || 1) * (1.5 - k * .5)); m.material.opacity = .4 + k * .55; } });
+      m.visible = !!on; if (on) { const k = a.f / a.def.hits[0].st, left = a.def.hits[0].st - a.f; m.position.x = e.px; m.position.z = e.pz; m.scale.setScalar((e.scale || 1) * (2.4 - k * .9)); m.material.opacity = .45 + k * .5; m.material.color.setHex(left <= 4 ? 0xffffff : 0xff2a2a); // 輪は大きく、当たる直前は白
+        if (e.f.entry) { if (e._vAtk !== a) { e._vAtk = a; flashOn(e.f, 0xff3030); C.fx('ko_star', e.px, 2.1 * (e.scale || 1), e.pz, { s: .9, col: 0xff4040, life: .35 }); } // 出だし：赤く光って頭上に星（攻撃が来る合図）
+          if (left <= 4 && e._vFl !== a) { e._vFl = a; flashOn(e.f, 0xffffff); } } } // 当たる直前：白くパッと光る（パリィの合図）
+      else if (!a) e._vAtk = null;
+      if (e.alive && e.ctrT > 0 && e.f.entry && ((e.ctrT >> 2) & 1)) flashOn(e.f, 0xffd400); }); // パリィ後のカウンターの窓：金色に点滅
     w.pl.forEach((p, i) => {
       const lk = w.en.find(e => e.id === p.lock && e.alive), m = lockMs[i];
       if (m) { m.visible = !!lk && !p.down; if (lk) { m.position.x = lk.px; m.position.z = lk.pz; m.scale.setScalar(lk.scale || 1); } }
@@ -371,6 +375,8 @@ DIA.view = (function () {
       case 'heatBurst': C.fx('heat_burst', e.x, .04, e.z, { s: 2.6 }); C.fx('shock_ring', e.x, .03, e.z, { floor: 1, s: 2.8, col: 0xffb060 }); C.fx('heat_flame_1', e.x, .8, e.z, { s: 1.8, life: .6 }); C.sfx('rc'); BELT.shards.burst(e.x, .8, e.z, 22, { color: 0xff7a20, size: 1.2, power: 1 }); BELT.shards.spark(e.x, 1, e.z, true, 0xff9a3c); shake = Math.max(shake, .14); break;
       case 'heatSmash': { const p = w.pl[e.pi], a = p ? p.ang : 0; C.fx('heat_smash', e.x + Math.cos(a) * .9, 1, e.z + Math.sin(a) * .9, { s: 2.8 }); C.fx('floor_crack', e.x + Math.cos(a) * .9, .02, e.z + Math.sin(a) * .9, { s: 2.4 }); } C.sfx('rc'); BELT.shards.spark(e.x, 1.1, e.z, true, 0xffd400); break;
       case 'counter': C.sfx('hitC'); break;
+      case 'parry': C.fx('shock_ring', e.x, .03, e.z, { floor: 1, s: 2.6, col: 0xffd400 }); C.fx('ko_star', e.x, 1.3, e.z, { s: 1.6, col: 0xffe08a }); BELT.shards.spark(e.x, 1.1, e.z, true, 0xffe08a); C.sfx('block'); C.sfx('hitC'); break;
+      case 'pctr': C.fx('shock_ring', e.x, .03, e.z, { floor: 1, s: 2.2, col: 0xff7a20 }); BELT.shards.burst(e.x, 1.1, e.z, 14, { color: 0xffa040, size: 1, power: .9 }); C.sfx('rc'); break;
       case 'splat': C.fx('wall_crack', e.x, 1.1, e.z, { s: 1.9 }); C.sfx('heavy'); BELT.shards.burst(e.x, 1, e.z, 14, { color: 0x888070, size: 1, power: .7 }); shake = Math.max(shake, .1); break;
       case 'screw': C.fx('screw', e.x, 1, e.z, { s: 1.4 }); BELT.shards.spark(e.x, 1, e.z, true, 0x9cf0ff); break;
       case 'elec': C.fx('shock_ring', e.x, .03, e.z, { floor: 1, s: 1.6, col: 0x6ad5ff }); C.sfx('hitC'); for (let i = 0; i < 3; i++) BELT.shards.spark(e.x + (i - 1) * .15, .9 + i * .25, e.z, true, 0x6ad5ff); BELT.shards.burst(e.x, 1.2, e.z, 10, { color: 0x6ad5ff, size: .7, power: .9 }); shake = Math.max(shake, .1); break;

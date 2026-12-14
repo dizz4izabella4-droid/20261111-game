@@ -142,7 +142,7 @@ DIA.sim = (function () {
     if (!e) return false;
     DIA.world.resetFighter(e.f);
     const p = w.pl.find(q => !q.down) || w.pl[0];
-    Object.assign(e, { kind, alive: true, gone: false, px, pz, ang: Math.atan2(p.pz - pz, p.px - px), koT: 0, room, scale: D.scale || 1, dropped: false, lastBy: -1, tossN: 0, elite: false, mimic: false, rage: false, boomed: false, thrCd: 60, thrWind: 0, mod: null, mon: -1, hitBy: -1, bleed: 0, slam: 0, screwed: 0, screwT: 0, title: D.boss ? DIA.floorInfo(w.depth).bossName : null });
+    Object.assign(e, { kind, alive: true, gone: false, px, pz, ang: Math.atan2(p.pz - pz, p.px - px), koT: 0, room, scale: D.scale || 1, dropped: false, lastBy: -1, tossN: 0, elite: false, mimic: false, rage: false, boomed: false, thrCd: 60, thrWind: 0, mod: null, mon: -1, hitBy: -1, bleed: 0, ctrT: 0, ctrPaid: false, slam: 0, screwed: 0, screwT: 0, title: D.boss ? DIA.floorInfo(w.depth).bossName : null });
     e.hpMax = Math.round(D.hp * (1 + T().floorHp * (w.depth - 1)) * (w.np > 1 ? T().coopHp : 1)); e.dmgMul = 1 + T().floorDmg * (w.depth - 1);
     if (D.monster) { e.mon = BELT.rndInt(w, DIA.MONSTERS.length); e.title = DIA.MONSTERS[e.mon].name; } // モンスターの巣の個体
     if (!D.boss && w.depth >= 2 && R(w) < T().eliteRate) { e.elite = true; e.hpMax = Math.round(e.hpMax * T().eliteHp); e.dmgMul *= T().eliteDmg; e.scale *= T().eliteScale; // 強敵。性質を1つ
@@ -312,6 +312,8 @@ DIA.sim = (function () {
         if (Math.abs(a) < Math.PI / 2 - dead) fwd = 1; else if (Math.abs(a) > Math.PI / 2 + dead) back = 1; else side = a > 0 ? 1 : -1; }
     } else if (st && !(b & (DIA.BIT.GRD | DIA.BIT.CR))) { if (free || f.state === 'dash') turn(p, Math.atan2(st[1], st[0]), t.turnRate); fwd = 1; }
     const running = !tg && st && (b & DIA.BIT.RUN) && !(b & (DIA.BIT.GRD | DIA.BIT.CR));
+    // パリィの受付：上ガード・下ガード・後ろ入力を押した瞬間から parryWin F。自動ガードで立っているだけでは出ない
+    { const gb = (b & (DIA.BIT.GRD | DIA.BIT.CR)) ? 1 : 0; if (p.parryT > 0) p.parryT--; if ((gb && !p.gbPrev) || (back && !p.backPrev)) p.parryT = t.parryWin; p.gbPrev = gb; p.backPrev = back; }
     let h = DIA.inRead(p.I, b, fwd, back);
     // ガードボタン：押している間は立ち止まって防ぐ（下ガードはしゃがむ）。攻撃・ジャンプを押したら攻撃を優先（しゃがみ攻撃は出ない）
     const act = h.P || h.HP || h.LK || h.K || h.Q || h.RC || h.T || h.u || h.all;
@@ -413,7 +415,7 @@ DIA.sim = (function () {
       if (hit || q.life <= 0 || M().solid(w, q.x, q.z)) { ev({ t: 'projHit', x: q.x, z: q.z, hit }); w.proj.splice(i, 1); } }
   }
   function enemyStep(w, e) {
-    const f = e.f; e.wallHit = 0;
+    const f = e.f; e.wallHit = 0; if (e.ctrT > 0) e.ctrT--;
     if (e.bleed > 0) { e.bleed--; if (f.state !== 'ko') f.hp = Math.max(1, f.hp - T().bleedDps / 60); } // 出血
     if (f.state === 'ko') { local(e, null, () => f.update(DIA.ai.blank(), null, false)); flight(w, e); return; }
     if (!e.rage && DIA.ENEMIES[e.kind].boss && f.hp <= e.hpMax * T().rageAt) { // ボスの怒り（DESIGN 19章）：体力が半分を切ると、攻撃力と速さが上がる
@@ -458,6 +460,16 @@ DIA.sim = (function () {
   }
   // 雷神拳の受付：当たったフレームから、止まっている間＋elecWin まで
   function jfWindow(w) { for (const p of w.pl) if (p.jfA === p.I.frame) p.jfB = p.I.frame + w.hitstop + T().elecWin; }
+  // パリィ成立：攻撃した敵 a を弾く（ひるみ＋崩れ）、受けた側 d は無敵で無傷。a にカウンターの窓（ctrT）を開ける
+  function parryHit(w, a, d) {
+    const t = T(), A = a.f, D = d.f, boss = DIA.ENEMIES[a.kind].boss;
+    d.parryT = 0; D.inv = Math.max(D.inv, t.parryInv);
+    A.atk = null; A.state = 'hit'; A.stun = Math.max(A.stun, boss ? t.parryStunBoss : t.parryStun); if (!boss) A.crumple = true;
+    a.ctrT = t.parryCtrWin; a.ctrPaid = false;
+    w.score.pts += t.parryPts; heatGain(w, d, t.heatParry); w.hitstop = Math.max(w.hitstop, t.parryStop);
+    ev({ t: 'parry', pi: d.pi, x: a.px, z: a.pz, id: a.id }); ev({ t: 'shake', v: .08 });
+    return 'parry';
+  }
   // 1発当てる：受ける側を攻撃した側へ向かせ、攻撃の線の上で格闘の landHit を呼ぶ
   function hitOne(w, a, d, h, def) {
     const D = d.f, A = a.f, sc = a.scale || 1, t = T();
@@ -465,6 +477,8 @@ DIA.sim = (function () {
     if (d.team === 0 && D.state === 'attack' && D.atk && D.atk.def.armor && D.atk.def.hits[0] && D.atk.f < D.atk.def.hits[0].st + D.atk.def.hits[0].act) {
       const v = Math.max(1, Math.round(h.dmg * dmgMulOf(a, def) * t.armorTaken)); D.hp = Math.max(1, D.hp - v);
       w.hitstop = Math.max(w.hitstop, 4); ev({ t: 'armor', pi: d.pi, x: d.px, z: d.pz }); ev({ t: 'dmg', x: d.px, z: d.pz, v, crit: false, team: 0 }); return 'armor'; }
+    // パリィ：敵の攻撃が当たる直前にガード入力を押していたら、ダメージなしで弾く（敵は崩れ、カウンターの窓が開く）
+    if (a.team === 1 && d.team === 0 && d.parryT > 0 && D.grounded && (D.free() || D.state === 'block') && Math.abs(wrap(d.ang - angTo(d, a))) < Math.PI / 2) return parryHit(w, a, d);
     const ctr = a.team === 0 && d.team === 1 && D.state === 'attack' && D.atk && D.atk.def.hits.length && D.atk.f < Math.max(...D.atk.def.hits.map(q => q.st + q.act)); // 敵の出だし〜持続を潰した
     const wasAir = D.air && D.y > .05 && D.state === 'hit';
     const faced = Math.abs(wrap(d.ang - angTo(d, a))) < Math.PI / 2; // 後ろからはガードできない
@@ -475,7 +489,8 @@ DIA.sim = (function () {
     const co = w.np > 1, mine = co && a.team === 0;
     const toss = mine && d.lastBy >= 0 && d.lastBy !== a.pi && D.y > .08;
     let victim = null; if (mine && a.rescueCd <= 0) { const q = w.pl[1 - a.pi]; if (up(q) && ((D.thr && D.thr.tgt === q.f) || (q.hurtBy === d.id && q.f.state === 'hit'))) victim = q; }
-    let hh = h; let k = dmgMulOf(a, def); if (toss) k *= T().tossDmg; if (co && w.together) k *= a.team === 0 ? T().backDmg : T().backTaken; if (d.team === 0) k *= Math.max(.3, (1 - (d.S.def || 0) / 100) * (1 - (d.pk.iron || 0) * T().perkIron));
+    const pctr = a.team === 0 && d.team === 1 && d.ctrT > 0; // パリィ後のカウンター窓
+    let hh = h; let k = dmgMulOf(a, def); if (pctr) k *= t.parryCtrMul; if (toss) k *= T().tossDmg; if (co && w.together) k *= a.team === 0 ? T().backDmg : T().backTaken; if (d.team === 0) k *= Math.max(.3, (1 - (d.S.def || 0) / 100) * (1 - (d.pk.iron || 0) * T().perkIron));
     const crit = a.team === 0 && a.S.crit > 0 && R(w) * 100 < a.S.crit; if (crit) k *= T().critMul; if (k !== 1) hh = Object.assign({}, h, { dmg: h.dmg * k });
     const fw = M().rel(a, d)[0];
     A.x = 0; A.facing = 1; D.x = Math.max(.05, fw); D.facing = -1; D.vx = -vxD;
@@ -502,6 +517,7 @@ DIA.sim = (function () {
     D.vx = -D.vx; D.x = 0; D.facing = 1; A.x = 0; // 攻撃の線 → 受ける側の線（向かい合っているので符号だけ）
     if (r !== 'miss' && A.atk) { A.atk.contact = true; if (r === 'hit') A.atk.hitConfirm = true; }
     if (r === 'hit' && a.team === 0) { a.lock = d.id; w.combo.ent = d.id; if (D.combo > w.score.maxCombo) w.score.maxCombo = D.combo; }
+    if (r === 'hit' && pctr && !d.ctrPaid) { d.ctrPaid = true; w.score.pts += t.parryCtrPts; ev({ t: 'pctr', x: d.px, z: d.pz }); ev({ t: 'shake', v: .1 }); w.hitstop = Math.max(w.hitstop, t.counterStop); }
     if (r === 'hit' && d.team === 0) { ev({ t: 'hurt' }); d.hurtBy = a.id; d.rage = Math.min(T().gaugeMax, d.rage + (hp0 - D.hp) * T().gaugeHurt); heatGain(w, d, (hp0 - D.hp) * T().heatHurt); }
     if (r === 'hit' && a.team === 0) { const t = T(); a.rage = Math.min(t.gaugeMax, a.rage + t.gaugeHitP); const boss = DIA.ENEMIES[d.kind].boss;
       if (!boss && !d.elite && !bl && !wasAir && !inTen(def) && !D.crumple) D.vx *= t.mobPush; // 空中・10連・崩れには押しを足さない（つながるように）

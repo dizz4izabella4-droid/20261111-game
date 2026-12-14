@@ -123,7 +123,12 @@ DIA.TUNING = {
   heatDmg: 1.2, heatSpd: 1.2, heatChip: .25, // ヒート中：与えるダメージ・速さ・ガードの上から削る割合
   heatBurstR: 2.6, heatBurstDmg: 6, heatBurstInv: 30, // ヒートバースト：周りを弾き飛ばす（ボスはひるむだけ）
   splatF: 46, splatPts: 300,                 // 壁やられ：吹き飛んだ敵が壁に貼りついて、追撃できる
-  counterStun: 48, counterStop: 12, counterPts: 100, // カウンターヒット：敵の出だし〜持続を潰すと膝から崩れる
+  counterStun: 48, counterStop: 12, counterPts: 100,
+  // パリィ（2026-12-15 アーケード化）：敵の攻撃が当たる直前（parryWin F 以内）にガード入力（上ガード・下ガード・後ろ入力）を押した瞬間だけ成立。自動ガードとは別
+  parryWin: 8, parryInv: 24, parryStun: 54, parryStunBoss: 30, parryStop: 10, parryPts: 150, heatParry: 12,
+  // パリィ後のカウンター：parryCtrWin F のあいだ、その敵へのダメージが parryCtrMul 倍（得点は最初の1発だけ）
+  parryCtrWin: 66, parryCtrMul: 2, parryCtrPts: 250,
+  // カウンターヒット：敵の出だし〜持続を潰すと膝から崩れる
   jugMax: 14, jugBoss: 7,                    // 空中コンボの上限（超えたら落ちる。ボスは短い）
   screwVy: 2.5, screwF: 26, screwPts: 200,   // スクリュー：空中の敵に回し蹴り・旋風脚で、きりもみさせて拾い直す（1コンボ1回）
   tenPts: 2000,                              // 10連コンボを最後まで出し切った

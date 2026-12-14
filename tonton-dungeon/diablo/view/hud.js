@@ -81,6 +81,8 @@ DIA.hud = (function () {
       case 'heatBurst': say('HEAT BURST', { pi: e.pi, col: '#ff7a20', y: .24, size: 1.4, life: 1.1 }); break;
       case 'heatSmash': say('HEAT SMASH', { pi: e.pi, col: '#ffd400', y: .24, size: 1.4, life: 1.1 }); break;
       case 'heatEnd': say('ヒート終了', { pi: e.pi, col: '#aaa', y: .2, size: .55, life: .8 }); break;
+      case 'parry': say('PARRY!', { pi: e.pi, col: '#ffd400', y: .3, size: 1.4, life: .8 }); break;
+      case 'pctr': say('COUNTER ×2', { col: '#ff7a20', y: .36, size: 1.2, life: .8 }); break;
       case 'counter': say('COUNTER HIT', { col: '#ff4040', y: .3, size: 1.1, life: .8 }); break;
       case 'splat': say('WALL SPLAT', { col: '#fff', y: .36, size: 1.1, life: .9 }); break;
       case 'screw': say('SCREW!', { col: '#9cf', y: .36, size: 1, life: .7 }); break;

@@ -218,6 +218,16 @@ const TEST = async () => {
     e = put(cx + .7, cz, 200); e.ang = Math.PI; DIA.sim.step(W, [B.LK | B.RK]); const pc = p.f.atk && p.f.atk.def.name; e.f.startAtk(DIA.MV.e_jab); let kept = true, hurt = false;
     for (let i = 0; i < 12; i++) { DIA.sim.step(W, [0]); if (!(p.f.atk && p.f.atk.def.name === 'パワークラッシュ')) kept = false; if (p.f.hp < 100) hurt = true; }
     ok('パワークラッシュは殴られても止まらない', pc === 'パワークラッシュ' && kept && hurt, pc + ' hp' + p.f.hp); clear();
+    // パリィ（2026-12-15）：当たる直前にガード入力を押すと無傷で弾く。自動ガードだけではパリィにならない。パリィ後の窓の中はダメージ2倍
+    { const run = press => { const q = put(cx + .7, cz, 999); q.ang = Math.PI; p.ang = 0; q.f.startAtk(DIA.MV.e_jab); const st0 = q.f.atk.def.hits[0].st, pts0 = W.score.pts; let hitSeen = false;
+        for (let i = 0; i < 40; i++) { const a = q.f.atk; DIA.sim.step(W, [press && a && a.f === st0 - 3 ? B.GRD : 0]); if (q.f.state === 'hit') hitSeen = true; }
+        return { q, hitSeen, hp: p.f.hp, pts: W.score.pts - pts0, ctr: q.ctrT > 0 }; };
+      const pr = run(true); ok('パリィ：当たる直前にガード入力を押すと、無傷で敵が崩れてカウンターの窓が開く', pr.hp === 100 && pr.hitSeen && pr.ctr && pr.pts >= DIA.TUNING.parryPts, 'hp ' + pr.hp + '・点 ' + pr.pts + '・窓 ' + pr.ctr);
+      // 同じ敵で、窓を切った場合と開けた場合のダメージを比べる（窓の中は約2倍）
+      const q = pr.q, hit1 = win => { q.f.hp = 999; q.f.state = 'idle'; q.f.stun = 0; q.f.crumple = false; q.f.combo = 0; q.ctrT = win ? 60 : 0; q.ctrPaid = false; for (let i = 0; i < 40; i++) DIA.sim.step(W, [0]); q.f.hp = 999; q.f.combo = 0; q.ctrT = win ? 60 : 0; q.ctrPaid = false; DIA.sim.step(W, [B.LP]); for (let i = 0; i < 30; i++) DIA.sim.step(W, [0]); return 999 - q.f.hp; };
+      const dOut = hit1(false), dIn = hit1(true); clear();
+      ok('パリィ後のカウンター：窓の中はダメージが約2倍', dOut > 0 && dIn >= dOut * 1.6, '窓の中 ' + dIn + '・外 ' + dOut);
+      clear(); const np = run(false); ok('自動ガードで立っているだけではパリィにならない', !np.ctr && !np.hitSeen, '窓 ' + np.ctr + '・ひるみ ' + np.hitSeen); clear(); }
   }
   // 爆発樽（DESIGN 16章）
   { let n = 0; for (const sd of [1, 7, 11]) { CF_DIABLO.restart(sd); if (CF_DIABLO.world.props.some(q => q.kind === 'barrel')) n++; }
