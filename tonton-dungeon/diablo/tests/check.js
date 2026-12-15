@@ -398,6 +398,21 @@ const TEST = async () => {
     for (const q of W.en) { q.alive = false; q.gone = true; q.room = -1; } W.proj.length = 0; p.f.hp = p.hpMax; p.f.inv = 0; p.f.state = 'idle';
     W.proj.push({ id: W.nextId++, x: p.px - 1, z: p.pz, vx: .08, vz: 0, life: 100, dmg: 5 }); p.f.y = .9; p.f.inv = 0; const hp1 = p.f.hp; for (let i = 0; i < 25; i++) { p.f.y = .9; DIA.sim.step(W, [0]); }
     ok('空中にいると瓶に当たらない', p.f.hp === hp1, '体力 ' + hp1 + '→' + p.f.hp); p.f.y = 0; W.proj.length = 0; }
+  { // 今日のダンジョン（日替わり）：日付で種が決まる・新品の主人公で1階から・保存しない
+    const sv = CF_DIABLO.save; sv.hero[0] = { lv: 7, xp: 0, gear: {} }; const id = CF_DIABLO.dailyId(), sd = CF_DIABLO.dailySeed(id);
+    CF_DIABLO.restart(sd, 3, id); await w(100); const W = CF_DIABLO.world, a = JSON.stringify([W.dg.start, W.dg.stairs]);
+    ok('今日のダンジョン：日付から決まる種・新品の主人公・1階から', /^\d{4}-\d{2}-\d{2}$/.test(id) && sd === +id.replace(/-/g, '') && W.daily === id && W.seed === sd && W.depth === 1 && W.pl[0].lv === 1 && !Object.keys(W.pl[0].gear).length, id + '・種 ' + W.seed + '・Lv' + W.pl[0].lv + '・階 ' + W.depth);
+    W.pl[0].lv = 9; CF_DIABLO.syncSave(true); ok('今日のダンジョン：持ち越し・保存はしない', CF_DIABLO.save.hero[0].lv === 7, '保存の Lv' + CF_DIABLO.save.hero[0].lv);
+    CF_DIABLO.restart(sd, 1, id); await w(100); ok('今日のダンジョン：同じ日は同じ間取り', JSON.stringify([CF_DIABLO.world.dg.start, CF_DIABLO.world.dg.stairs]) === a, id);
+    // 画面：出発画面に「今日のダンジョン」→押すと始まる→結果画面（日付・今日のベスト・倉庫なし・コピー）
+    const mn = () => document.getElementById('diaMenu'); CF_DIABLO.preRun(); const dyb = mn().querySelector('button[data-a=dy]');
+    ok('出発画面に「今日のダンジョン」ボタンがある', !!dyb && dyb.textContent.includes(id) && mn().textContent.includes('持ち越しなし'), dyb ? dyb.textContent : 'なし');
+    if (dyb) dyb.click(); await w(100); const dw = CF_DIABLO.world; ok('ボタンを押すと今日のダンジョンが始まる', dw.daily === id && dw.depth === 1 && !mn().classList.contains('on'), String(dw.daily));
+    dw.score.pts = 7000; dw.score.parries = 5; dw.score.maxChain = 3; CF_DIABLO.result(); const rt = mn().textContent;
+    ok('結果画面：日付・ランク・今日のベスト・コピーボタン／倉庫の行なし', rt.includes('今日のダンジョン ' + id) && rt.includes('RANK B') && rt.includes('今日のベスト') && !rt.includes('持ち物は倉庫へ') && !!mn().querySelector('button[data-a=sh]') && !mn().querySelector('button[data-a=st]'), rt.slice(0, 60));
+    const shb = mn().querySelector('button[data-a=sh]'); if (shb) shb.click(); await w(200); ok('結果をコピー：できない環境でも、共有文がその場に出る', !!mn().querySelector('textarea') ? mn().querySelector('textarea').value.includes('RANK B') && mn().querySelector('textarea').value.includes('daily=1') : (shb && shb.textContent === 'コピーしました'), shb ? shb.textContent : '');
+    mn().querySelector('button[data-a=re]').click(); await w(100); ok('もう一度（同じダンジョン）で同じ日の1階から', CF_DIABLO.world.daily === id && CF_DIABLO.world.seed === sd && CF_DIABLO.world.depth === 1, String(CF_DIABLO.world.daily));
+    CF_DIABLO.restart(sd); await w(100); ok('ふつうの挑戦は日替わりにならない', !CF_DIABLO.world.daily, String(CF_DIABLO.world.daily)); CF_DIABLO.resetSave(); }
   CF_DIABLO.restart(5); CF_DIABLO.bot(true); await w(20000); CF_DIABLO.bot(false);
   const W = CF_DIABLO.world, v = CF_DIABLO.verify(); ok('同じ入力で再生して一致', v.ok && v.n >= 5, v.n + '回の比べ合わせ（' + W.frame + 'F・倒した敵 ' + W.score.kills + '）');
   return R;

@@ -15,13 +15,18 @@
     for (const s of pl.concat(pool.map(p => p.f))) s.R.root.visible = false;
     return { pl, pool };
   }
-  const newWorld = (sd, quiet, init) => { const x = DIA.world.create({ seed: sd, players: cast.pl, pool: cast.pool, method: DIA.METHODS.top, quiet, heroes: init.heroes, depth: init.depth }); x.init = init; return x; };
-  function begin(sd, depth) {
-    seed = sd >>> 0; DIA.view.stop(); const init = { heroes: JSON.parse(JSON.stringify(save.hero.slice(0, np))), depth: depth || 1 };
+  const newWorld = (sd, quiet, init) => { const x = DIA.world.create({ seed: sd, players: cast.pl, pool: cast.pool, method: DIA.METHODS.top, quiet, heroes: init.heroes, depth: init.depth }); x.init = init; x.daily = init.daily || null; return x; };
+  function begin(sd, depth, daily) {
+    seed = sd >>> 0; DIA.view.stop(); const init = daily ? { heroes: [hero0(), hero0()].slice(0, np), depth: 1, daily } : { heroes: JSON.parse(JSON.stringify(save.hero.slice(0, np))), depth: depth || 1 }; // 今日のダンジョン：新品の主人公で1階から（持ち越しなし）
     w = newWorld(seed, false, init); acc = 0; paused = false; ending = false; runDone = false; lastDepth = w.depth; menu.classList.remove('on');
     DIA.sim.enter(w); DIA.view.start(w, C); DIA.hud.start(w); DIA.hud.floorIntro(w.depth);
   }
 
+  /* ---------- 今日のダンジョン：日付（この端末の日付）から種を決める。同じ日は誰でも同じダンジョン。新品の主人公・持ち越しなし・保存もしない ---------- */
+  const dailyId = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+  const dailySeed = id => parseInt((id || dailyId()).replace(/-/g, ''), 10);
+  const dailyKey = (id, n) => 'crimeFight.diabloDaily.' + id + (n > 1 ? '2' : '');
+  function dailyBestOf(id) { try { return JSON.parse(localStorage.getItem(dailyKey(id, np)) || 'null'); } catch (e) { return null; } }
   /* ---------- ハクスラの持ち越し：レベル・装備・倉庫・行けた一番深い階。この端末のブラウザに保存（crimeFight.diabloSave） ---------- */
   const SAVE_KEY = 'crimeFight.diabloSave', hero0 = () => ({ lv: 1, xp: 0, gear: {} });
   function loadSave() { let s = null; try { s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { } if (!s || s.v !== 1) s = { v: 1, hero: [], stash: [], best: 1 }; while (s.hero.length < 2) s.hero.push(hero0()); return s; }
@@ -29,7 +34,7 @@
   const writeSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { } };
   // 今の挑戦を保存。final（倒れた・やめた）なら持ち物を倉庫へ（入りきらない分は消える）
   function syncSave(final) {
-    if (!w || w.verified) return; for (const p of w.pl) save.hero[p.pi] = { lv: p.lv, xp: p.xp, gear: JSON.parse(JSON.stringify(p.gear)) };
+    if (!w || w.verified) return; if (w.daily) return 0; // 今日のダンジョンは保存しない for (const p of w.pl) save.hero[p.pi] = { lv: p.lv, xp: p.xp, gear: JSON.parse(JSON.stringify(p.gear)) };
     save.best = Math.max(save.best, w.depth);
     let lost = 0; if (final && !runDone) { runDone = true; for (const p of w.pl) for (const it of p.bag) { if (save.stash.length < T().stashMax) save.stash.push(it); else lost++; } }
     writeSave(); return lost;
@@ -41,8 +46,8 @@
   function preRun() {
     ending = true; paused = true; const cps = checkpoints();
     const heroes = save.hero.slice(0, np).map((h, i) => '<div>' + (np > 1 ? (i + 1) + 'P ' : '') + 'Lv' + h.lv + '　' + DIA.SLOTS.map(s => itemTag(h.gear[s])).join('・') + '</div>').join('');
-    const acts = { st: () => stashMenu(0), ti: quit }; cps.forEach(d => acts['d' + d] = () => begin(Date.now() & 0x7fffffff, d));
-    showMenu('<h3>出発</h3><div class="det">' + heroes + '<div>倉庫 ' + save.stash.length + ' / ' + T().stashMax + '</div></div><div class="row">' + cps.map(d => '<button data-a="d' + d + '">地下' + d + '階から</button>').join('') + '<button data-a="st">倉庫・装備</button><button data-a="ti">タイトルへ</button></div>' + (cps.length < 2 ? '<small>地下' + (1 + T().checkEvery) + '階まで行くと、次からそこから始められます</small>' : ''), acts);
+    const acts = { st: () => stashMenu(0), ti: quit }; cps.forEach(d => acts['d' + d] = () => begin(Date.now() & 0x7fffffff, d)); const did = dailyId(), db = dailyBestOf(did); acts.dy = () => begin(dailySeed(did), 1, did);
+    showMenu('<h3>出発</h3><div class="det">' + heroes + '<div>倉庫 ' + save.stash.length + ' / ' + T().stashMax + '</div></div><div class="row"><button data-a="dy" style="border-color:#ffd400">今日のダンジョン ' + did + '</button></div><small>毎日同じダンジョン・新品の主人公・持ち越しなし' + (db ? '　今日のベスト ' + db.pts + '点（地下' + db.depth + '階）' : '') + '</small><div class="row">' + cps.map(d => '<button data-a="d' + d + '">地下' + d + '階から</button>').join('') + '<button data-a="st">倉庫・装備</button><button data-a="ti">タイトルへ</button></div>' + (cps.length < 2 ? '<small>地下' + (1 + T().checkEvery) + '階まで行くと、次からそこから始められます</small>' : ''), acts);
   }
   /* ---------- 装備の画面（挑戦中＝持ち物、出発の前＝倉庫）。行をタップ → 下に詳しく・比べ・ボタン ---------- */
   function gearMenu(o) {
@@ -84,7 +89,7 @@
       if (!cast) cast = await makeCast();
       const q = /[?&]seed=(\d+)/.exec(location.search);
       CF_DIABLO.active = true; document.body.classList.remove('demo'); DIA.hud.init(); DIA.controls.start(np); resize();
-      if (q) begin(+q[1]); else preRun(); // URL で種を決めたとき（確かめ用）はすぐ始める
+      if (/[?&]daily=1/.test(location.search)) { const did = dailyId(); begin(dailySeed(did), 1, did); } else if (q) begin(+q[1]); else preRun(); // URL で種を決めたとき（確かめ用）はすぐ始める
     } finally { loading = false; }
   }
   function stop() {
@@ -153,9 +158,9 @@
   }
   // 自己ベスト（得点・階）。この端末のブラウザに保存
   function best() {
-    const K = 'crimeFight.diabloBest' + (w.np > 1 ? '2' : ''); let b = null; try { b = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { }
+    const K = w.daily ? dailyKey(w.daily, w.np) : 'crimeFight.diabloBest' + (w.np > 1 ? '2' : ''); let b = null; try { b = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { }
     const s = w.score, nw = !b || s.pts > b.pts; if (nw && !w.verified) try { localStorage.setItem(K, JSON.stringify({ pts: s.pts, depth: w.depth })); } catch (e) { }
-    return '<tr><td>自己ベスト</td><td>' + (nw ? '新記録！' : b.pts + '（地下' + b.depth + '階）') + '</td></tr>';
+    return '<tr><td>' + (w.daily ? '今日のベスト' : '自己ベスト') + '</td><td>' + (nw ? '新記録！' : b.pts + '（地下' + b.depth + '階）') + '</td></tr>';
   }
   // 新しい要素の記録と称号（0のものは出さない）
   function recordRows(s) {
@@ -164,13 +169,19 @@
   }
   const rankOf = pts => { for (const [r, n] of T().ranks) if (pts >= n) return r; return 'C'; };
   const RANK_COL = { S: '#ff6ad5', A: '#ffd400', B: '#9cf', C: '#ccc' };
+  function shareResult() { // 今日のダンジョンの結果を文章にしてコピー（友達に貼って競う）
+    const s = w.score, txt = 'とんとんダンジョン　今日のダンジョン ' + w.daily + '\nRANK ' + rankOf(s.pts) + '　' + s.pts + '点　地下' + w.depth + '階\nパリィ ' + s.parries + '　最大連鎖 ' + s.maxChain + '\n' + location.origin + location.pathname + '?mode=diablo&daily=1', b = menu.querySelector('[data-a=sh]');
+    const done = ok => { if (b) b.textContent = ok ? 'コピーしました' : '下の文章をコピーしてください';
+      if (!ok && !menu.querySelector('textarea')) { const t = document.createElement('textarea'); t.readOnly = true; t.value = txt; t.rows = 4; t.style.cssText = 'width:100%;margin-top:8px;font-size:12px'; t.onfocus = () => t.select(); menu.firstChild.appendChild(t); } }; // コピーできない環境では、文章をその場に出す
+    try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  }
   function result(note) {
     const s = w.score, lost = syncSave(true), rk = rankOf(s.pts);
-    showMenu('<h3>ゲームオーバー　<span style="color:' + RANK_COL[rk] + ';font-size:1.6em">RANK ' + rk + '</span></h3><table><tr><td>たどり着いた階</td><td>地下 ' + w.depth + ' 階</td></tr><tr><td>倒した敵</td><td>' + s.kills + '</td></tr><tr><td>最大コンボ</td><td>' + s.maxCombo + '</td></tr>' +
+    showMenu('<h3>' + (w.daily ? '今日のダンジョン ' + w.daily : 'ゲームオーバー') + '　<span style="color:' + RANK_COL[rk] + ';font-size:1.6em">RANK ' + rk + '</span></h3><table><tr><td>たどり着いた階</td><td>地下 ' + w.depth + ' 階</td></tr><tr><td>倒した敵</td><td>' + s.kills + '</td></tr><tr><td>最大コンボ</td><td>' + s.maxCombo + '</td></tr>' +
       '<tr><td>証拠</td><td>' + s.clues + ' / ' + w.depth + (w.st.solved ? '（事件解決）' : '') + '</td></tr>' + best() +
-      recordRows(s) + w.pl.map((p, i) => '<tr><td>レベル' + (w.np > 1 ? ' ' + (i + 1) + 'P' : '') + '</td><td>Lv' + p.lv + '</td></tr>').join('') + '<tr><td>持ち物は倉庫へ</td><td>' + save.stash.length + ' / ' + T().stashMax + (lost ? '（' + lost + '個入りきらず）' : '') + '</td></tr>' + '<tr><td>時間</td><td>' + fmtT(s.frames) + '</td></tr><tr><td>得点</td><td>' + s.pts + '</td></tr></table>' + (note ? '<small>' + note + '</small>' : '') +
-      '<div class="row"><button data-a="re">もう一度</button><button data-a="st">倉庫・装備</button><button data-a="vf">同じ入力で再生して確かめる</button><button data-a="ti">タイトルへ</button></div>',
-      { re: preRun, st: () => stashMenu(0), ti: quit, vf: () => { const r = verify(); result(r.ok ? '再生の結果が一致しました（' + r.n + ' 回の比べ合わせ）' : '一致しませんでした：' + r.at + ' 回目（' + r.frame + 'F）'); } });
+      recordRows(s) + w.pl.map((p, i) => '<tr><td>レベル' + (w.np > 1 ? ' ' + (i + 1) + 'P' : '') + '</td><td>Lv' + p.lv + '</td></tr>').join('') + (w.daily ? '' : '<tr><td>持ち物は倉庫へ</td><td>' + save.stash.length + ' / ' + T().stashMax + (lost ? '（' + lost + '個入りきらず）' : '') + '</td></tr>') + '<tr><td>時間</td><td>' + fmtT(s.frames) + '</td></tr><tr><td>得点</td><td>' + s.pts + '</td></tr></table>' + (note ? '<small>' + note + '</small>' : '') +
+      '<div class="row"><button data-a="re">' + (w.daily ? 'もう一度（同じダンジョン）' : 'もう一度') + '</button>' + (w.daily ? '<button data-a="sh">結果をコピー</button>' : '<button data-a="st">倉庫・装備</button>') + '<button data-a="vf">同じ入力で再生して確かめる</button><button data-a="ti">タイトルへ</button></div>',
+      { re: w.daily ? (() => { const did = w.daily; begin(dailySeed(did), 1, did); }) : preRun, st: () => stashMenu(0), ti: quit, sh: () => shareResult(), vf: () => { const r = verify(); result(r.ok ? '再生の結果が一致しました（' + r.n + ' 回の比べ合わせ）' : '一致しませんでした：' + r.at + ' 回目（' + r.frame + 'F）'); } });
   }
   /* ---------- 同じ種・同じ入力で最初から進め直し、途中の状態のハッシュが全部同じか確かめる ---------- */
   function verify() {
@@ -222,7 +233,7 @@
     active: false, start, stop, back, frame, resize, pause, verify,
     get world() { return w; }, get seed() { return seed; }, get split() { return split; }, get paused() { return paused; },
     bot: on => { DIA.controls.bot = on ? botFn : null; path = null; },
-    restart: (sd, depth) => begin(sd == null ? Date.now() & 0x7fffffff : sd, depth), get save() { return save; }, resetSave: () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } save = loadSave(); },
+    restart: (sd, depth, daily) => begin(sd == null ? Date.now() & 0x7fffffff : sd, depth, daily), dailyId, dailySeed, syncSave, preRun, result, get save() { return save; }, resetSave: () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } save = loadSave(); },
   };
   DIA.app = window.CF_DIABLO;
 })();
