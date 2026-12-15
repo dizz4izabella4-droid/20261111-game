@@ -237,8 +237,8 @@ DIA.view = (function () {
     for (const [id, m] of monM) if (!w.en.some(e => e.id === id && e.alive && !e.gone && DIA.ENEMIES[e.kind].monster)) m.obj && (m.obj.visible = false);
     C.hitstop = 0;
     w.en.forEach((e, i) => { const m = warns[i]; if (!m) return; const a = e.f.atk, on = e.alive && e.f.state === 'attack' && a && a.def.hits[0] && a.f < a.def.hits[0].st;
-      m.visible = !!on; if (on) { const k = a.f / a.def.hits[0].st, left = a.def.hits[0].st - a.f; m.position.x = e.px; m.position.z = e.pz; m.scale.setScalar((e.scale || 1) * (2.4 - k * .9)); m.material.opacity = .45 + k * .5; m.material.color.setHex(left <= 4 ? 0xffffff : 0xff2a2a); // 輪は大きく、当たる直前は白
-        if (e.f.entry) { if (e._vAtk !== a) { e._vAtk = a; flashOn(e.f, 0xff3030); C.fx('ko_star', e.px, 2.1 * (e.scale || 1), e.pz, { s: .9, col: 0xff4040, life: .35 }); } // 出だし：赤く光って頭上に星（攻撃が来る合図）
+      m.visible = !!on; if (on) { const h0 = a.def.hits[0], wc = h0.unb ? 0xb04aff : h0.pw ? 0xff9a20 : 0xff2a2a, k = a.f / h0.st, left = h0.st - a.f; m.position.x = e.px; m.position.z = e.pz; m.scale.setScalar((e.scale || 1) * (2.4 - k * .9)); m.material.opacity = .45 + k * .5; m.material.color.setHex(left <= 4 ? 0xffffff : wc); // 輪は大きく、当たる直前は白
+        if (e.f.entry) { if (e._vAtk !== a) { e._vAtk = a; flashOn(e.f, wc); C.fx('ko_star', e.px, 2.1 * (e.scale || 1), e.pz, { s: h0.unb ? 1.3 : .9, col: wc, life: h0.unb ? .5 : .35 }); } // 出だし：赤く光って頭上に星（攻撃が来る合図）
           if (left <= 4 && e._vFl !== a) { e._vFl = a; flashOn(e.f, 0xffffff); } } } // 当たる直前：白くパッと光る（パリィの合図）
       else if (!a) e._vAtk = null;
       if (e.alive && e.ctrT > 0 && e.f.entry && ((e.ctrT >> 2) & 1)) flashOn(e.f, 0xffd400); }); // パリィ後のカウンターの窓：金色に点滅

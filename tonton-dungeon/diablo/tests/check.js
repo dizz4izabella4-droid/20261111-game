@@ -229,7 +229,16 @@ const TEST = async () => {
       ok('パリィ後のカウンター：窓の中はダメージが約2倍', dOut > 0 && dIn >= dOut * 1.6, '窓の中 ' + dIn + '・外 ' + dOut);
       ok('パリィ連鎖：1発目は等倍で連鎖1', pr.pts === DIA.TUNING.parryPts && W.chain === 1, '点 ' + pr.pts + '・連鎖 ' + W.chain);
       clear(); const p2 = run(true); ok('パリィ連鎖：2連鎖目から倍率がかかる（×' + (1 + DIA.TUNING.chainStep) + '）', W.chain === 2 && p2.pts >= Math.round(DIA.TUNING.parryPts * (1 + DIA.TUNING.chainStep)), '連鎖 ' + W.chain + '・点 ' + p2.pts + '・最大連鎖 ' + W.score.maxChain);
-      clear(); const np = run(false); ok('自動ガードで立っているだけではパリィにならない', !np.ctr && !np.hitSeen, '窓 ' + np.ctr + '・ひるみ ' + np.hitSeen); clear(); }
+      clear(); const np = run(false); ok('自動ガードで立っているだけではパリィにならない', !np.ctr && !np.hitSeen, '窓 ' + np.ctr + '・ひるみ ' + np.hitSeen); clear();
+      // 技ごとの違い：突進＝ガード不能（紫）。張り手＝大振りでパリィの受付が広い（橙）
+      const runM = (mv, press, lead) => { clear(); p.px = cx; p.pz = cz; p.ang = 0; p.f.vx = 0; for (let i = 0; i < 40; i++) DIA.sim.step(W, [0]); p.px = cx; p.pz = cz; p.f.inv = 0; p.f.hp = p.hpMax; const q = put(cx + .7, cz, 999); q.ang = Math.PI; p.ang = 0; q.f.startAtk(DIA.MV[mv]); const st0 = q.f.atk.def.hits[0].st; let ctr = false;
+        for (let i = 0; i < 70; i++) { const a = q.f.atk; DIA.sim.step(W, [press && a && a.f === st0 - lead ? B.GRD : 0]); if (q.ctrT > 0) ctr = true; } const r = { hurt: p.hpMax - p.f.hp, ctr }; clear(); return r; };
+      runM('e_rush', false, 0); // 助走：直前のテスト（ガードで押し戻された状態）の影響を流す
+      const u0 = runM('e_rush', false, 0), u1 = runM('e_rush', true, 3), u2 = runM('e_rush', false, 0);
+      ok('ガード不能（突進）：自動ガードでは防げない', u0.hurt > 0 && u2.hurt > 0, '受けたダメージ ' + u0.hurt + ' / ' + u2.hurt);
+      ok('ガード不能（突進）：パリィもできない', u1.hurt > 0 && !u1.ctr, '受けたダメージ ' + u1.hurt + '・窓 ' + u1.ctr);
+      const hv = runM('e_heavy', true, 11), jb = runM('e_jab', true, 11);
+      ok('大振り（張り手）：早めに押してもパリィできる（ジャブでは間に合わない）', hv.ctr && hv.hurt === 0 && !jb.ctr, '張り手 窓 ' + hv.ctr + '・ダメージ ' + hv.hurt + ' ／ ジャブ 窓 ' + jb.ctr); }
   }
   // 爆発樽（DESIGN 16章）
   { let n = 0; for (const sd of [1, 7, 11]) { CF_DIABLO.restart(sd); if (CF_DIABLO.world.props.some(q => q.kind === 'barrel')) n++; }

@@ -30,15 +30,15 @@ DIA.makeMoves = function (C) {
     ten7: re(T.fkick, '十連・七', { hs: 24, arc: 100, down: false }), ten8: re(T.hkick, '十連・八', { hs: 26, arc: 110, down: false, launch: false }),
     ten9: re(T.jab, '十連・九', { hs: 26, arc: 110 }),
     ten10: M('十連・締め', 'cross', 11, 5, 30, { reach: 1.0, arc: 140, dmg: 16, h: 'mid', hs: 30, bs: 8, push: .4, blow: 4.6, down: true }),
-    e_rush: re(T.dashP, '突進', { dmg: 11, blow: 2.6, down: true }),
+    e_rush: re(T.dashP, '突進', { dmg: 11, blow: 2.6, down: true, unb: 1 }), // unb＝ガード不能・パリィ不能（紫の予告。横へかわす）
     // 敵の技（T の通常技を土台に。数値は T のまま、ダメージは tuning.enemyDmg 倍）
     e_jab: re(T.jab, 'ジャブ'),
     e_cross: re(T.cross, 'ストレート'),
     e_fkick: re(T.fkick, '前蹴り'),
     e_sweep: re(T.sweep, '足払い'),
     e_hkick: re(T.hkick, '上段回し蹴り'),
-    e_heavy: M('力持ちの張り手', 'cross', 15, 5, 24, { reach: .95, arc: 70, dmg: 16, h: 'mid', push: .6, blow: 2.8, down: true }),
-    b_rush: re(T.dashP, 'ボスの突進', { dmg: 15, blow: 3.6, down: true }),
+    e_heavy: M('力持ちの張り手', 'cross', 15, 5, 24, { reach: .95, arc: 70, dmg: 16, h: 'mid', push: .6, blow: 2.8, down: true, pw: 1 }), // pw＝大振り：パリィの受付が広い（橙の予告）
+    b_rush: re(T.dashP, 'ボスの突進', { dmg: 15, blow: 3.6, down: true, unb: 1 }),
     b_wgf: re(SP.wgf, 'ボスの風神拳'),
   };
 };

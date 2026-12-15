@@ -317,7 +317,7 @@ DIA.sim = (function () {
     } else if (st && !(b & (DIA.BIT.GRD | DIA.BIT.CR))) { if (free || f.state === 'dash') turn(p, Math.atan2(st[1], st[0]), t.turnRate); fwd = 1; }
     const running = !tg && st && (b & DIA.BIT.RUN) && !(b & (DIA.BIT.GRD | DIA.BIT.CR));
     // パリィの受付：上ガード・下ガード・後ろ入力を押した瞬間から parryWin F。自動ガードで立っているだけでは出ない
-    { const gb = (b & (DIA.BIT.GRD | DIA.BIT.CR)) ? 1 : 0; if (p.parryT > 0) p.parryT--; if ((gb && !p.gbPrev) || (back && !p.backPrev)) p.parryT = t.parryWin; p.gbPrev = gb; p.backPrev = back; }
+    { const gb = (b & (DIA.BIT.GRD | DIA.BIT.CR)) ? 1 : 0; if (p.parryT > 0) p.parryT--; if (p.parryT2 > 0) p.parryT2--; if ((gb && !p.gbPrev) || (back && !p.backPrev)) { p.parryT = t.parryWin; p.parryT2 = t.parryWinHeavy; } p.gbPrev = gb; p.backPrev = back; }
     let h = DIA.inRead(p.I, b, fwd, back);
     // ガードボタン：押している間は立ち止まって防ぐ（下ガードはしゃがむ）。攻撃・ジャンプを押したら攻撃を優先（しゃがみ攻撃は出ない）
     const act = h.P || h.HP || h.LK || h.K || h.Q || h.RC || h.T || h.u || h.all;
@@ -467,7 +467,7 @@ DIA.sim = (function () {
   // パリィ成立：攻撃した敵 a を弾く（ひるみ＋崩れ）、受けた側 d は無敵で無傷。a にカウンターの窓（ctrT）を開ける
   function parryHit(w, a, d) {
     const t = T(), A = a.f, D = d.f, boss = DIA.ENEMIES[a.kind].boss;
-    d.parryT = 0; D.inv = Math.max(D.inv, t.parryInv);
+    d.parryT = 0; d.parryT2 = 0; D.inv = Math.max(D.inv, t.parryInv);
     A.atk = null; A.state = 'hit'; A.stun = Math.max(A.stun, boss ? t.parryStunBoss : t.parryStun); if (!boss) A.crumple = true;
     a.ctrT = t.parryCtrWin; a.ctrPaid = false;
     w.chain++; w.chainT = t.chainF; w.score.parries++; w.score.maxChain = Math.max(w.score.maxChain, w.chain);
@@ -483,7 +483,7 @@ DIA.sim = (function () {
       const v = Math.max(1, Math.round(h.dmg * dmgMulOf(a, def) * t.armorTaken)); D.hp = Math.max(1, D.hp - v);
       w.hitstop = Math.max(w.hitstop, 4); ev({ t: 'armor', pi: d.pi, x: d.px, z: d.pz }); ev({ t: 'dmg', x: d.px, z: d.pz, v, crit: false, team: 0 }); return 'armor'; }
     // パリィ：敵の攻撃が当たる直前にガード入力を押していたら、ダメージなしで弾く（敵は崩れ、カウンターの窓が開く）
-    if (a.team === 1 && d.team === 0 && d.parryT > 0 && D.grounded && (D.free() || D.state === 'block') && Math.abs(wrap(d.ang - angTo(d, a))) < Math.PI / 2) return parryHit(w, a, d);
+    if (a.team === 1 && d.team === 0 && !h.unb && (h.pw ? d.parryT2 : d.parryT) > 0 && D.grounded && (D.free() || D.state === 'block') && Math.abs(wrap(d.ang - angTo(d, a))) < Math.PI / 2) return parryHit(w, a, d);
     const ctr = a.team === 0 && d.team === 1 && D.state === 'attack' && D.atk && D.atk.def.hits.length && D.atk.f < Math.max(...D.atk.def.hits.map(q => q.st + q.act)); // 敵の出だし〜持続を潰した
     const wasAir = D.air && D.y > .05 && D.state === 'hit';
     const faced = Math.abs(wrap(d.ang - angTo(d, a))) < Math.PI / 2; // 後ろからはガードできない
@@ -501,7 +501,9 @@ DIA.sim = (function () {
     A.x = 0; A.facing = 1; D.x = Math.max(.05, fw); D.facing = -1; D.vx = -vxD;
     FR = { ox: a.px, oz: a.pz, ax: Math.cos(a.ang), az: Math.sin(a.ang) };
     const hx = Math.min(Math.max(fw, .2), (h.reach || .8) * sc * .9);
+    const ng0 = D.ng, bk0 = D.back; if (h.unb) { D.ng = false; D.back = false; } // ガード不能：自動ガードも後ろ入力も効かない
     const hp0 = D.hp, r = C().landHit(A, D, hh, def.name, 1, hx, { sp: !!def.sp });
+    if (h.unb) { D.ng = ng0; D.back = bk0; }
     if (D.hp < hp0) ev({ t: 'dmg', x: d.px, z: d.pz, v: Math.round(hp0 - D.hp), crit, team: d.team });
     if (r === 'hit' && d.team === 0 && D.hp <= 0 && d.S.sp.second && !d.secUsed) { d.secUsed = true; D.hp = 1; if (D.state === 'ko') D.state = 'down'; ev({ t: 'second', pi: d.pi }); } // 踏ん張り
     collectStop(w);
