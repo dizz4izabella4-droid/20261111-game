@@ -117,7 +117,11 @@ DIA.CASE = {
   after: { name: '残党のアジト', bossName: '残党の頭', intro: '事件は解決した。だが、逃げた者たちがまだいる', clue: '残党の連絡メモ' },
   solved: '事件解決！ 黒幕を確保した',
 };
-DIA.floorInfo = d => DIA.CASE.floors[d - 1] || DIA.CASE.after;
+// 今日のダンジョン（アーケード）は3階建て：実行犯 → 賭場の用心棒 → 黒幕。5階まで潜ると1プレイが10分を超えるため。caseMap は世界を作るとき main.js が入れる
+DIA.ARCADE_MAP = [0, 1, 4];
+DIA.caseMap = null;
+DIA.caseFloor = d => DIA.CASE.floors[DIA.caseMap ? DIA.caseMap[d - 1] : d - 1];
+DIA.floorInfo = d => DIA.caseFloor(d) || DIA.CASE.after;
 DIA.floorName = d => '地下' + d + '階 ' + DIA.floorInfo(d).name;
 // 階の特色（DESIGN 22章）。w.fm の番号（0＝なし）
 DIA.FLOOR_MODS = [null,

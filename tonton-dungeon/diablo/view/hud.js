@@ -83,6 +83,7 @@ DIA.hud = (function () {
       case 'heatEnd': say('ヒート終了', { pi: e.pi, col: '#aaa', y: .2, size: .55, life: .8 }); break;
       case 'parry': say('PARRY! +' + e.pts + (e.n >= 2 ? '　' + e.n + '連鎖 ×' + e.mul.toFixed(1) : ''), { pi: e.pi, col: '#ffd400', y: .3, size: 1.2 + Math.min(.4, e.n * .06), life: .9 }); break;
       case 'pctr': say('COUNTER ×2 +' + e.pts, { col: '#ff7a20', y: .38, size: 1.1, life: .9 }); break;
+      case 'clear': say('CLEAR!', { size: 1.7, col: '#ffd400', life: 3, y: .26 }); say(Math.floor(e.sec / 60) + ':' + String(e.sec % 60).padStart(2, '0') + '　タイムボーナス +' + e.tb, { size: .6, col: '#fff', life: 3, y: .4 }); break;
       case 'chainEnd': say('連鎖おわり（' + e.n + '）', { col: '#aaa', y: .22, size: .55, life: .8 }); break;
       case 'counter': say('COUNTER HIT', { col: '#ff4040', y: .3, size: 1.1, life: .8 }); break;
       case 'splat': say('WALL SPLAT', { col: '#fff', y: .36, size: 1.1, life: .9 }); break;

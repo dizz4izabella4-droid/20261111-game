@@ -130,6 +130,8 @@ DIA.TUNING = {
   parryCtrWin: 66, parryCtrMul: 2, parryCtrPts: 250,
   // パリィ連鎖（アーケード化 ④）：パリィが決まるたびに連鎖+1。得点が (1 + (連鎖-1)×chainStep) 倍（1発目は等倍。最大 chainMax 連鎖）。被弾か chainF F（約10秒）パリィなしで途切れる
   chainStep: .5, chainMax: 7, chainF: 600,
+  // 今日のダンジョン（3階建て）：黒幕を倒すと CLEAR。クリアボーナス＋ arcadeParSec（秒）より早いぶんだけ1秒ごとに arcadeTimePts 点
+  arcadeClearPts: 3000, arcadeParSec: 480, arcadeTimePts: 10,
   // 結果画面のランク（得点のしきい値。仮の数字：遊んでみて調整）
   ranks: [['S', 30000], ['A', 15000], ['B', 6000], ['C', 0]],
   // カウンターヒット：敵の出だし〜持続を潰すと膝から崩れる

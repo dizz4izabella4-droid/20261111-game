@@ -19,7 +19,7 @@ DIA.world = (function () {
       frame: 0, seed: o.seed >>> 0, rng: (o.seed >>> 0) || 1, hitstop: 0, np: o.players.length, team: 0, together: false, M: o.method, depth: 1, nextId: 1,
       pl: [], en: [], items: [], props: [], dg: null,
       st: { over: false, clear: false, endT: 0, boss: null, bossKO: false, descendT: 0, room: -1, msgRoom: -1, choose: null, clue: false, solved: false, bossKind: 'boss' },
-      score: { kills: 0, maxCombo: 0, pts: 0, frames: 0, floors: 0, best: null, clues: 0, maxStreak: 0, perfects: 0, blasts: 0, mimics: 0, altars: 0, maxChain: 0, parries: 0 }, // 後ろの5つは結果画面の記録・称号用（DESIGN 23章）
+      score: { kills: 0, maxCombo: 0, pts: 0, frames: 0, floors: 0, best: null, clues: 0, maxStreak: 0, perfects: 0, blasts: 0, mimics: 0, altars: 0, maxChain: 0, parries: 0, clearSec: 0, timePts: 0 }, // 後ろの5つは結果画面の記録・称号用（DESIGN 23章）
       combo: { ent: -1 }, streak: 0, streakT: 0, chain: 0, chainT: 0, fm: 0, proj: [], ev: [], quiet: !!o.quiet, hashes: [], log: [], pend: [],
     };
     o.players.forEach((f, i) => {
@@ -45,7 +45,7 @@ DIA.world = (function () {
     for (const e of w.en) { e.alive = false; e.gone = true; e.f.atk = null; e.px = e.pz = -99; }
     for (const p of w.pl) { p.secUsed = false; if (p.down) { resetFighter(p.f); p.f.hp = Math.min(p.hpMax, T().reviveHp); p.down = false; } p.rv = 0; p.room = -1; p.uw = 0; p.heatT = 0; p.hurtBy = -1; p.px = dg.start.px + (w.np > 1 ? (p.pi ? .6 : -.6) : 0); p.pz = dg.start.pz; p.ang = -Math.PI / 2; p.lock = -1; const f = p.f; f.state = 'idle'; f.atk = null; f.vx = 0; f.vy = 0; f.y = 0; f.x = 0; f.stun = 0; f.endCombo(); }
     w.st.boss = null; w.st.bossKO = false; w.st.room = -1; w.st.descendT = 0; w.st.clue = false;
-    const B = DIA.CASE.floors[depth - 1]; w.st.bossKind = B ? B.boss : ['boss', 'boss2', 'boss3'][BELT.rndInt(w, 3)];
+    const B = DIA.caseFloor(depth); w.st.bossKind = B ? B.boss : ['boss', 'boss2', 'boss3'][BELT.rndInt(w, 3)];
   }
   /* ---------- ハクスラ：装備を1つ作る（種つき乱数）。ilvl＝落ちた階、bonus＝レア度の上乗せ、min＝最低のレア度 ---------- */
   const R = w => BELT.rnd(w), RI = (w, n) => BELT.rndInt(w, n);

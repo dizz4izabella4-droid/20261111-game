@@ -639,8 +639,11 @@ DIA.sim = (function () {
       const br = w.dg.rooms[w.st.boss.room]; if (br) br.queue = [];
       for (const e of w.en) if (e.alive && e !== w.st.boss && e.f.state !== 'ko') { e.f.hp = 0; e.f.state = 'ko'; e.f.vy = 3; e.f.vx = -3; e.f.y = .02; }
       if (w.dg.stairs) { w.dg.stairs.open = true; ev({ t: 'stairs' }); }
+      if (w.daily && DIA.floorInfo(w.depth).final) arcadeClear(w);
     }
   }
+  // 今日のダンジョン：黒幕を倒したら CLEAR。クリアボーナス＋タイムボーナス（早いほど多い）。st.clear で世界が止まり、少しして結果画面
+  function arcadeClear(w) { const t = T(), sec = Math.round(w.frame / 60), tb = Math.max(0, t.arcadeParSec - sec) * t.arcadeTimePts; w.st.clear = true; w.score.clearSec = sec; w.score.timePts = tb; w.score.pts += t.arcadeClearPts + tb; ev({ t: 'clear', sec, tb }); }
   function stairsStep(w) {
     const s = w.dg.stairs; if (!s || !s.open || w.st.over) return;
     if (w.st.descendT > 0) { if (--w.st.descendT === 0) { w.score.floors++; DIA.world.newFloor(w, w.depth + 1); ev({ t: 'floor', depth: w.depth }); offerPerks(w); } return; }

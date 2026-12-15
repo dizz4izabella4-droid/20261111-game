@@ -404,6 +404,12 @@ const TEST = async () => {
     ok('今日のダンジョン：日付から決まる種・新品の主人公・1階から', /^\d{4}-\d{2}-\d{2}$/.test(id) && sd === +id.replace(/-/g, '') && W.daily === id && W.seed === sd && W.depth === 1 && W.pl[0].lv === 1 && !Object.keys(W.pl[0].gear).length, id + '・種 ' + W.seed + '・Lv' + W.pl[0].lv + '・階 ' + W.depth);
     W.pl[0].lv = 9; CF_DIABLO.syncSave(true); ok('今日のダンジョン：持ち越し・保存はしない', CF_DIABLO.save.hero[0].lv === 7, '保存の Lv' + CF_DIABLO.save.hero[0].lv);
     CF_DIABLO.restart(sd, 1, id); await w(100); ok('今日のダンジョン：同じ日は同じ間取り', JSON.stringify([CF_DIABLO.world.dg.start, CF_DIABLO.world.dg.stairs]) === a, id);
+    // 3階建て：実行犯→賭場の用心棒→黒幕（最終）。黒幕を倒すと CLEAR（クリアボーナス＋タイムボーナス）
+    { const W2 = CF_DIABLO.world, p = W2.pl[0], t = DIA.TUNING.tile; W2.quiet = true;
+      ok('今日のダンジョン：3階建て（実行犯→賭場の用心棒→黒幕）', DIA.floorInfo(1).bossName === '実行犯' && DIA.floorInfo(2).bossName === '賭場の用心棒' && DIA.floorInfo(3).final === true, DIA.floorInfo(1).bossName + '/' + DIA.floorInfo(2).bossName + '/' + DIA.floorInfo(3).bossName);
+      DIA.world.newFloor(W2, 3); const br = W2.dg.rooms.find(r => r.boss); p.px = (br.cx + .5) * t; p.pz = (br.cy + 2.5) * t;
+      for (let i = 0; i < 30; i++) DIA.sim.step(W2, [0]); const b = W2.st.boss, pts0 = W2.score.pts; if (b) { b.f.hp = 0; b.f.state = 'ko'; } for (let i = 0; i < 40; i++) DIA.sim.step(W2, [0]);
+      ok('3階の黒幕を倒すと CLEAR（クリア＋タイムボーナス）', !!b && b.kind === 'boss3' && W2.st.clear && W2.score.clearSec > 0 && W2.score.timePts > 0 && W2.score.pts - pts0 >= DIA.TUNING.arcadeClearPts + W2.score.timePts, (b && b.kind) + '・clear ' + W2.st.clear + '・' + W2.score.clearSec + '秒・ボーナス ' + W2.score.timePts); }
     // 画面：出発画面に「今日のダンジョン」→押すと始まる→結果画面（日付・今日のベスト・倉庫なし・コピー）
     const mn = () => document.getElementById('diaMenu'); CF_DIABLO.preRun(); const dyb = mn().querySelector('button[data-a=dy]');
     ok('出発画面に「今日のダンジョン」ボタンがある', !!dyb && dyb.textContent.includes(id) && mn().textContent.includes('持ち越しなし'), dyb ? dyb.textContent : 'なし');
@@ -412,7 +418,7 @@ const TEST = async () => {
     ok('結果画面：日付・ランク・今日のベスト・コピーボタン／倉庫の行なし', rt.includes('今日のダンジョン ' + id) && rt.includes('RANK B') && rt.includes('今日のベスト') && !rt.includes('持ち物は倉庫へ') && !!mn().querySelector('button[data-a=sh]') && !mn().querySelector('button[data-a=st]'), rt.slice(0, 60));
     const shb = mn().querySelector('button[data-a=sh]'); if (shb) shb.click(); await w(200); ok('結果をコピー：できない環境でも、共有文がその場に出る', !!mn().querySelector('textarea') ? mn().querySelector('textarea').value.includes('RANK B') && mn().querySelector('textarea').value.includes('daily=1') : (shb && shb.textContent === 'コピーしました'), shb ? shb.textContent : '');
     mn().querySelector('button[data-a=re]').click(); await w(100); ok('もう一度（同じダンジョン）で同じ日の1階から', CF_DIABLO.world.daily === id && CF_DIABLO.world.seed === sd && CF_DIABLO.world.depth === 1, String(CF_DIABLO.world.daily));
-    CF_DIABLO.restart(sd); await w(100); ok('ふつうの挑戦は日替わりにならない', !CF_DIABLO.world.daily, String(CF_DIABLO.world.daily)); CF_DIABLO.resetSave(); }
+    CF_DIABLO.restart(sd); await w(100); ok('ふつうの挑戦は日替わりにならない（筋書きも5階建てのまま）', !CF_DIABLO.world.daily && DIA.floorInfo(3).bossName === '密輸屋' && DIA.floorInfo(5).final === true, String(CF_DIABLO.world.daily) + '・3階 ' + DIA.floorInfo(3).bossName); CF_DIABLO.resetSave(); }
   CF_DIABLO.restart(5); CF_DIABLO.bot(true); await w(20000); CF_DIABLO.bot(false);
   const W = CF_DIABLO.world, v = CF_DIABLO.verify(); ok('同じ入力で再生して一致', v.ok && v.n >= 5, v.n + '回の比べ合わせ（' + W.frame + 'F・倒した敵 ' + W.score.kills + '）');
   return R;

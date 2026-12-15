@@ -15,7 +15,7 @@
     for (const s of pl.concat(pool.map(p => p.f))) s.R.root.visible = false;
     return { pl, pool };
   }
-  const newWorld = (sd, quiet, init) => { const x = DIA.world.create({ seed: sd, players: cast.pl, pool: cast.pool, method: DIA.METHODS.top, quiet, heroes: init.heroes, depth: init.depth }); x.init = init; x.daily = init.daily || null; return x; };
+  const newWorld = (sd, quiet, init) => { DIA.caseMap = init.daily ? DIA.ARCADE_MAP : null; const x = DIA.world.create({ seed: sd, players: cast.pl, pool: cast.pool, method: DIA.METHODS.top, quiet, heroes: init.heroes, depth: init.depth }); x.init = init; x.daily = init.daily || null; return x; };
   function begin(sd, depth, daily) {
     seed = sd >>> 0; DIA.view.stop(); const init = daily ? { heroes: [hero0(), hero0()].slice(0, np), depth: 1, daily } : { heroes: JSON.parse(JSON.stringify(save.hero.slice(0, np))), depth: depth || 1 }; // 今日のダンジョン：新品の主人公で1階から（持ち越しなし）
     w = newWorld(seed, false, init); acc = 0; paused = false; ending = false; runDone = false; lastDepth = w.depth; menu.classList.remove('on');
@@ -111,7 +111,7 @@
       acc += dt; let n = 0;
       while (acc >= C.DT && n < 5) { acc -= C.DT; n++; DIA.sim.step(w, DIA.controls.sample(w)); }
       if (n >= 5) acc = 0;
-      if (w.st.over && w.st.endT > 120 && !ending) { ending = true; result(); }
+      if ((w.st.over || w.st.clear) && w.st.endT > 120 && !ending) { ending = true; result(); }
     }
     DIA.controls.update(w); DIA.view.frame(paused ? 0 : dt); if (split) DIA.view.renderSplit(split); else C.PIX.render(); DIA.hud.draw(paused ? 0 : dt);
   }
@@ -167,17 +167,18 @@
     const L = [['パリィ', s.parries], ['最大パリィ連鎖', s.maxChain], ['最大連続撃破', s.maxStreak], ['パーフェクト', s.perfects], ['樽の爆発', s.blasts], ['ミミックを暴いた', s.mimics], ['祭壇に捧げた', s.altars]].filter(([, v]) => v > 0).map(([k, v]) => k + ' ' + v).join('　'), tt = DIA.titleOf(s);
     return (L ? '<tr><td>記録</td><td>' + L + '</td></tr>' : '') + (tt ? '<tr><td>称号</td><td style="color:#ffd400">' + tt + '</td></tr>' : '');
   }
+  const mmss = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
   const rankOf = pts => { for (const [r, n] of T().ranks) if (pts >= n) return r; return 'C'; };
   const RANK_COL = { S: '#ff6ad5', A: '#ffd400', B: '#9cf', C: '#ccc' };
   function shareResult() { // 今日のダンジョンの結果を文章にしてコピー（友達に貼って競う）
-    const s = w.score, txt = 'とんとんダンジョン　今日のダンジョン ' + w.daily + '\nRANK ' + rankOf(s.pts) + '　' + s.pts + '点　地下' + w.depth + '階\nパリィ ' + s.parries + '　最大連鎖 ' + s.maxChain + '\n' + location.origin + location.pathname + '?mode=diablo&daily=1', b = menu.querySelector('[data-a=sh]');
+    const s = w.score, txt = 'とんとんダンジョン　今日のダンジョン ' + w.daily + '\n' + (w.st.clear ? 'CLEAR ' + mmss(s.clearSec) + '　' : '') + 'RANK ' + rankOf(s.pts) + '　' + s.pts + '点　地下' + w.depth + '階\nパリィ ' + s.parries + '　最大連鎖 ' + s.maxChain + '\n' + location.origin + location.pathname + '?mode=diablo&daily=1', b = menu.querySelector('[data-a=sh]');
     const done = ok => { if (b) b.textContent = ok ? 'コピーしました' : '下の文章をコピーしてください';
       if (!ok && !menu.querySelector('textarea')) { const t = document.createElement('textarea'); t.readOnly = true; t.value = txt; t.rows = 4; t.style.cssText = 'width:100%;margin-top:8px;font-size:12px'; t.onfocus = () => t.select(); menu.firstChild.appendChild(t); } }; // コピーできない環境では、文章をその場に出す
     try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); }
   }
   function result(note) {
     const s = w.score, lost = syncSave(true), rk = rankOf(s.pts);
-    showMenu('<h3>' + (w.daily ? '今日のダンジョン ' + w.daily : 'ゲームオーバー') + '　<span style="color:' + RANK_COL[rk] + ';font-size:1.6em">RANK ' + rk + '</span></h3><table><tr><td>たどり着いた階</td><td>地下 ' + w.depth + ' 階</td></tr><tr><td>倒した敵</td><td>' + s.kills + '</td></tr><tr><td>最大コンボ</td><td>' + s.maxCombo + '</td></tr>' +
+    showMenu('<h3>' + (w.daily ? '今日のダンジョン ' + w.daily + (w.st.clear ? ' CLEAR!' : '') : 'ゲームオーバー') + '　<span style="color:' + RANK_COL[rk] + ';font-size:1.6em">RANK ' + rk + '</span></h3><table><tr><td>たどり着いた階</td><td>地下 ' + w.depth + ' 階</td></tr>' + (s.clearSec ? '<tr><td>クリアタイム</td><td>' + mmss(s.clearSec) + '（タイムボーナス +' + s.timePts + '）</td></tr>' : '') + '<tr><td>倒した敵</td><td>' + s.kills + '</td></tr><tr><td>最大コンボ</td><td>' + s.maxCombo + '</td></tr>' +
       '<tr><td>証拠</td><td>' + s.clues + ' / ' + w.depth + (w.st.solved ? '（事件解決）' : '') + '</td></tr>' + best() +
       recordRows(s) + w.pl.map((p, i) => '<tr><td>レベル' + (w.np > 1 ? ' ' + (i + 1) + 'P' : '') + '</td><td>Lv' + p.lv + '</td></tr>').join('') + (w.daily ? '' : '<tr><td>持ち物は倉庫へ</td><td>' + save.stash.length + ' / ' + T().stashMax + (lost ? '（' + lost + '個入りきらず）' : '') + '</td></tr>') + '<tr><td>時間</td><td>' + fmtT(s.frames) + '</td></tr><tr><td>得点</td><td>' + s.pts + '</td></tr></table>' + (note ? '<small>' + note + '</small>' : '') +
       '<div class="row"><button data-a="re">' + (w.daily ? 'もう一度（同じダンジョン）' : 'もう一度') + '</button>' + (w.daily ? '<button data-a="sh">結果をコピー</button>' : '<button data-a="st">倉庫・装備</button>') + '<button data-a="vf">同じ入力で再生して確かめる</button><button data-a="ti">タイトルへ</button></div>',
