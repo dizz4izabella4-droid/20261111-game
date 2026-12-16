@@ -11,14 +11,18 @@
     back: -.04, up: .03,    // 頭の中心からカメラをずらす量（m）。back はマイナスで少し前（後ろにすると自分の肩・背中が映り込む）
     pitch: 14,              // 見下ろす角度（度）。拳と蹴りが画面の下に入る
     hfov: 94,               // 横の画角（度）。縦画面のモニターは 16:9 なので縦 約64度（2026-12-16 に一度 66 にしたが「近すぎて相手の顔が見えない」で戻した）
+    headTop: .22,           // 相手の頭の骨から頭のてっぺんまで（m）
+    headIn: .86,            // 相手の頭のてっぺんを、画面の中心から上端までの何割に収めるか（1＝上端ぎりぎり）
+    pitchMin: -30, pitchMax: 32, // 相手の頭を追って上下できる範囲（度。マイナスは見上げる）。跳んだ相手・倒れた相手のため
+    pitchFollow: .25,       // 上下の角度が相手の頭に付いていく速さ（1＝そのまま）
     near: .05,              // 近くの切り口（m）
     follow: .45,            // カメラが頭の位置に付いていく速さ（1＝そのまま）
     stepRepeat: true,       // ←→を押し続けると横移動を繰り返す（回り込み）
     charMul: 3,             // 人（2人の体と武器）の解像度：内部解像度の何倍か。3＝仕上がりの画面と同じ細かさ（2026-12-16 利用者「キャラだけ上げる」）
     bgDiv: 2,               // 背景の解像度：内部解像度の何分の1か（2026-12-16 利用者「背景はさらに下げていい」）。整数にすると拡大のドットがそろう
   };
-  const st = { on: false, np: 1, keep: null, crouch: [0, 0], jump: [0, 0], key: { crouch: 0, jump: 0 }, side: [0, 0], stepBuf: [0, 0], stepDir: ['', ''], eye: [null, null] };
-  const V = () => new THREE.Vector3(), _v = V(), _f = V(), _t = V();
+  const st = { on: false, np: 1, keep: null, crouch: [0, 0], jump: [0, 0], key: { crouch: 0, jump: 0 }, side: [0, 0], stepBuf: [0, 0], stepDir: ['', ''], eye: [null, null], pitch: [null, null] };
+  const V = () => new THREE.Vector3(), _v = V(), _f = V(), _t = V(), _o = V();
   const titleOn = () => { const e = document.getElementById('ov-title'); return !!(e && e.classList.contains('on')); };
 
   /* ---------- 3. 方向の読み替え（T の readHuman・readDirs から毎フレーム呼ばれる） ---------- */
@@ -68,6 +72,17 @@
     const b = headBone(P); if (b) b.scale.setScalar(hide ? .001 : 1);
     for (const f of PIX.faces) { let o = f; while (o.parent && o !== P.R.root) o = o.parent; if (o === P.R.root) f.visible = !hide; }
   }
+  /* 見下ろす角度（度）：ふだんは TUNE.pitch。相手の頭が画面の上から切れそうなら起こし、下から切れそうなら（倒れたとき）伏せる（2026-12-17）
+     密着すると全身は入らないので、足もとより顔を優先する */
+  const D2R = Math.PI / 180;
+  function wantPitch(P, e, asp) {
+    const b = headBone(P === C.P1 ? C.P2 : C.P1); if (!b) return TUNE.pitch;
+    b.updateWorldMatrix(true, false); b.getWorldPosition(_o);
+    const d = Math.max(.3, (_o.x - e.x) * _f.x + (_o.z - e.z) * _f.z), up = (_o.y + TUNE.headTop - e.y) / d, lo = (_o.y - e.y) / d;
+    const t = Math.atan(TUNE.headIn * Math.tan(TUNE.hfov * D2R / 2) / asp) / D2R;
+    const p = Math.max(Math.min(TUNE.pitch, t - Math.atan(up) / D2R), -Math.atan(lo) / D2R - t);
+    return Math.max(TUNE.pitchMin, Math.min(TUNE.pitchMax, p));
+  }
   function aimCam(P, i, asp) {
     const b = headBone(P);
     if (b) { b.updateWorldMatrix(true, false); b.getWorldPosition(_v); _v.y += .07; } else _v.set(P.x, P.y + 1.5, P.z);
@@ -75,8 +90,9 @@
     _v.addScaledVector(_f, -TUNE.back); _v.y += TUNE.up;
     const e = st.eye[i] || (st.eye[i] = _v.clone()); e.lerp(_v, TUNE.follow);
     cam.position.copy(e);
+    const wp = wantPitch(P, e, asp), pt = st.pitch[i] = st.pitch[i] == null ? wp : st.pitch[i] + (wp - st.pitch[i]) * TUNE.pitchFollow;
     const sh = C.shake; if (sh > 0) { cam.position.x += (Math.random() - .5) * sh; cam.position.y += (Math.random() - .5) * sh; }
-    _t.copy(e).addScaledVector(_f, 3); _t.y -= 3 * Math.tan(TUNE.pitch * Math.PI / 180);
+    _t.copy(e).addScaledVector(_f, 3); _t.y -= 3 * Math.tan(pt * D2R);
     cam.up.set(0, 1, 0); cam.lookAt(_t);
     const fov = 2 * Math.atan(Math.tan(TUNE.hfov * Math.PI / 360) / asp) * 180 / Math.PI;
     if (cam.fov !== fov || cam.aspect !== asp || cam.near !== TUNE.near) { cam.fov = fov; cam.aspect = asp; cam.near = TUNE.near; cam.updateProjectionMatrix(); PIX.faceU.near.value = TUNE.near; }
@@ -162,7 +178,7 @@
   function start(o) {
     st.np = o && o.players === 2 ? 2 : 1;
     if (!st.on) st.keep = { vs2: C.VS2, face: C.FACE, mode: C.MODE };
-    st.on = true; st.live = false; st.eye = [null, null]; st.crouch = [0, 0]; st.jump = [0, 0]; st.side = [0, 0]; st.stepBuf = [0, 0];
+    st.on = true; st.live = false; st.eye = [null, null]; st.pitch = [null, null]; st.crouch = [0, 0]; st.jump = [0, 0]; st.side = [0, 0]; st.stepBuf = [0, 0];
     C.setMode('T'); C.setVs(st.np > 1, st.np > 1); C.setInputHook(hook); C.setNoGuard(true);
     unlabel(); bindBtns(); document.body.classList.add('fps'); document.body.classList.remove('demo'); // URL から入ったとき、読み込み中に始まったデモの印が残らないように
     PIX.render = render;
