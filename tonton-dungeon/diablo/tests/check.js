@@ -414,7 +414,7 @@ const TEST = async () => {
     const mn = () => document.getElementById('diaMenu'); CF_DIABLO.preRun(); const dyb = mn().querySelector('button[data-a=dy]');
     ok('出発画面に「今日のダンジョン」ボタンがある', !!dyb && dyb.textContent.includes(id) && mn().textContent.includes('持ち越しなし'), dyb ? dyb.textContent : 'なし');
     if (dyb) dyb.click(); await w(100); const dw = CF_DIABLO.world; ok('ボタンを押すと今日のダンジョンが始まる', dw.daily === id && dw.depth === 1 && !mn().classList.contains('on'), String(dw.daily));
-    dw.score.pts = 7000; dw.score.parries = 5; dw.score.maxChain = 3; CF_DIABLO.result(); const rt = mn().textContent;
+    dw.score.pts = 95000; dw.score.parries = 5; dw.score.maxChain = 3; CF_DIABLO.result(); const rt = mn().textContent;
     ok('結果画面：日付・ランク・今日のベスト・コピーボタン／倉庫の行なし', rt.includes('今日のダンジョン ' + id) && rt.includes('RANK B') && rt.includes('今日のベスト') && !rt.includes('持ち物は倉庫へ') && !!mn().querySelector('button[data-a=sh]') && !mn().querySelector('button[data-a=st]'), rt.slice(0, 60));
     const shb = mn().querySelector('button[data-a=sh]'); if (shb) shb.click(); await w(200); ok('結果をコピー：できない環境でも、共有文がその場に出る', !!mn().querySelector('textarea') ? mn().querySelector('textarea').value.includes('RANK B') && mn().querySelector('textarea').value.includes('daily=1') : (shb && shb.textContent === 'コピーしました'), shb ? shb.textContent : '');
     mn().querySelector('button[data-a=re]').click(); await w(100); ok('もう一度（同じダンジョン）で同じ日の1階から', CF_DIABLO.world.daily === id && CF_DIABLO.world.seed === sd && CF_DIABLO.world.depth === 1, String(CF_DIABLO.world.daily));
