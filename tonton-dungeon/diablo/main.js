@@ -113,7 +113,7 @@
       if (n >= 5) acc = 0;
       if ((w.st.over || w.st.clear) && w.st.endT > 120 && !ending) { ending = true; result(); }
     }
-    DIA.controls.update(w); DIA.view.frame(paused ? 0 : dt); if (split) DIA.view.renderSplit(split); else C.PIX.render(); DIA.hud.draw(paused ? 0 : dt);
+    DIA.controls.update(w); DIA.view.frame(paused ? 0 : dt); if (split) DIA.view.renderSplit(split); else DIA.view.render(); DIA.hud.draw(paused ? 0 : dt);
   }
 
   /* ---------- 画面の割り付け（縦画面：上がモニター、下が操作） ---------- */

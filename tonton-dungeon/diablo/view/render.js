@@ -21,7 +21,7 @@ DIA.view = (function () {
     BELT.shards.init(C);
     for (const e of w.pl.concat(w.en)) e.f.R.root.visible = false;
   }
-  function stop() { C && C.fxClear(); for (const [, m] of monM) m.obj && S.remove(m.obj); monM.clear(); clearFloor(); BELT.shards.dispose(); for (const [, m] of fistM) m.forEach(o => o.parent && o.parent.remove(o)); fistM.clear(); if (C) { C.ROOM.visible = true; if (bg0 !== null) S.background = bg0; bg0 = null; } w = null; }
+  function stop() { C && C.fxClear(); for (const [, m] of monM) m.obj && S.remove(m.obj); monM.clear(); clearFloor(); BELT.shards.dispose(); for (const [, m] of fistM) m.forEach(o => o.parent && o.parent.remove(o)); fistM.clear(); if (C) { C.ROOM.visible = true; if (bg0 !== null) S.background = bg0; bg0 = null; C.PIX.faceU.dep.value = C.PIX.rt.depthTexture; S.traverse(o => o.layers.disable(HI.L)); } w = null; }
   function clearFloor() { wallM = null; wallList = []; if (root) { S.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } root = null; itemM.clear(); propM.clear(); stairsM = null; warns = []; projM.clear(); lockMs = []; feet = []; shadows = []; SHADOW_G = null; heats = []; }
 
   /* ---------- 階の床と壁（InstancedMesh：床・壁とも、部屋の見た目の種類ごとに1回の描画） ---------- */
@@ -271,6 +271,60 @@ DIA.view = (function () {
   // カメラをその人の位置に合わせる（進めない。2人のときは描く前に呼ぶ）
   function aim(i) { const v = views[i], c = { cx: v.cx, cz: v.cz }; w.M.camera(C.cam, w, c, i); const t = T(), pt = t.camPitch * Math.PI / 180;
     const cd = t.camDist * (1 - punch); C.cam.position.set(v.cx + jx, .9 + Math.sin(pt) * cd + jy, v.cz + Math.cos(pt) * cd); C.cam.lookAt(v.cx + jx, .9 + jy, v.cz); C.cam.updateMatrixWorld(); }
+  /* ---------- 人だけ細かく、ほかは粗く（2026-12-16 利用者「キャラクターだけ解像度上げて、その他は下げていい」） ----------
+     1. 背景：人（プレイヤー・敵・モンスター）を隠して、内部解像度の 1/HI.bgDiv に描く（奥行きも取る）
+     2. 人：人と、いつも手前に出る演出（火花など depthTest なしの絵）だけを layer HI.L に入れ、仕上がりの画面と同じ細かさで透明の上に描く
+     3. 重ねる：人の奥行きと背景の奥行きを比べ、壁の陰に入った所は隠す（背景の奥行きは粗いので HI.eps だけ甘くする）。走査線は背景だけ
+     顔写真の板は今までどおり最後に重ね、腕で隠れる判定には 2 の奥行きを使う */
+  const HI = { L: 3, bgDiv: 2, eps: .25, bg: null };
+  function hiInit() {
+    if (HI.bg) return; const o = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false };
+    const mk = () => { const r = new THREE.WebGLRenderTarget(4, 4, o); r.texture.encoding = THREE.sRGBEncoding; r.depthTexture = new THREE.DepthTexture(4, 4); r.depthTexture.type = THREE.UnsignedIntType; return r; };
+    HI.bg = mk(); HI.ch = mk(); HI.c = new THREE.Color();
+    HI.mat = new THREE.ShaderMaterial({
+      uniforms: { bg: { value: HI.bg.texture }, bgd: { value: HI.bg.depthTexture }, ch: { value: HI.ch.texture }, chd: { value: HI.ch.depthTexture }, res: C.PIX.mat.uniforms.res, crt: C.PIX.mat.uniforms.crt, flip: { value: 0 }, near: { value: .1 }, far: { value: 60 }, eps: { value: HI.eps } },
+      vertexShader: C.PIX.mat.vertexShader,
+      fragmentShader: '#include <packing>\nuniform sampler2D bg, bgd, ch, chd; uniform vec2 res; uniform float crt, flip, near, far, eps; varying vec2 vUv;\n' +
+        'void main(){ vec2 uv = flip > 1.5 ? 1. - vUv : flip > .5 ? vec2(vUv.x, 1. - vUv.y) : vUv; vec3 c = texture2D(bg, uv).rgb;\n' +
+        ' if (crt > .5) { float y = fract(uv.y * res.y); c *= .72 + .28 * sin(y * 3.14159); }\n' + // 走査線は背景だけ（今までと同じ細かさ）
+        ' vec4 k = texture2D(ch, uv); if (k.a > .001) { float dc = texture2D(chd, uv).x; bool vis = dc > .99999;\n' + // 奥行きのない所＝手前に出る演出だけ
+        '  if (!vis) vis = perspectiveDepthToViewZ(dc, near, far) > perspectiveDepthToViewZ(texture2D(bgd, uv).x, near, far) - eps;\n' +
+        '  if (vis) c = c * (1. - k.a) + k.rgb; }\n' +
+        ' if (crt > .5) { vec2 d = vUv - .5; c *= 1.12 - dot(d, d) * 1.1; }\n' +
+        ' gl_FragColor = vec4(c, 1.); }',
+      depthTest: false, depthWrite: false });
+    HI.scene = new THREE.Scene(); HI.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), HI.mat));
+  }
+  function hiList() {
+    const a = []; if (!w) return a;
+    for (const e of w.pl.concat(w.en)) if (e.f.R.root.visible) a.push(e.f.R.root);
+    for (const [, m] of monM) if (m.obj && m.obj.visible) a.push(m.obj);
+    for (const o of S.children) if (o.visible && o.material && o.material.depthTest === false) a.push(o); // 火花・絵のエフェクト（もとから何より手前に出る）
+    return a;
+  }
+  // 背景を bw×bh の 1/bgDiv、人を cw×ch で描く（カメラは呼ぶ前に合わせておく）
+  function hiDraw(bw, bh, cw, ch) {
+    hiInit(); const R = C.R, list = hiList(), vis = list.map(o => o.visible), ac = R.autoClear;
+    const b0 = Math.max(1, Math.round(bw / HI.bgDiv)), b1 = Math.max(1, Math.round(bh / HI.bgDiv));
+    if (HI.bg.width !== b0 || HI.bg.height !== b1) HI.bg.setSize(b0, b1);
+    if (HI.ch.width !== cw || HI.ch.height !== ch) HI.ch.setSize(cw, ch);
+    R.autoClear = true; list.forEach(o => { o.visible = false; }); R.setRenderTarget(HI.bg); R.render(S, C.cam); list.forEach((o, k) => { o.visible = vis[k]; });
+    for (const o of S.children) if (o.isLight) o.layers.enable(HI.L); // 光も同じ layer に入れないと、人だけ描くとき真っ暗になる
+    for (const r of list) r.traverse(o => { if (!(o.userData && o.userData.facePlate)) o.layers.enable(HI.L); });
+    const sb = S.background, ca = R.getClearAlpha(); R.getClearColor(HI.c); S.background = null; R.setClearColor(0x000000, 0); C.cam.layers.set(HI.L);
+    R.setRenderTarget(HI.ch); R.render(S, C.cam);
+    C.cam.layers.set(0); S.background = sb; R.setClearColor(HI.c, ca); R.setRenderTarget(null); R.autoClear = ac;
+    const u = HI.mat.uniforms; u.near.value = C.cam.near; u.far.value = C.cam.far; u.eps.value = HI.eps; C.PIX.faceU.dep.value = HI.ch.depthTexture;
+  }
+  function hiCompose(flip) { HI.mat.uniforms.flip.value = flip; C.R.render(HI.scene, C.PIX.cam); }
+  // 1人：PIX.render の代わり（画面いっぱいに描く。出力は内部解像度の3倍）
+  function render() {
+    if (!w) return C.PIX.render(); const R = C.R, P = C.PIX, [bw, bh] = P.dims(P.lvl), W3 = bw * 3, H3 = bh * 3;
+    if (P.face) return P.render(); // 対面の1画面はダンジョンでは使わない（念のため今までの描き方）
+    R.info.reset(); P.mat.uniforms.crt.value = P.crt ? 1 : 0;
+    hiDraw(bw, bh, W3, H3); P.calls = R.info.render.calls; P.tris = R.info.render.triangles;
+    hiCompose(0); P.hiFaces([[0, false]], W3, H3);
+  }
   /* ---------- 2人：画面を上下に分ける（対戦台方式）。下＝1P、上＝2P（180度回して写す）
      1人ぶんずつ低解像度に描いて、画面の決まった枠へ貼る。L＝{ W, H, k, view:{x,y,w,h}（1P の枠。CSS の座標） } ---------- */
   function renderSplit(L) {
@@ -279,10 +333,10 @@ DIA.view = (function () {
     P.mat.uniforms.crt.value = P.crt ? 1 : 0; R.info.reset();
     R.setRenderTarget(null); R.setViewport(0, 0, cw, ch); R.setScissorTest(false); R.clear();
     w.pl.forEach((p, i) => {
-      aim(i); R.setRenderTarget(P.rt); R.autoClear = true; R.render(S, C.cam); R.setRenderTarget(null);
+      aim(i); const [bw, bh] = P.dims(P.lvl); hiDraw(bw, bh, Math.round(v.w * L.k), Math.round(v.h * L.k));
       const x = i ? L.W - v.x - v.w : v.x, y = i ? L.H - v.y - v.h : v.y;
       R.autoClear = false; R.setViewport(x * L.k, (L.H - y - v.h) * L.k, v.w * L.k, v.h * L.k);
-      P.mat.uniforms.flip.value = i ? 2 : 0; R.render(P.scene, P.cam);
+      hiCompose(i ? 2 : 0);
       if (P.faces && P.faces.length) { const rot0 = P.rot; P.rot = true; // 顔写真の板（男性素体）：この人のカメラのまま、枠の中に高解像度で重ねる。上の2Pは180度回す
         P.hiFaces([[Math.round((L.H - y - v.h) * L.k), !!i, Math.round(x * L.k), Math.round(v.w * L.k), Math.round(v.h * L.k)]], cw, ch); P.rot = rot0; R.setViewport(0, 0, cw, ch); R.autoClear = false; }
     });
@@ -403,5 +457,5 @@ DIA.view = (function () {
   let v1 = null;
   function project(x, y, z) { v1 = v1 || new THREE.Vector3(); v1.set(x, y, z).project(C.cam); return [(v1.x + 1) / 2, (1 - v1.y) / 2, v1.z]; }
   const monLoaded = () => [...monM.values()].filter(m => m.obj && m.obj.visible).length; // 確かめ用
-  return { monLoaded, start, stop, frame, aim, renderSplit, project, get view() { return view; } };
+  return { monLoaded, start, stop, frame, aim, render, renderSplit, project, HI, get view() { return view; } };
 })();
