@@ -477,7 +477,7 @@ addEventListener('resize', resize); resize();
 let acc = 0, last = performance.now();
 /* ---------- フレームレート：表示（F2 か URL に ?fps、localStorage crimeFight.fps）と動的解像度 ---------- */
 const PERF = { show: false, n: 0, sum: 0, worst: 0, t: 0, slow: 0, good: 0, since: 0 };
-PERF.show = true; try { PERF.show = /[?&]fps\b/.test(location.search) || localStorage.getItem('crimeFight.fps') !== '0'; } catch (e) { } // 開発段階なので初期値は表示（F2 で切り替え）
+PERF.show = false; try { PERF.show = /[?&]fps\b/.test(location.search) || localStorage.getItem('crimeFight.fps') === '1'; } catch (e) { } // 初期値は隠す（F2 か ?fps で表示）
 const fpsEl = document.createElement('div'); fpsEl.id = 'fps'; document.body.appendChild(fpsEl);
 fpsEl.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:60;font:12px/1.3 monospace;color:#9f9;background:rgba(0,0,0,.6);padding:2px 6px;pointer-events:none;white-space:pre;display:' + (PERF.show ? 'block' : 'none');
 addEventListener('keydown', e => { if (e.code !== 'F2') return; e.preventDefault(); PERF.show = !PERF.show; fpsEl.style.display = PERF.show ? 'block' : 'none'; try { localStorage.setItem('crimeFight.fps', PERF.show ? '1' : '0'); } catch (e2) { } });

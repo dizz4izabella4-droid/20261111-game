@@ -550,7 +550,7 @@ QUALITY = r"""() => {
   ok('画質：標準は霧とほこり（光の筋はなし）', e1 === 1 && b.fog && b.dust > 0 && b.shafts === 0, b);
   ok('画質：高は霧・多めのほこり・光の筋3枚', e2 === 2 && c.fog && c.dust > b.dust && c.shafts === 3, c);
   ok('画質：壁の根元の影は標準・高にある（低にはない）', a.ao === false && b.ao === true && c.ao === true, { low: a.ao, std: b.ao, high: c.ao });
-  P.lvl = 1; V.frame(0); const m1 = V.qualityEff; P.lvl = 2; V.frame(0); const m2 = V.qualityEff, d2 = V.qualityInfo; P.lvl = 0; V.frame(0);
+  P.lvl = 3; V.frame(0); const m1 = V.qualityEff; P.lvl = 4; V.frame(0); const m2 = V.qualityEff, d2 = V.qualityInfo; P.lvl = 0; V.frame(0);
   ok('画質：端末が重くて内部解像度が下がったら画質も自動で下がる（高→標準→低）', m1 === 1 && m2 === 0 && !d2.fog && d2.dust === 0 && V.qualityEff === 2, { m1, m2 });
   V.setQuality(1); ok('画質：選んだ値が保存される（0〜2）', localStorage.getItem('crimeFightG.beltQuality') === '1' && V.qualityName === '標準');
   const s = { w }; const h0 = BELT.world.hash(w); V.setQuality(2); V.frame(0); V.frame(0); V.setQuality(0); V.frame(0); const h1 = BELT.world.hash(w);
