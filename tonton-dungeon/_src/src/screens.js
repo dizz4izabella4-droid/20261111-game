@@ -200,14 +200,16 @@ function cropFace(img) {
   });
 }
 /* 顔写真：枠で切り抜き、高さ 320px の JPEG にして保存（localStorage crimeFight.face.p1 / p2） */
-['1', '2'].forEach(n => { const inp = $('ff' + n), k = 'p' + n; inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (!f) return;
+// faceFromFile(k, file)：切り抜いて顔写真にし、男性素体を作り直す。決まれば true、やめた・読めなければ false（ガチとんとんの顔写真の画面も使う）
+function faceFromFile(k, f) { return new Promise(done => {
   const img = new Image(), u = URL.createObjectURL(f);
-  img.onload = async () => { URL.revokeObjectURL(u); const sel = await cropFace(img); if (!sel) return; // 切り抜く範囲（元画像の座標）。やめたら何もしない
+  img.onload = async () => { URL.revokeObjectURL(u); const sel = await cropFace(img); if (!sel) return done(false); // 切り抜く範囲（元画像の座標）。やめたら何もしない
     const H = 320, Wd = Math.round(H * FACE_ASPECT), c = document.createElement('canvas'); c.width = Wd; c.height = H;
     c.getContext('2d').drawImage(img, sel.x, sel.y, sel.w, sel.h, 0, 0, Wd, H);
     const url = c.toDataURL('image/jpeg', .85); PICK[k].face = url; try { localStorage.setItem('crimeFight.face.' + k, url); } catch (e) { $('st').textContent = '顔写真を保存できませんでした（このあいだだけ使えます）'; }
-    PICK[k].kind = 'male'; savePick(k); await pickSample(k); drawTitle(); };
-  img.onerror = () => { URL.revokeObjectURL(u); $('st').textContent = '画像を読めませんでした'; }; img.src = u; }; });
+    PICK[k].kind = 'male'; savePick(k); await pickSample(k); drawTitle(); done(true); };
+  img.onerror = () => { URL.revokeObjectURL(u); $('st').textContent = '画像を読めませんでした'; done(false); }; img.src = u; }); }
+['1', '2'].forEach(n => { const inp = $('ff' + n); inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (f) faceFromFile('p' + n, f); }; });
 $('save1').onclick = () => { if (ENT.p1 && !ENT.p1.sample) download(ENT.p1.ab, safeName(ENT.p1.name) + '.fighter.glb'); };
 ['1', '2'].forEach(n => { const inp = $('f' + n); inp.onchange = async () => { const f = inp.files[0]; inp.value = ''; if (!f) return; audio(); await importFile(f, 'p' + n); }; });
 async function importFile(f, slot) {

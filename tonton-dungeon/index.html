@@ -460,6 +460,17 @@ body.belt #backBtn{left:50%;transform:translateX(-50%);height:18px;line-height:1
 body.belt #backBtn::after{content:'';position:absolute;left:-6px;right:-6px;top:-7px;bottom:-7px}
 body.belt.belt2 #backBtn{top:calc(var(--bTop) + var(--bH) / 2);transform:translate(-50%,-50%);height:15px;line-height:13px;font-size:9px;padding:0 4px}
 /* 顔写真の切り抜き */
+/* ガチとんとんの2人対戦：顔写真の画面（下＝1P、上＝2P を180度回す） */
+#ov-face2{flex-direction:column;align-items:stretch;justify-content:stretch;padding:0;background:#14100c}
+#ov-face2 .f2h{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;box-sizing:border-box;border:2px solid transparent;min-height:0}
+#ov-face2 .f2h.top{transform:rotate(180deg)}#ov-face2 .f2h.turn{border-color:var(--gold);background:rgba(242,197,0,.07)}
+#ov-face2 .f2h>b{font-size:22px;font-style:italic;color:var(--gold)}#ov-face2 .st{font-size:13px;color:var(--dim)}#ov-face2 .f2h.turn .st{color:var(--gold);font-weight:800}
+#ov-face2 .ph{height:min(120px,16vh);aspect-ratio:.7;border:2px dashed #7a6c56;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0c0a08}
+#ov-face2 .ph img{width:100%;height:100%;object-fit:cover}#ov-face2 .nof{font-style:normal;font-size:12px;color:var(--dim)}
+#ov-face2 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#ov-face2 .row button{padding:9px 14px;font-size:14px}
+#ov-face2 .f2m{flex:none;padding:8px 12px;text-align:center;background:#0b0907;border-top:1px solid #3a332a;border-bottom:1px solid #3a332a}
+#f2msg b{display:block;font-size:17px;color:var(--ink)}#f2msg small{display:block;font-size:12px;color:var(--dim);margin:2px 0 6px}
+#ov-face2 #f2go{display:inline-block;width:auto;padding:10px 18px;font-size:16px}
 #crop{display:none;position:fixed;inset:0;z-index:25;background:rgba(10,8,6,.94);flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:48px 12px 12px;box-sizing:border-box;color:#f5ecd8}
 #crop.on{display:flex}#crop small{font-size:12px;color:var(--dim)}#cropWrap{position:relative;line-height:0;touch-action:none}#cropCv{display:block}
 #cropBox{position:absolute;border:2px solid #ffd23a;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none;box-sizing:border-box}
@@ -870,6 +881,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <div id="ov-clear" class="ov"><h1>ALL CLEAR</h1><p id="clSub"></p></div>
 <div id="ov-chal" class="ov"><h1>HERE COMES A NEW CHALLENGER!</h1><h2>挑戦者あらわる</h2><p>乱入対戦：1P＝WASD・F/G/H・T投げ・R＝RC ／ 2P＝矢印・J/K/L・I投げ・O＝RC</p></div>
 <div id="ov-rank" class="ov"><div class="card"><h1 id="rkHead">RANKING</h1><div id="rkScore"></div><ol id="rkList"></ol><div id="rkEntry"><p style="font-size:13px;color:var(--dim)">ランクイン！ イニシャルを3文字で</p><input id="rkIn" maxlength="3"><button class="big" id="rkOk" style="margin-top:8px">登録</button></div><button id="rkTitle" style="margin-top:10px">タイトルへ</button></div></div>
+<div id="ov-face2" class="ov"><div class="f2h top" id="f2p2"><b>2P</b><div class="ph"><img alt=""><i class="nof">顔写真</i></div><span class="st"></span><div class="row"><button data-a="cam" class="sel">カメラで撮る</button><button data-a="pick">写真を選ぶ</button></div><input type="file" accept="image/*" capture="user" hidden><input type="file" accept="image/*" hidden></div>
+ <div class="f2m"><div id="f2msg"></div><div class="row"><button id="f2back">戻る</button><button id="f2skip">写真なしで始める</button><button id="f2go" class="big">この顔で戦う</button></div></div>
+ <div class="f2h" id="f2p1"><b>1P</b><div class="ph"><img alt=""><i class="nof">顔写真</i></div><span class="st"></span><div class="row"><button data-a="cam" class="sel">カメラで撮る</button><button data-a="pick">写真を選ぶ</button></div><input type="file" accept="image/*" capture="user" hidden><input type="file" accept="image/*" hidden></div></div>
 <div id="ov-pause" class="ov"><div class="card"><h1>PAUSE</h1><button class="big" id="pzResume">再開</button><button id="pzMoves">技表</button><button id="pzReset">位置リセット</button><button id="pzQuit">タイトルへ</button><p class="how">Esc／ゲームパッドのSTARTでも開閉できます。</p></div></div>
 <div id="ov-moves" class="ov"><div class="card"><div id="mvBody"></div><button class="big" id="mvClose">閉じる</button></div></div>
 <div id="crt"></div>
@@ -3715,14 +3729,16 @@ function cropFace(img) {
   });
 }
 /* 顔写真：枠で切り抜き、高さ 320px の JPEG にして保存（localStorage crimeFight.face.p1 / p2） */
-['1', '2'].forEach(n => { const inp = $('ff' + n), k = 'p' + n; inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (!f) return;
+// faceFromFile(k, file)：切り抜いて顔写真にし、男性素体を作り直す。決まれば true、やめた・読めなければ false（ガチとんとんの顔写真の画面も使う）
+function faceFromFile(k, f) { return new Promise(done => {
   const img = new Image(), u = URL.createObjectURL(f);
-  img.onload = async () => { URL.revokeObjectURL(u); const sel = await cropFace(img); if (!sel) return; // 切り抜く範囲（元画像の座標）。やめたら何もしない
+  img.onload = async () => { URL.revokeObjectURL(u); const sel = await cropFace(img); if (!sel) return done(false); // 切り抜く範囲（元画像の座標）。やめたら何もしない
     const H = 320, Wd = Math.round(H * FACE_ASPECT), c = document.createElement('canvas'); c.width = Wd; c.height = H;
     c.getContext('2d').drawImage(img, sel.x, sel.y, sel.w, sel.h, 0, 0, Wd, H);
     const url = c.toDataURL('image/jpeg', .85); PICK[k].face = url; try { localStorage.setItem('crimeFight.face.' + k, url); } catch (e) { $('st').textContent = '顔写真を保存できませんでした（このあいだだけ使えます）'; }
-    PICK[k].kind = 'male'; savePick(k); await pickSample(k); drawTitle(); };
-  img.onerror = () => { URL.revokeObjectURL(u); $('st').textContent = '画像を読めませんでした'; }; img.src = u; }; });
+    PICK[k].kind = 'male'; savePick(k); await pickSample(k); drawTitle(); done(true); };
+  img.onerror = () => { URL.revokeObjectURL(u); $('st').textContent = '画像を読めませんでした'; done(false); }; img.src = u; }); }
+['1', '2'].forEach(n => { const inp = $('ff' + n); inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (f) faceFromFile('p' + n, f); }; });
 $('save1').onclick = () => { if (ENT.p1 && !ENT.p1.sample) download(ENT.p1.ab, safeName(ENT.p1.name) + '.fighter.glb'); };
 ['1', '2'].forEach(n => { const inp = $('f' + n); inp.onchange = async () => { const f = inp.files[0]; inp.value = ''; if (!f) return; audio(); await importFile(f, 'p' + n); }; });
 async function importFile(f, slot) {
@@ -4331,10 +4347,42 @@ async function startFps(np) {
   CF_FPS.start({ players: np || 1 });
 }
 $('fps1').onclick = () => startFps(1);
-$('fps2').onclick = () => startFps(2);
-if (/[?&]mode=fps\b/.test(location.search)) { // URL から直接（?mode=fps、2人の対戦台は &p=2）
-  const np = /[?&]p=2\b/.test(location.search) ? 2 : 1, t = setInterval(() => { if (!ENT.p1 || !ENT.p2) return; clearInterval(t); CF_CORE.endAttract(); startFps(np); }, 100);
+$('fps2').onclick = () => { audio(); faceScreen(); };
+if (/[?&]mode=fps\b/.test(location.search)) { // URL から直接（?mode=fps、2人の対戦台は &p=2。顔写真の画面は通らない）
+  const np = /[?&]p=2\b/.test(location.search) ? 2 : 1, t = setInterval(async () => { if (!ENT.p1 || !ENT.p2) return; clearInterval(t); CF_CORE.endAttract(); if (np > 1) await fpsMale(); startFps(np); }, 100);
 }
+/* ---------- ガチとんとんの2人対戦：顔写真を入れて戦う（2026-12-16 利用者） ----------
+   2人対戦は男性素体が既定。「2人対戦」を押したら顔写真の画面（下半分＝1P、上半分＝2P で180度回す。対戦台と同じ向き）で交互に撮ってから戦う。
+   ほかの遊び方のキャラ選び（PICK の体・ENT）は変えない：入る前を覚えておき、タイトルへ戻ったら戻す（撮った顔写真は残す） */
+let fpsKeep = null;
+async function fpsMale() {
+  if (!fpsKeep) fpsKeep = { p1: Object.assign({}, PICK.p1), p2: Object.assign({}, PICK.p2), e1: ENT.p1, e2: ENT.p2 };
+  for (const k of ['p1', 'p2']) { const e = ENT[k]; if (e && e.sample && e.kind === 'male' && e.face === (PICK[k].face || null) && e.style === PICK[k].style) continue; PICK[k].kind = 'male'; await pickSample(k); }
+}
+function fpsRestore() {
+  const K = fpsKeep; if (!K) return; fpsKeep = null;
+  for (const k of ['p1', 'p2']) { PICK[k].kind = K[k].kind; savePick(k); }
+  ENT.p1 = K.e1; ENT.p2 = K.e2;
+  for (const k of ['p1', 'p2']) { const e = ENT[k]; if (!e || (e.sample && e.kind !== PICK[k].kind) || (e.sample && e.kind === 'male' && e.face !== (PICK[k].face || null))) pickSample(k).then(drawTitle); } // 入る前が男性素体で、顔写真を撮り直したときは作り直す
+}
+{ const t0 = SCREENS.title; SCREENS.title = async function () { fpsRestore(); return t0(); }; }
+function drawFace2() {
+  const need = !PICK.p1.face ? 'p1' : !PICK.p2.face ? 'p2' : '';
+  for (const k of ['p1', 'p2']) { const el = $('f2' + k), f = PICK[k].face, img = el.querySelector('img');
+    img.src = f || ''; img.style.display = f ? '' : 'none'; el.querySelector('.nof').style.display = f ? 'none' : '';
+    el.classList.toggle('turn', need === k); el.querySelector('.st').textContent = need === k ? 'あなたの番です' : f ? '準備OK（撮り直せます）' : 'このあと撮ります'; }
+  $('f2msg').innerHTML = need === 'p1' ? '<b>交互に写真を撮ってください</b><small>まず 1P（手前の人）から。顔が枠に入るように撮ります</small>' : need === 'p2' ? '<b>次は 2P の番です</b><small>端末を向こうの人に渡すか、向きを変えて撮ってください</small>' : '<b>ふたりとも準備OK！</b><small>この顔で殴り合います</small>';
+  $('f2go').disabled = !!need || !ENT.p1 || !ENT.p2; $('f2skip').style.display = need ? '' : 'none';
+}
+function faceScreen() { screen('face2'); drawFace2(); fpsMale().then(drawFace2); }
+['p1', 'p2'].forEach(k => {
+  const el = $('f2' + k), [cam, pick] = el.querySelectorAll('input'); // カメラ（スマホは内側のカメラが開く）／写真を選ぶ
+  el.querySelector('[data-a="cam"]').onclick = () => cam.click(); el.querySelector('[data-a="pick"]').onclick = () => pick.click();
+  for (const i of [cam, pick]) i.onchange = async () => { const f = i.files[0]; i.value = ''; if (f && await faceFromFile(k, f)) { await fpsMale(); drawFace2(); } };
+});
+$('f2go').onclick = async () => { audio(); await fpsMale(); startFps(2); };
+$('f2skip').onclick = async () => { audio(); await fpsMale(); startFps(2); };
+$('f2back').onclick = () => { audio(); SCREENS.title(); };
 
 })();
 </script>

@@ -460,6 +460,17 @@ body.belt #backBtn{left:50%;transform:translateX(-50%);height:18px;line-height:1
 body.belt #backBtn::after{content:'';position:absolute;left:-6px;right:-6px;top:-7px;bottom:-7px}
 body.belt.belt2 #backBtn{top:calc(var(--bTop) + var(--bH) / 2);transform:translate(-50%,-50%);height:15px;line-height:13px;font-size:9px;padding:0 4px}
 /* 顔写真の切り抜き */
+/* ガチとんとんの2人対戦：顔写真の画面（下＝1P、上＝2P を180度回す） */
+#ov-face2{flex-direction:column;align-items:stretch;justify-content:stretch;padding:0;background:#14100c}
+#ov-face2 .f2h{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;box-sizing:border-box;border:2px solid transparent;min-height:0}
+#ov-face2 .f2h.top{transform:rotate(180deg)}#ov-face2 .f2h.turn{border-color:var(--gold);background:rgba(242,197,0,.07)}
+#ov-face2 .f2h>b{font-size:22px;font-style:italic;color:var(--gold)}#ov-face2 .st{font-size:13px;color:var(--dim)}#ov-face2 .f2h.turn .st{color:var(--gold);font-weight:800}
+#ov-face2 .ph{height:min(120px,16vh);aspect-ratio:.7;border:2px dashed #7a6c56;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0c0a08}
+#ov-face2 .ph img{width:100%;height:100%;object-fit:cover}#ov-face2 .nof{font-style:normal;font-size:12px;color:var(--dim)}
+#ov-face2 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#ov-face2 .row button{padding:9px 14px;font-size:14px}
+#ov-face2 .f2m{flex:none;padding:8px 12px;text-align:center;background:#0b0907;border-top:1px solid #3a332a;border-bottom:1px solid #3a332a}
+#f2msg b{display:block;font-size:17px;color:var(--ink)}#f2msg small{display:block;font-size:12px;color:var(--dim);margin:2px 0 6px}
+#ov-face2 #f2go{display:inline-block;width:auto;padding:10px 18px;font-size:16px}
 #crop{display:none;position:fixed;inset:0;z-index:25;background:rgba(10,8,6,.94);flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:48px 12px 12px;box-sizing:border-box;color:#f5ecd8}
 #crop.on{display:flex}#crop small{font-size:12px;color:var(--dim)}#cropWrap{position:relative;line-height:0;touch-action:none}#cropCv{display:block}
 #cropBox{position:absolute;border:2px solid #ffd23a;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none;box-sizing:border-box}
@@ -659,6 +670,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <div id="ov-clear" class="ov"><h1>ALL CLEAR</h1><p id="clSub"></p></div>
 <div id="ov-chal" class="ov"><h1>HERE COMES A NEW CHALLENGER!</h1><h2>挑戦者あらわる</h2><p>乱入対戦：1P＝WASD・F/G/H・T投げ・R＝RC ／ 2P＝矢印・J/K/L・I投げ・O＝RC</p></div>
 <div id="ov-rank" class="ov"><div class="card"><h1 id="rkHead">RANKING</h1><div id="rkScore"></div><ol id="rkList"></ol><div id="rkEntry"><p style="font-size:13px;color:var(--dim)">ランクイン！ イニシャルを3文字で</p><input id="rkIn" maxlength="3"><button class="big" id="rkOk" style="margin-top:8px">登録</button></div><button id="rkTitle" style="margin-top:10px">タイトルへ</button></div></div>
+<div id="ov-face2" class="ov"><div class="f2h top" id="f2p2"><b>2P</b><div class="ph"><img alt=""><i class="nof">顔写真</i></div><span class="st"></span><div class="row"><button data-a="cam" class="sel">カメラで撮る</button><button data-a="pick">写真を選ぶ</button></div><input type="file" accept="image/*" capture="user" hidden><input type="file" accept="image/*" hidden></div>
+ <div class="f2m"><div id="f2msg"></div><div class="row"><button id="f2back">戻る</button><button id="f2skip">写真なしで始める</button><button id="f2go" class="big">この顔で戦う</button></div></div>
+ <div class="f2h" id="f2p1"><b>1P</b><div class="ph"><img alt=""><i class="nof">顔写真</i></div><span class="st"></span><div class="row"><button data-a="cam" class="sel">カメラで撮る</button><button data-a="pick">写真を選ぶ</button></div><input type="file" accept="image/*" capture="user" hidden><input type="file" accept="image/*" hidden></div></div>
 <div id="ov-pause" class="ov"><div class="card"><h1>PAUSE</h1><button class="big" id="pzResume">再開</button><button id="pzMoves">技表</button><button id="pzReset">位置リセット</button><button id="pzQuit">タイトルへ</button><p class="how">Esc／ゲームパッドのSTARTでも開閉できます。</p></div></div>
 <div id="ov-moves" class="ov"><div class="card"><div id="mvBody"></div><button class="big" id="mvClose">閉じる</button></div></div>
 <div id="crt"></div>
