@@ -53,6 +53,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavi
 #alert.mic{gap:10px;overflow-y:auto;padding:14px 12px;box-sizing:border-box}
 #title h1{margin:0;font:800 40px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-shadow:0 0 16px #ff2a3a,0 0 28px #2a6bff}
 #title .btn,#end .btn{position:static;width:150px;height:52px;font-size:18px}
+#clearmov{position:absolute;inset:0;z-index:30;background:#000;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+#clearvid{width:100%;height:100%;object-fit:contain;background:#000}
+#clearmov .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:56px;font-size:18px;background:rgba(0,0,0,.75)}
 #micnote,#micerr{font:600 13px/1.55 'Hiragino Sans','Yu Gothic','Meiryo','Noto Sans JP',sans-serif;text-align:center;max-width:300px;padding:0 8px;text-shadow:0 1px 4px #000}
 #micnote{color:#ffe9b0}
 #micerr{color:#ff9a9a;font-size:11.5px;line-height:1.5;text-align:left;max-height:34vh;overflow:auto;pointer-events:auto}
@@ -331,6 +334,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavi
   <div id="dbgp"></div>
   <div id="alert" class="ui"><div class="lr"></div><div class="lb"></div><div class="t1" id="alertt1">緊急無線</div><div class="t2" id="alertt2" style="visibility:hidden">強盗事件発生中</div><div class="t3" id="alerttx" style="visibility:hidden"></div><div class="t4" id="alertt4">タップして受信</div><button id="alertgo" class="btn" style="position:static;display:none;width:230px;height:52px;font-size:17px;font-family:inherit;pointer-events:auto;align-items:center;justify-content:center">マイクを使う</button><button id="alertvmic" class="btn" style="position:static;display:none;width:230px;height:52px;font-size:16px;font-family:inherit;pointer-events:auto;align-items:center;justify-content:center">心のマイクを使う</button></div>
   <div id="title" class="ui ov"><h1>HANDS UP</h1><button class="btn" data-iz-base-ui data-b="start" style="pointer-events:auto">マイクを使う</button><button id="voicebtn" class="btn" data-iz-base-ui data-b="voice" style="pointer-events:auto;position:static;width:150px;height:36px">VOICE ON</button><div id="micnote">操作方法を選んでください。心のマイクは画面のボタンを押して声の代わりに使います。</div><div id="micerr"></div><pre id="micdiag"></pre><button id="vmic" class="btn" data-iz-base-ui data-b="vmic" style="pointer-events:auto">心のマイクを使う</button></div>
+  <div id="clearmov" class="hide"><video id="clearvid" playsinline preload="none"></video><button id="clearplay" class="btn hide">&#9654; TAP TO PLAY</button></div>
   <div id="end" class="ui ov hide"><h2>ARRESTED</h2><button class="btn" data-iz-base-ui data-b="replay" style="pointer-events:auto">REPLAY</button></div>
   <div id="resume" class="ui ov hide">TAP TO RESUME</div>
   <div id="dbg" class="ui hide"></div>
@@ -1557,7 +1561,7 @@ const VehicleMesh = (() => {
     if (S.phase === 'CMD' && S.sub === 'PREVIEW' && S.lock <= 0) sayLine(CONFIG.CMDS[S.cmd.i].text);   // iOS：操作の中でしか話せない
   }
   function onTap() { if (paused) return; wake(); speakIfPreview(); pend.tap = true; }
-  function beginGame() { pend.button = 'start'; }
+  function beginGame() { pend.button = 'start'; CLEARMOV.warm(); }
   const micErrorCode = raw => {
     const name = String(raw || '').split('/')[0];
     const codes = {
@@ -1713,11 +1717,41 @@ const VehicleMesh = (() => {
     $('micerr').textContent = ''; $('micdiag').style.display = 'none'; $('title').classList.remove('blk');
     endAlert(); beginGame();
   });
+  /* クリア動画：逮捕の演出のあと、ARRESTED 画面の前に全画面で流す（clear.mp4・音つき・スキップなし）。
+     音を出せない（自動再生を止められた）ときは、音なしで流さず「TAP TO PLAY」で止めてタップを待つ。
+     読み込み・再生に失敗したら動画を飛ばして ARRESTED 画面へ進む（詰まらない）。?auto=1 と ?shot= では流さない。 */
+  const CLEARMOV = (() => {
+    const SRC = 'clear.mp4'; let on = false, shown = false;
+    const v = () => $('clearvid'), box = () => $('clearmov'), btn = () => $('clearplay');
+    const finish = () => { on = false; box().classList.add('hide'); btn().classList.add('hide'); try { v().pause(); } catch (e) {} };
+    const wait = () => btn().classList.remove('hide');
+    const play = () => {
+      const e = v(); e.muted = false; e.volume = 1;
+      let p; try { p = e.play(); } catch (x) { p = Promise.reject(x); }
+      if (!p || !p.then) return;
+      p.then(() => { if (e.muted || e.volume === 0) { e.pause(); wait(); } else btn().classList.add('hide'); },
+             x => { if (x && x.name === 'NotAllowedError') wait(); else finish(); });
+    };
+    const e0 = v(); e0.addEventListener('ended', finish); e0.addEventListener('error', finish);
+    btn().addEventListener('pointerdown', ev => ev.stopPropagation());
+    btn().addEventListener('click', ev => { ev.stopPropagation(); btn().classList.add('hide'); play(); });
+    return {
+      get on() { return on; },
+      warm() { const e = v(); if (!e.getAttribute('src')) { e.preload = 'auto'; e.src = SRC; e.load(); } },
+      update(inEnd) {
+        if (inEnd && !shown) {
+          shown = true; if (AUTO || SHOT) return;
+          this.warm(); on = true; box().classList.remove('hide'); v().currentTime = 0; play();
+        } else if (!inEnd && (shown || on)) { shown = false; if (on) finish(); }
+      },
+    };
+  })();
   function setUI(k, v, fn) { if (ui[k] !== v) { ui[k] = v; fn(v); } }
   function updateUI(dt) {
     const ph = S.phase, inGame = ph !== 'TITLE' && ph !== 'END';
     setUI('title', ph === 'TITLE' && !ALERT, v => el.title.classList.toggle('hide', !v));
-    setUI('end', ph === 'END', v => el.end.classList.toggle('hide', !v));
+    CLEARMOV.update(ph === 'END');
+    setUI('end', ph === 'END' && !CLEARMOV.on, v => el.end.classList.toggle('hide', !v));
     setUI('cmdp', ph === 'CMD', v => el.cmdp.classList.toggle('hide', !v));
     setUI('vmicbtn', S.sub === 'YOURTURN' && !AUTO, v => {
       $('vmicbtn').classList.toggle('hide', !v);
