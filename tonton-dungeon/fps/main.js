@@ -14,6 +14,8 @@
     near: .05,              // 近くの切り口（m）
     follow: .45,            // カメラが頭の位置に付いていく速さ（1＝そのまま）
     stepRepeat: true,       // ←→を押し続けると横移動を繰り返す（回り込み）
+    charMul: 3,             // 人（2人の体と武器）の解像度：内部解像度の何倍か。3＝仕上がりの画面と同じ細かさ（2026-12-16 利用者「キャラだけ上げる」）
+    bgDiv: 2,               // 背景の解像度：内部解像度の何分の1か（2026-12-16 利用者「背景はさらに下げていい」）。整数にすると拡大のドットがそろう
   };
   const st = { on: false, np: 1, keep: null, crouch: [0, 0], jump: [0, 0], key: { crouch: 0, jump: 0 }, side: [0, 0], stepBuf: [0, 0], stepDir: ['', ''], eye: [null, null] };
   const V = () => new THREE.Vector3(), _v = V(), _f = V(), _t = V();
@@ -79,26 +81,72 @@
     const fov = 2 * Math.atan(Math.tan(TUNE.hfov * Math.PI / 360) / asp) * 180 / Math.PI;
     if (cam.fov !== fov || cam.aspect !== asp || cam.near !== TUNE.near) { cam.fov = fov; cam.aspect = asp; cam.near = TUNE.near; cam.updateProjectionMatrix(); PIX.faceU.near.value = TUNE.near; }
   }
-  // 内部解像度に1人分を描く（R.info.reset で骨の更新が1回分進む＝2人分を続けて描いても、それぞれの頭の隠し方が効く）
-  function view(P, i, asp) { R.info.reset(); aimCam(P, i, asp); hideOwn(P, true); R.setRenderTarget(PIX.rt); R.render(S, cam); R.setRenderTarget(null); }
+  /* 人だけ細かく、背景は粗く（2026-12-16）：1人分を2回に分けて描き、板1枚で重ねる
+     1. 背景：人を隠して、内部解像度の 1/bgDiv に描く
+     2. 人：2人の体と武器（layer HI.L に入れる）だけを、内部解像度の charMul 倍に、透明の上に描く
+     3. 重ねる：背景（走査線つき）の上に人を置く。人は背景より手前に出る（拳の場面は柵や柱の陰に入らないので、奥行きは比べない）
+     顔写真の板は今までどおり最後に重ねる。腕で隠れる判定には、人を描いたときの奥行きを使う */
+  const HI = { L: 3, c: new THREE.Color() };
+  const rtOpt = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false };
+  HI.bg = new THREE.WebGLRenderTarget(4, 4, rtOpt); HI.bg.texture.encoding = THREE.sRGBEncoding;
+  HI.ch = new THREE.WebGLRenderTarget(4, 4, rtOpt); HI.ch.texture.encoding = THREE.sRGBEncoding;
+  HI.ch.depthTexture = new THREE.DepthTexture(4, 4); HI.ch.depthTexture.type = THREE.UnsignedIntType;
+  HI.mat = new THREE.ShaderMaterial({
+    uniforms: { bg: { value: HI.bg.texture }, ch: { value: HI.ch.texture }, res: PIX.mat.uniforms.res, crt: PIX.mat.uniforms.crt, flip: { value: 0 } },
+    vertexShader: PIX.mat.vertexShader,
+    fragmentShader: 'uniform sampler2D bg, ch; uniform vec2 res; uniform float crt, flip; varying vec2 vUv;\n' +
+      'void main(){ vec2 uv = flip > 1.5 ? 1. - vUv : flip > .5 ? vec2(vUv.x, 1. - vUv.y) : vUv; vec3 c = texture2D(bg, uv).rgb;\n' +
+      ' if (crt > .5) { float y = fract(uv.y * res.y); c *= .72 + .28 * sin(y * 3.14159); }\n' + // 走査線は背景だけ（今までと同じ細かさ）
+      ' vec4 k = texture2D(ch, uv); c = mix(c, k.rgb, k.a);\n' +
+      ' if (crt > .5) { vec2 d = vUv - .5; c *= 1.12 - dot(d, d) * 1.1; }\n' + // 四隅を暗くするのは全体
+      ' gl_FragColor = vec4(c, 1.); }',
+    depthTest: false, depthWrite: false,
+  });
+  HI.scene = new THREE.Scene(); HI.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), HI.mat));
+  function hiSize(w, h) {
+    const bw = Math.max(1, Math.round(w / TUNE.bgDiv)), bh = Math.max(1, Math.round(h / TUNE.bgDiv)), cw = Math.round(w * TUNE.charMul), ch = Math.round(h * TUNE.charMul);
+    if (HI.bg.width !== bw || HI.bg.height !== bh) HI.bg.setSize(bw, bh);
+    if (HI.ch.width !== cw || HI.ch.height !== ch) HI.ch.setSize(cw, ch);
+  }
+  // 人として描くもの：2人の体（顔写真の板は除く）と、手に持った武器
+  const people = () => { const a = []; for (const P of [C.P1, C.P2]) if (P && P.R) { a.push(P.R.root); if (P.wpn && P.wpn.sl) a.push(P.wpn.sl); } return a; };
+  function markPeople(list) {
+    for (const o of S.children) if (o.isLight) o.layers.enable(HI.L); // 光も同じ layer に入れないと、人だけ描くとき真っ暗になる
+    for (const r of list) r.traverse(o => { if (!(o.userData && o.userData.facePlate)) o.layers.enable(HI.L); });
+  }
+  function unmarkAll() { S.traverse(o => o.layers.disable(HI.L)); }
+  // 1人分を描く（R.info.reset で骨の更新が1回分進む＝2人分を続けて描いても、それぞれの頭の隠し方が効く）
+  function view(P, i, asp) {
+    R.info.reset(); aimCam(P, i, asp); hideOwn(P, true);
+    const list = people(), vis = list.map(o => o.visible);
+    list.forEach(o => { o.visible = false; }); R.setRenderTarget(HI.bg); R.render(S, cam); list.forEach((o, k) => { o.visible = vis[k]; });
+    markPeople(list); const bgc = S.background, ca = R.getClearAlpha(); R.getClearColor(HI.c);
+    S.background = null; R.setClearColor(0x000000, 0); cam.layers.set(HI.L);
+    R.setRenderTarget(HI.ch); R.render(S, cam);
+    cam.layers.set(0); S.background = bgc; R.setClearColor(HI.c, ca); R.setRenderTarget(null);
+    HI.calls = R.info.render.calls; HI.tris = R.info.render.triangles; // info は自動で戻さない設定なので、背景と人の2回分が足し上がっている
+  }
+  // 重ねて画面（いまのビューポート）へ
+  function compose(flip) { HI.mat.uniforms.flip.value = flip; R.render(HI.scene, PIX.cam); }
   const render0 = PIX.render;
   function render() {
     if (!active()) return render0();
     const P1 = C.P1, P2 = C.P2; if (!P1 || !P2 || !P1.R || !P2.R) return render0();
     PIX.mat.uniforms.crt.value = PIX.crt ? 1 : 0;
     const [w, h] = PIX.dims(PIX.lvl), W3 = w * 3, H3 = h * 3, asp = PIX.aspect;
+    hiSize(w, h); PIX.faceU.dep.value = HI.ch.depthTexture;
     if (!PIX.face) {
-      view(P1, 0, asp); PIX.calls = R.info.render.calls; PIX.tris = R.info.render.triangles;
-      R.render(PIX.scene, PIX.cam); PIX.hiFaces([[0, false]], W3, H3); hideOwn(P1, false); return;
+      view(P1, 0, asp); PIX.calls = HI.calls; PIX.tris = HI.tris;
+      compose(0); PIX.hiFaces([[0, false]], W3, H3); hideOwn(P1, false); return;
     }
     // 対戦台方式：下＝1P の目、上＝2P の目（180度回すだけ。鏡にはしない）
     const all = H3 * 2 + PIX.gap; PIX.rot = true;
     R.autoClear = false; R.setViewport(0, 0, W3, all); R.clear(); R.autoClear = true;
-    view(P1, 0, asp); let calls = R.info.render.calls, tris = R.info.render.triangles;
-    R.autoClear = false; R.setViewport(0, 0, W3, H3); R.render(PIX.scene, PIX.cam); R.setViewport(0, 0, W3, all); R.autoClear = true;
+    view(P1, 0, asp); let calls = HI.calls, tris = HI.tris;
+    R.autoClear = false; R.setViewport(0, 0, W3, H3); compose(0); R.setViewport(0, 0, W3, all); R.autoClear = true;
     PIX.hiFaces([[0, false]], W3, H3); hideOwn(P1, false);
-    view(P2, 1, asp); calls += R.info.render.calls; tris += R.info.render.triangles;
-    R.autoClear = false; PIX.mat2.uniforms.flip.value = 2; R.setViewport(0, H3 + PIX.gap, W3, H3); R.render(PIX.scene2, PIX.cam); R.setViewport(0, 0, W3, all); R.autoClear = true;
+    view(P2, 1, asp); calls += HI.calls; tris += HI.tris;
+    R.autoClear = false; R.setViewport(0, H3 + PIX.gap, W3, H3); compose(2); R.setViewport(0, 0, W3, all); R.autoClear = true;
     PIX.hiFaces([[H3 + PIX.gap, true]], W3, H3); hideOwn(P2, false);
     PIX.calls = calls; PIX.tris = tris;
   }
@@ -122,11 +170,11 @@
   }
   function stop() {
     if (!st.on) return; st.on = false;
-    C.setInputHook(null); C.setNoGuard(false); PIX.render = render0; PIX.rot = false;
+    C.setInputHook(null); C.setNoGuard(false); PIX.render = render0; PIX.rot = false; PIX.faceU.dep.value = PIX.rt.depthTexture; unmarkAll();
     for (const P of [C.P1, C.P2]) if (P && P.R) hideOwn(P, false);
     if (st.keep) { C.setVs(st.keep.vs2, st.keep.face); C.setMode(st.keep.mode); }
     unlabel(); document.body.classList.remove('fps');
     cam.near = .1; PIX.faceU.near.value = .1; C.resizeMain();
   }
-  window.CF_FPS = { start, stop, TUNE, get on() { return st.on; }, get np() { return st.np; } };
+  window.CF_FPS = { start, stop, TUNE, HI, get on() { return st.on; }, get np() { return st.np; } };
 })();
