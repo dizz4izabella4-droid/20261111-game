@@ -217,7 +217,39 @@ async function startFps(np) {
   CF_FPS.start({ players: np || 1 });
 }
 $('fps1').onclick = () => startFps(1);
-$('fps2').onclick = () => startFps(2);
-if (/[?&]mode=fps\b/.test(location.search)) { // URL から直接（?mode=fps、2人の対戦台は &p=2）
-  const np = /[?&]p=2\b/.test(location.search) ? 2 : 1, t = setInterval(() => { if (!ENT.p1 || !ENT.p2) return; clearInterval(t); CF_CORE.endAttract(); startFps(np); }, 100);
+$('fps2').onclick = () => { audio(); faceScreen(); };
+if (/[?&]mode=fps\b/.test(location.search)) { // URL から直接（?mode=fps、2人の対戦台は &p=2。顔写真の画面は通らない）
+  const np = /[?&]p=2\b/.test(location.search) ? 2 : 1, t = setInterval(async () => { if (!ENT.p1 || !ENT.p2) return; clearInterval(t); CF_CORE.endAttract(); if (np > 1) await fpsMale(); startFps(np); }, 100);
 }
+/* ---------- ガチとんとんの2人対戦：顔写真を入れて戦う（2026-12-16 利用者） ----------
+   2人対戦は男性素体が既定。「2人対戦」を押したら顔写真の画面（下半分＝1P、上半分＝2P で180度回す。対戦台と同じ向き）で交互に撮ってから戦う。
+   ほかの遊び方のキャラ選び（PICK の体・ENT）は変えない：入る前を覚えておき、タイトルへ戻ったら戻す（撮った顔写真は残す） */
+let fpsKeep = null;
+async function fpsMale() {
+  if (!fpsKeep) fpsKeep = { p1: Object.assign({}, PICK.p1), p2: Object.assign({}, PICK.p2), e1: ENT.p1, e2: ENT.p2 };
+  for (const k of ['p1', 'p2']) { const e = ENT[k]; if (e && e.sample && e.kind === 'male' && e.face === (PICK[k].face || null) && e.style === PICK[k].style) continue; PICK[k].kind = 'male'; await pickSample(k); }
+}
+function fpsRestore() {
+  const K = fpsKeep; if (!K) return; fpsKeep = null;
+  for (const k of ['p1', 'p2']) { PICK[k].kind = K[k].kind; savePick(k); }
+  ENT.p1 = K.e1; ENT.p2 = K.e2;
+  for (const k of ['p1', 'p2']) { const e = ENT[k]; if (!e || (e.sample && e.kind !== PICK[k].kind) || (e.sample && e.kind === 'male' && e.face !== (PICK[k].face || null))) pickSample(k).then(drawTitle); } // 入る前が男性素体で、顔写真を撮り直したときは作り直す
+}
+{ const t0 = SCREENS.title; SCREENS.title = async function () { fpsRestore(); return t0(); }; }
+function drawFace2() {
+  const need = !PICK.p1.face ? 'p1' : !PICK.p2.face ? 'p2' : '';
+  for (const k of ['p1', 'p2']) { const el = $('f2' + k), f = PICK[k].face, img = el.querySelector('img');
+    img.src = f || ''; img.style.display = f ? '' : 'none'; el.querySelector('.nof').style.display = f ? 'none' : '';
+    el.classList.toggle('turn', need === k); el.querySelector('.st').textContent = need === k ? 'あなたの番です' : f ? '準備OK（撮り直せます）' : 'このあと撮ります'; }
+  $('f2msg').innerHTML = need === 'p1' ? '<b>交互に写真を撮ってください</b><small>まず 1P（手前の人）から。顔が枠に入るように撮ります</small>' : need === 'p2' ? '<b>次は 2P の番です</b><small>端末を向こうの人に渡すか、向きを変えて撮ってください</small>' : '<b>ふたりとも準備OK！</b><small>この顔で殴り合います</small>';
+  $('f2go').disabled = !!need || !ENT.p1 || !ENT.p2; $('f2skip').style.display = need ? '' : 'none';
+}
+function faceScreen() { screen('face2'); drawFace2(); fpsMale().then(drawFace2); }
+['p1', 'p2'].forEach(k => {
+  const el = $('f2' + k), [cam, pick] = el.querySelectorAll('input'); // カメラ（スマホは内側のカメラが開く）／写真を選ぶ
+  el.querySelector('[data-a="cam"]').onclick = () => cam.click(); el.querySelector('[data-a="pick"]').onclick = () => pick.click();
+  for (const i of [cam, pick]) i.onchange = async () => { const f = i.files[0]; i.value = ''; if (f && await faceFromFile(k, f)) { await fpsMale(); drawFace2(); } };
+});
+$('f2go').onclick = async () => { audio(); await fpsMale(); startFps(2); };
+$('f2skip').onclick = async () => { audio(); await fpsMale(); startFps(2); };
+$('f2back').onclick = () => { audio(); SCREENS.title(); };
