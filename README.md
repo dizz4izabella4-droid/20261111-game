@@ -8,3 +8,9 @@
   - 公開日・更新日は、ハブの GitHub Actions がこのリポジトリの履歴も合わせて自動集計します（1時間ごと）。
 - 4つのサイトは同じドメインなので、ブラウザの保存データ（localStorage・IndexedDB）は全作品で共有です。保存名を作品ごとに分けるルールはそのまま守ってください。
 - 作品の外を指すリンク（`../` や `../lab-3d/` など）は、このリポジトリの根に置いた転送ページがハブへ送ります。
+
+## 利用条件 / Rights and reuse
+
+公開作品のプレイ・利用は歓迎します。自作コード・素材の再利用条件は [RIGHTS.md](RIGHTS.md) をご確認ください。既存の第三者素材の個別ライセンスはそのまま適用されます。
+
+Normal play and use are welcome. Please see [RIGHTS.md](RIGHTS.md) for original-material reuse terms. Existing third-party licenses continue to apply.
