@@ -124,3 +124,9 @@ files/                          ← 追加・変更したファイルだけ
 - 上の「改修報告」の内容をコミットメッセージか返答に書き、`main` に push する。
 - push が拒否されたら（自動集計のコミットが先に入ることがある）、`git pull --rebase` してから push し直す。
 - 公開（push）は利用者が「公開」と言ってから。
+
+## 利用条件 / Rights and reuse
+
+[RIGHTS.md](RIGHTS.md) は自作コード・素材の利用条件です。再利用の前に確認し、許可が必要な場合は、原本の全部または一部（コード断片・モジュール・関数・素材・データ等）の抽出・コピー・改変・無断公開・再公開（改変版を含む）・再配布・他作品や派生作品への組込み・学習データへの抽出を行わず、権利者の許可を求めてください。既存許諾、第三者ライセンス、法令・GitHub規約で認められる利用、一般的な技術・アイデアは制限しません。
+
+Check [RIGHTS.md](RIGHTS.md) before reusing original material. Where permission is required, seek it before extracting, copying, modifying, publishing or republishing (including modified versions), redistributing, incorporating into other or derivative projects, or extracting for training, in whole or in part (including code snippets, modules, functions, assets and data). Existing permissions, third-party licenses, legally permitted uses, GitHub terms and general technical ideas are unaffected.

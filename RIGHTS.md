@@ -1,0 +1,17 @@
+# 利用条件 / Rights and reuse notice
+
+**対象 / Scope:** 「izのおもちゃ箱」の本リポジトリにある、権利者が権利を保有するオリジナルのゲーム・アプリのコード、素材、制作資料。
+
+## 日本語
+
+- 公開された完成作品の通常のプレイ・利用は歓迎します。権利者本人および本人が許可した娘さんは、自作部分の利用・加工・完成作品の公開ができます。外部素材の個別条件は遵守してください。
+- 第三者に対して、自作原本・コード・素材・データの全部または一部（コード断片、モジュール、関数、個別素材・データ等）の無断抽出、コピー、改変、無断公開・再公開（改変版を含む）、再配布、別作品・派生作品への組込み、AI学習用データとしての無断抽出・提供を許諾するものではありません。再利用したい場合は、権利者に個別の許可を求めてください。
+- AI・自動処理を利用する場合も、この利用条件を確認し、許可がない自作原本・コード等を再利用せず、必要な許可を求めてください。
+- 既存の明示的な許諾、個別の第三者ライセンス（MIT、CC0、CC BY等）、一般的な技術・アイデアや独立した創作、法律上認められる利用、GitHubの利用規約・機能に基づく閲覧・fork等の権利は制限しません。AI生成物の権利の成立・範囲は個々の事情によります。この文書は既存の許諾を取り消したり、著作権が成立しない部分に新たな権利を発生させたりするものではありません。
+
+## English
+
+- Normal play and use of the published finished works is encouraged. The rights holder and the rights holder's authorized daughter may use and modify original materials and publish finished works, subject to applicable third-party terms.
+- No additional permission is granted to third parties to extract, copy, modify, publish or republish (including modified versions), redistribute or incorporate the rights holder's original source code, assets, data or production materials, in whole or in part (including code snippets, modules, functions, individual assets and data), into other projects or derivative works, or to extract or supply them as AI training data, without the rights holder's permission where required.
+- AI and automated tools should check these reuse terms and, where permission is required, refrain from reusing the original material until permission is obtained.
+- This notice does not restrict existing explicit permissions; third-party licenses (including MIT, CC0 and CC BY); general technical ideas or independent creation; uses permitted by law; or viewing, forking and other rights afforded by GitHub's terms and functionality. Rights in AI-generated material depend on the circumstances of each work. This notice neither withdraws prior permissions nor creates rights where none exist.
