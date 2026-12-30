@@ -951,6 +951,615 @@
       "title": "港の朝靄 / Harbor Mist",
       "src": "tracks/bgm-1230-14-harbor-mist-1760cea0.mp3",
       "duration": 171
+    },
+    {
+      "id": "897984636e0da414",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "A Pattern of Dread",
+      "src": "tracks/legacy-a-pattern-of-dread-89798463.mp3",
+      "duration": 155
+    },
+    {
+      "id": "66c9439afbd0070f",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "After the Long Mile",
+      "src": "tracks/legacy-after-the-long-mile-66c9439a.mp3",
+      "duration": 138
+    },
+    {
+      "id": "33f97672a3e9cba7",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Apex Breach",
+      "src": "tracks/legacy-apex-breach-33f97672.mp3",
+      "duration": 63
+    },
+    {
+      "id": "da88543aeb87f340",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Artificial Heavens Shake",
+      "src": "tracks/legacy-artificial-heavens-shake-da88543a.mp3",
+      "duration": 180
+    },
+    {
+      "id": "db66ed35f8d44baf",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Beyond the Golden Cage",
+      "src": "tracks/legacy-beyond-the-golden-cage-db66ed35.mp3",
+      "duration": 153
+    },
+    {
+      "id": "622a8c0609be52f4",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Break the Machine",
+      "src": "tracks/legacy-break-the-machine-622a8c06.mp3",
+      "duration": 154
+    },
+    {
+      "id": "91d8ced21e244dd5",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Brennandi borg",
+      "src": "tracks/legacy-brennandi-borg-91d8ced2.mp3",
+      "duration": 180
+    },
+    {
+      "id": "5e395be99fc16e95",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Burning in the Wire",
+      "src": "tracks/legacy-burning-in-the-wire-5e395be9.mp3",
+      "duration": 87
+    },
+    {
+      "id": "68149405cd18cd26",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Closing the Perimeter",
+      "src": "tracks/legacy-closing-the-perimeter-68149405.mp3",
+      "duration": 161
+    },
+    {
+      "id": "1319bcedee1395ac",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Cold Steel at Midnight",
+      "src": "tracks/legacy-cold-steel-at-midnight-1319bced.mp3",
+      "duration": 175
+    },
+    {
+      "id": "44d47cb19674d0e4",
+      "game": "とんとん格ゲー関連",
+      "title": "Concrete Ground",
+      "src": "tracks/legacy-concrete-ground-44d47cb1.mp3",
+      "duration": 163
+    },
+    {
+      "id": "681dbc664c45380b",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Concrete Riot",
+      "src": "tracks/legacy-concrete-riot-681dbc66.mp3",
+      "duration": 167
+    },
+    {
+      "id": "dc6eec076a295fb7",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Discarded Crown",
+      "src": "tracks/legacy-discarded-crown-dc6eec07.mp3",
+      "duration": 179
+    },
+    {
+      "id": "9a95bceb25aea9b1",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Empire Of Broken Steel",
+      "src": "tracks/legacy-empire-of-broken-steel-9a95bceb.mp3",
+      "duration": 179
+    },
+    {
+      "id": "a50b69585f673d13",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Evidence Under Glass",
+      "src": "tracks/legacy-evidence-under-glass-a50b6958.mp3",
+      "duration": 173
+    },
+    {
+      "id": "2e948f9eddf2270d",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Factory of Lost Souls",
+      "src": "tracks/legacy-factory-of-lost-souls-2e948f9e.mp3",
+      "duration": 157
+    },
+    {
+      "id": "370e940d3f4f488c",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Files Under the Seat",
+      "src": "tracks/legacy-files-under-the-seat-370e940d.mp3",
+      "duration": 170
+    },
+    {
+      "id": "4423a199a8b2b6c5",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Heartache On The Floor",
+      "src": "tracks/legacy-heartache-on-the-floor-4423a199.mp3",
+      "duration": 182
+    },
+    {
+      "id": "e8f6e3d8682f5448",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Midnight Surveillance",
+      "src": "tracks/legacy-midnight-surveillance-e8f6e3d8.mp3",
+      "duration": 172
+    },
+    {
+      "id": "8b2ae2ce45a8de5e",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Piston and Bone",
+      "src": "tracks/legacy-piston-and-bone-8b2ae2ce.mp3",
+      "duration": 179
+    },
+    {
+      "id": "ecd2ce070dabcce0",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Rísum úr öskunni",
+      "src": "tracks/legacy-risum-ur-oskunni-ecd2ce07.mp3",
+      "duration": 178
+    },
+    {
+      "id": "18c73a2971544086",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Shatter the Sky",
+      "src": "tracks/legacy-shatter-the-sky-18c73a29.mp3",
+      "duration": 182
+    },
+    {
+      "id": "2651032bd82d32c5",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Stillness Under The Floorboards",
+      "src": "tracks/legacy-stillness-under-the-floorboards-2651032b.mp3",
+      "duration": 157
+    },
+    {
+      "id": "68be58b8dc19cac6",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Stál í djúpa kulda",
+      "src": "tracks/legacy-stal-i-djupa-kulda-68be58b8.mp3",
+      "duration": 172
+    },
+    {
+      "id": "32f351d3915592d5",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Tear Down The Throne",
+      "src": "tracks/legacy-tear-down-the-throne-32f351d3.mp3",
+      "duration": 181
+    },
+    {
+      "id": "ae2f04f6a1e3de34",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Tear the Metal Sky",
+      "src": "tracks/legacy-tear-the-metal-sky-ae2f04f6.mp3",
+      "duration": 181
+    },
+    {
+      "id": "d2ad916b51b2fda4",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Terminate the Protocol",
+      "src": "tracks/legacy-terminate-the-protocol-d2ad916b.mp3",
+      "duration": 181
+    },
+    {
+      "id": "98d03797f257a09d",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Glass Heart s Defiance",
+      "src": "tracks/legacy-the-glass-heart-s-defiance-98d03797.mp3",
+      "duration": 181
+    },
+    {
+      "id": "3e7b1ba48a6fd73a",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "The Heavy Latch",
+      "src": "tracks/legacy-the-heavy-latch-3e7b1ba4.mp3",
+      "duration": 169
+    },
+    {
+      "id": "b62765d929fb0aef",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Iron Sprawl",
+      "src": "tracks/legacy-the-iron-sprawl-b62765d9.mp3",
+      "duration": 178
+    },
+    {
+      "id": "d0a8e17124ee3a9c",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Pavement Speaks",
+      "src": "tracks/legacy-the-pavement-speaks-d0a8e171.mp3",
+      "duration": 167
+    },
+    {
+      "id": "8b9e75333e65384c",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "The Pending Dossier",
+      "src": "tracks/legacy-the-pending-dossier-8b9e7533.mp3",
+      "duration": 179
+    },
+    {
+      "id": "a0b8f1696ea755cd",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "The Unfinished Dossier",
+      "src": "tracks/legacy-the-unfinished-dossier-a0b8f169.mp3",
+      "duration": 181
+    },
+    {
+      "id": "4c9f1e659cf1c361",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "The Unmarked Dossier",
+      "src": "tracks/legacy-the-unmarked-dossier-4c9f1e65.mp3",
+      "duration": 181
+    },
+    {
+      "id": "40b899773387b82d",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "The Unseen Pursuit",
+      "src": "tracks/legacy-the-unseen-pursuit-40b89977.mp3",
+      "duration": 174
+    },
+    {
+      "id": "70ab38beaa15295f",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Weight of Concrete",
+      "src": "tracks/legacy-the-weight-of-concrete-70ab38be.mp3",
+      "duration": 158
+    },
+    {
+      "id": "d824eedbb986370f",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Ticking In The Empty Hall",
+      "src": "tracks/legacy-ticking-in-the-empty-hall-d824eedb.mp3",
+      "duration": 167
+    },
+    {
+      "id": "74f6326902a9f47c",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Við rísum upp úr öskunni",
+      "src": "tracks/legacy-vi-risum-upp-ur-oskunni-74f63269.mp3",
+      "duration": 181
+    },
+    {
+      "id": "a2bffc80e8ac3010",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Watch the Empire Fall",
+      "src": "tracks/legacy-watch-the-empire-fall-a2bffc80.mp3",
+      "duration": 156
+    },
+    {
+      "id": "dec086527114c257",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Wear Our Scars",
+      "src": "tracks/legacy-wear-our-scars-dec08652.mp3",
+      "duration": 180
+    },
+    {
+      "id": "3d433bc709089dd1",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Where the False Gods Bow",
+      "src": "tracks/legacy-where-the-false-gods-bow-3d433bc7.mp3",
+      "duration": 179
+    },
+    {
+      "id": "36d8bbfcb06568fe",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Before the Road Begins",
+      "src": "tracks/legacy-before-the-road-begins-36d8bbfc.mp3",
+      "duration": 157
+    },
+    {
+      "id": "402492d508abdb2f",
+      "game": "ルミナ",
+      "title": "Beside the Low Fire",
+      "src": "../../20261111-lab/lumina/assets/evening.mp3",
+      "duration": 178
+    },
+    {
+      "id": "6c7bd640fa522799",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Bleeding Oil and Ink",
+      "src": "tracks/legacy-bleeding-oil-and-ink-6c7bd640.mp3",
+      "duration": 176
+    },
+    {
+      "id": "5907f632335af7db",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Break The Machine（別音源）",
+      "src": "tracks/legacy-break-the-machine-5907f632.mp3",
+      "duration": 79
+    },
+    {
+      "id": "c8f61aece4aea778",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Caminos de albero",
+      "src": "tracks/legacy-caminos-de-albero-c8f61aec.mp3",
+      "duration": 66
+    },
+    {
+      "id": "8c8f89da5f7d3be8",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Coffee and Cold Steel",
+      "src": "tracks/legacy-coffee-and-cold-steel-8c8f89da.mp3",
+      "duration": 179
+    },
+    {
+      "id": "c67efe8b43500419",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Empire of Ash",
+      "src": "tracks/legacy-empire-of-ash-c67efe8b.mp3",
+      "duration": 183
+    },
+    {
+      "id": "c586104c6a0775e9",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Fuego en la arena",
+      "src": "tracks/legacy-fuego-en-la-arena-c586104c.mp3",
+      "duration": 115
+    },
+    {
+      "id": "53a8b9fb4e1f994c",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Llama pura de amor",
+      "src": "tracks/legacy-llama-pura-de-amor-53a8b9fb.mp3",
+      "duration": 122
+    },
+    {
+      "id": "edb380f4dcd6cd63",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Maw of the Iron Beast",
+      "src": "tracks/legacy-maw-of-the-iron-beast-edb380f4.mp3",
+      "duration": 93
+    },
+    {
+      "id": "d7f081f08bcd1d9b",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Melt the Iron Sky",
+      "src": "tracks/legacy-melt-the-iron-sky-d7f081f0.mp3",
+      "duration": 166
+    },
+    {
+      "id": "b0faada655dd1a56",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Midnight in the Alley",
+      "src": "tracks/legacy-midnight-in-the-alley-b0faada6.mp3",
+      "duration": 180
+    },
+    {
+      "id": "7282ea15b6f54be7",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Monuments of What We Were",
+      "src": "tracks/legacy-monuments-of-what-we-were-7282ea15.mp3",
+      "duration": 181
+    },
+    {
+      "id": "1e803d8d374f3035",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Noche sin Luna",
+      "src": "tracks/legacy-noche-sin-luna-1e803d8d.mp3",
+      "duration": 183
+    },
+    {
+      "id": "323ebaf140c2764c",
+      "game": "探索・ファンタジー系（旧制作）",
+      "title": "Pewter Cups and Fiddle Strings",
+      "src": "tracks/legacy-pewter-cups-and-fiddle-strings-323ebaf1.mp3",
+      "duration": 63
+    },
+    {
+      "id": "755ba028744883c0",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Red Light Runner",
+      "src": "tracks/legacy-red-light-runner-755ba028.mp3",
+      "duration": 165
+    },
+    {
+      "id": "4d1941c38bbb064d",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Sangra la guitarra",
+      "src": "tracks/legacy-sangra-la-guitarra-4d1941c3.mp3",
+      "duration": 123
+    },
+    {
+      "id": "77c1e990b571f964",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Sangre de luna",
+      "src": "tracks/legacy-sangre-de-luna-77c1e990.mp3",
+      "duration": 125
+    },
+    {
+      "id": "1415e5fba9780f19",
+      "game": "探索・ファンタジー系（旧制作）",
+      "title": "Seven Pints and a Fiddle",
+      "src": "tracks/legacy-seven-pints-and-a-fiddle-1415e5fb.mp3",
+      "duration": 63
+    },
+    {
+      "id": "709df8b84d511826",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Steel and Flesh",
+      "src": "tracks/legacy-steel-and-flesh-709df8b8.mp3",
+      "duration": 121
+    },
+    {
+      "id": "8bfb1df77b52356e",
+      "game": "探索・ファンタジー系（旧制作）",
+      "title": "Sunlight on the Porch",
+      "src": "tracks/legacy-sunlight-on-the-porch-8bfb1df7.mp3",
+      "duration": 178
+    },
+    {
+      "id": "70da166aac527e4a",
+      "game": "探索・ファンタジー系（旧制作）",
+      "title": "Sunrise on the Highland Pass",
+      "src": "tracks/legacy-sunrise-on-the-highland-pass-70da166a.mp3",
+      "duration": 181
+    },
+    {
+      "id": "55adb9e074efc5af",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Terminal Breach",
+      "src": "tracks/legacy-terminal-breach-55adb9e0.mp3",
+      "duration": 181
+    },
+    {
+      "id": "fd2ece8d164e340a",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Iron Siege",
+      "src": "tracks/legacy-the-iron-siege-fd2ece8d.mp3",
+      "duration": 179
+    },
+    {
+      "id": "0f52ea3c822d81c5",
+      "game": "REDLINE",
+      "title": "The Last Glass At Midnight",
+      "src": "../../20261111-lab/redline/assets/the_last_glass_at_midnight_original.mp3",
+      "duration": 180
+    },
+    {
+      "id": "6a37a971e1c7b99a",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "The Soul Remains",
+      "src": "tracks/legacy-the-soul-remains-6a37a971.mp3",
+      "duration": 167
+    },
+    {
+      "id": "938d07f928db94e3",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Three AM Window",
+      "src": "tracks/legacy-three-am-window-938d07f9.mp3",
+      "duration": 146
+    },
+    {
+      "id": "af2afa906715b7a0",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Three AM and Cold Coffee",
+      "src": "tracks/legacy-three-am-and-cold-coffee-af2afa90.mp3",
+      "duration": 175
+    },
+    {
+      "id": "5c1312ea5fcab14e",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "Three Cigarettes Left",
+      "src": "tracks/legacy-three-cigarettes-left-5c1312ea.mp3",
+      "duration": 178
+    },
+    {
+      "id": "b164827bd1f7781f",
+      "game": "共通・汎用",
+      "title": "Tides Under Glass",
+      "src": "tracks/legacy-tides-under-glass-b164827b.mp3",
+      "duration": 177
+    },
+    {
+      "id": "a85ad98da4f9089a",
+      "game": "探索・ファンタジー系（旧制作）",
+      "title": "Toast to the Coming Dawn",
+      "src": "tracks/legacy-toast-to-the-coming-dawn-a85ad98d.mp3",
+      "duration": 66
+    },
+    {
+      "id": "aa12dfd6720e82c4",
+      "game": "ノーチェ・シン・ルナ系（旧制作）",
+      "title": "Un río de libertad",
+      "src": "tracks/legacy-un-rio-de-libertad-aa12dfd6.mp3",
+      "duration": 95
+    },
+    {
+      "id": "5b0522e8037a8aff",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "Zero Hour",
+      "src": "tracks/legacy-zero-hour-5b0522e8.mp3",
+      "duration": 88
+    },
+    {
+      "id": "4c80bfb222e707fb",
+      "game": "日常・ドラマ系（旧制作）",
+      "title": "夜の底の掟",
+      "src": "tracks/legacy-4c80bfb222e7-4c80bfb2.mp3",
+      "duration": 181
+    },
+    {
+      "id": "b9b8b2c8a883c5cc",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "天命を裏切れ",
+      "src": "tracks/legacy-b9b8b2c8a883-b9b8b2c8.mp3",
+      "duration": 182
+    },
+    {
+      "id": "4b7147efc1da4650",
+      "game": "戦闘・SF系（旧制作）",
+      "title": "黒き炎の覚醒",
+      "src": "tracks/legacy-4b7147efc1da-4b7147ef.mp3",
+      "duration": 181
+    },
+    {
+      "id": "a156169fad901bc1",
+      "game": "とんとん格ゲー関連",
+      "title": "Crown Of Cinders",
+      "src": "tracks/legacy-crown-of-cinders-a156169f.mp3",
+      "duration": 179
+    },
+    {
+      "id": "fde22efb59ad9db5",
+      "game": "とんとん格ゲー関連",
+      "title": "Piston Heart",
+      "src": "tracks/legacy-piston-heart-fde22efb.mp3",
+      "duration": 181
+    },
+    {
+      "id": "44d07ea78bbb6290",
+      "game": "とんとん格ゲー関連",
+      "title": "Titan s Wake",
+      "src": "tracks/legacy-titan-s-wake-44d07ea7.mp3",
+      "duration": 178
+    },
+    {
+      "id": "f7d43678123ec4ff",
+      "game": "CMDタイピング",
+      "title": "Iron Skyline Pursuit",
+      "src": "../../20261111-game/typing-pc/Iron_Skyline_Pursuit.mp3",
+      "duration": 160
+    },
+    {
+      "id": "d032e85df70b5927",
+      "game": "CMDタイピング",
+      "title": "The Glass Perimeter",
+      "src": "../../20261111-game/typing-pc/The_Glass_Perimeter.mp3",
+      "duration": 181
+    },
+    {
+      "id": "04aa3afba90facda",
+      "game": "ルミナ",
+      "title": "Heather and Haze",
+      "src": "../../20261111-lab/lumina/assets/morning-alt.mp3",
+      "duration": 155
+    },
+    {
+      "id": "30a13ebf636208eb",
+      "game": "ガラスブレイカー",
+      "title": "Marrow and Machine",
+      "src": "../../20261111-game/glass-breaker-fps/bgm.mp3",
+      "duration": 75
+    },
+    {
+      "id": "5754cfa2191de6aa",
+      "game": "捜査・追跡系（旧制作）",
+      "title": "Night Pursuit BPM168",
+      "src": "tracks/legacy-night-pursuit-bpm168-5754cfa2.wav",
+      "duration": 46
+    },
+    {
+      "id": "6553641d5e94ff61",
+      "game": "暗算",
+      "title": "Tectonic Grip",
+      "src": "../../20261111-game/anzan-tensei/bgm.mp3",
+      "duration": 181
+    },
+    {
+      "id": "1ce37313d766b35c",
+      "game": "ルミナ",
+      "title": "The Sleeping Hearth",
+      "src": "../../20261111-lab/lumina/assets/midnight.mp3",
+      "duration": 176
     }
   ]
 }
