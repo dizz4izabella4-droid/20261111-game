@@ -937,6 +937,20 @@
       "title": "星の窓辺 / A Window of Stars",
       "src": "tracks/bgm-1230-30-a-window-of-stars-f6a8991a.mp3",
       "duration": 166
+    },
+    {
+      "id": "c2a16a06cf39916c",
+      "game": "キャンプの世界",
+      "title": "白い回廊 / White Gallery",
+      "src": "tracks/bgm-1230-07-white-gallery-c2a16a06.mp3",
+      "duration": 174
+    },
+    {
+      "id": "1760cea047fb03d1",
+      "game": "地下書庫",
+      "title": "港の朝靄 / Harbor Mist",
+      "src": "tracks/bgm-1230-14-harbor-mist-1760cea0.mp3",
+      "duration": 171
     }
   ]
 }
