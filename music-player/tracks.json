@@ -741,6 +741,202 @@
       "title": "鏡の中の瞳",
       "src": "tracks/6e26b566ee63-6e26b566.mp3",
       "duration": 182
+    },
+    {
+      "id": "70fab711e17117c7",
+      "game": "キャンプの世界",
+      "title": "雲の航路 / Above the Cloud Sea",
+      "src": "tracks/bgm-1230-01-above-the-cloud-sea-70fab711.mp3",
+      "duration": 178
+    },
+    {
+      "id": "e20e6fc470c97c96",
+      "game": "キャンプの世界",
+      "title": "雪原の朝 / Snowfield Dawn",
+      "src": "tracks/bgm-1230-02-snowfield-dawn-e20e6fc4.mp3",
+      "duration": 173
+    },
+    {
+      "id": "40008c0c9c8e3fec",
+      "game": "キャンプの世界",
+      "title": "風車の丘 / Windmill Hill",
+      "src": "tracks/bgm-1230-03-windmill-hill-40008c0c.mp3",
+      "duration": 176
+    },
+    {
+      "id": "924b86d7d0eff7ff",
+      "game": "キャンプの世界",
+      "title": "青い海岸線 / Blue Coastline",
+      "src": "tracks/bgm-1230-04-blue-coastline-924b86d7.mp3",
+      "duration": 164
+    },
+    {
+      "id": "484917c01e1aaafe",
+      "game": "キャンプの世界",
+      "title": "森の木漏れ日 / Sun Through Leaves",
+      "src": "tracks/bgm-1230-05-sun-through-leaves-484917c0.mp3",
+      "duration": 178
+    },
+    {
+      "id": "ca09324088129329",
+      "game": "キャンプの世界",
+      "title": "遠い灯台 / Distant Beacon",
+      "src": "tracks/bgm-1230-06-distant-beacon-ca093240.mp3",
+      "duration": 179
+    },
+    {
+      "id": "9504dadf28ae53db",
+      "game": "キャンプの世界",
+      "title": "丘の向こうへ / Over the Hill",
+      "src": "tracks/bgm-1230-08-over-the-hill-9504dadf.mp3",
+      "duration": 180
+    },
+    {
+      "id": "6df37fe9ffdd9ae4",
+      "game": "地下書庫",
+      "title": "夜の停留所 / After the Last Bus",
+      "src": "tracks/bgm-1230-09-after-the-last-bus-6df37fe9.mp3",
+      "duration": 171
+    },
+    {
+      "id": "441fbe7af9649258",
+      "game": "地下書庫",
+      "title": "ガラス越しの雨 / Rain Behind Glass",
+      "src": "tracks/bgm-1230-10-rain-behind-glass-441fbe7a.mp3",
+      "duration": 167
+    },
+    {
+      "id": "73146fdeaba059ba",
+      "game": "地下書庫",
+      "title": "朝の舗道 / Morning Pavement",
+      "src": "tracks/bgm-1230-11-morning-pavement-73146fde.mp3",
+      "duration": 181
+    },
+    {
+      "id": "c4869e279e5bcfe8",
+      "game": "地下書庫",
+      "title": "パン屋の裏通り / Backstreet Bakery",
+      "src": "tracks/bgm-1230-12-backstreet-bakery-c4869e27.mp3",
+      "duration": 179
+    },
+    {
+      "id": "62b96d826ff4861c",
+      "game": "地下書庫",
+      "title": "石畳の夕暮れ / Cobblestone Twilight",
+      "src": "tracks/bgm-1230-13-cobblestone-twilight-62b96d82.mp3",
+      "duration": 165
+    },
+    {
+      "id": "c913e3027773beba",
+      "game": "地下書庫",
+      "title": "閉店後のカフェ / Cafe After Closing",
+      "src": "tracks/bgm-1230-15-cafe-after-closing-c913e302.mp3",
+      "duration": 176
+    },
+    {
+      "id": "dce71becb1c15d3c",
+      "game": "地下書庫",
+      "title": "記録係の机 / The Archivists Desk",
+      "src": "tracks/bgm-1230-16-the-archivists-desk-dce71bec.mp3",
+      "duration": 164
+    },
+    {
+      "id": "00bca59ba05eb6ef",
+      "game": "地下書庫",
+      "title": "書架の奥 / Between the Shelves",
+      "src": "tracks/bgm-1230-17-between-the-shelves-00bca59b.mp3",
+      "duration": 172
+    },
+    {
+      "id": "3ae1d5c1c52a8e67",
+      "game": "地下書庫",
+      "title": "曇り空の報告書 / An Overcast Report",
+      "src": "tracks/bgm-1230-18-an-overcast-report-3ae1d5c1.mp3",
+      "duration": 176
+    },
+    {
+      "id": "0a810c0524a9e119",
+      "game": "地下書庫",
+      "title": "廊下に残る灯り / A Light Left On",
+      "src": "tracks/bgm-1230-19-a-light-left-on-0a810c05.mp3",
+      "duration": 176
+    },
+    {
+      "id": "39005889b42b2865",
+      "game": "地下書庫",
+      "title": "小さな和解 / A Small Reconciliation",
+      "src": "tracks/bgm-1230-20-a-small-reconciliation-39005889.mp3",
+      "duration": 164
+    },
+    {
+      "id": "4f645c6a7afd3c09",
+      "game": "地下書庫",
+      "title": "木曜日の帰り道 / Thursday Walk Home",
+      "src": "tracks/bgm-1230-21-thursday-walk-home-4f645c6a.mp3",
+      "duration": 168
+    },
+    {
+      "id": "b773515e7b24d359",
+      "game": "地下書庫",
+      "title": "風の紙片 / Paper in the Wind",
+      "src": "tracks/bgm-1230-22-paper-in-the-wind-b773515e.mp3",
+      "duration": 179
+    },
+    {
+      "id": "51f11105028b5323",
+      "game": "ORBITAL",
+      "title": "星明かりの待機 / Starlit Standby",
+      "src": "tracks/bgm-1230-23-starlit-standby-51f11105.mp3",
+      "duration": 165
+    },
+    {
+      "id": "025b5ab6930d8c9e",
+      "game": "ORBITAL",
+      "title": "軌道の夜明け / Orbital Dawn",
+      "src": "tracks/bgm-1230-24-orbital-dawn-025b5ab6.mp3",
+      "duration": 174
+    },
+    {
+      "id": "68aebc6c97525adc",
+      "game": "ORBITAL",
+      "title": "漂う遺跡 / Drifting Ruins",
+      "src": "tracks/bgm-1230-25-drifting-ruins-68aebc6c.mp3",
+      "duration": 174
+    },
+    {
+      "id": "ae45bf973777fc33",
+      "game": "ORBITAL",
+      "title": "群青の遠景 / Ultramarine Horizon",
+      "src": "tracks/bgm-1230-26-ultramarine-horizon-ae45bf97.mp3",
+      "duration": 180
+    },
+    {
+      "id": "034a87fba6077b22",
+      "game": "ORBITAL",
+      "title": "水鏡の都 / Mirrorwater City",
+      "src": "tracks/bgm-1230-27-mirrorwater-city-034a87fb.mp3",
+      "duration": 170
+    },
+    {
+      "id": "0853e75ff754e5e5",
+      "game": "ORBITAL",
+      "title": "夕陽に帰る / Return at Sunset",
+      "src": "tracks/bgm-1230-28-return-at-sunset-0853e75f.mp3",
+      "duration": 176
+    },
+    {
+      "id": "701305bd6ac44758",
+      "game": "共通・汎用",
+      "title": "小さな勝利 / A Quiet Victory",
+      "src": "tracks/bgm-1230-29-a-quiet-victory-701305bd.mp3",
+      "duration": 158
+    },
+    {
+      "id": "f6a8991a9b7dfd75",
+      "game": "共通・汎用",
+      "title": "星の窓辺 / A Window of Stars",
+      "src": "tracks/bgm-1230-30-a-window-of-stars-f6a8991a.mp3",
+      "duration": 166
     }
   ]
 }
