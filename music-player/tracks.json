@@ -1560,6 +1560,34 @@
       "title": "The Sleeping Hearth",
       "src": "../../20261111-lab/lumina/assets/midnight.mp3",
       "duration": 176
+    },
+    {
+      "id": "7b65f2c0f831f01c",
+      "game": "共通・汎用",
+      "title": "below the dverpass",
+      "src": "tracks/desktop-below-the-dverpass-7b65f2c0.m4a",
+      "duration": 178
+    },
+    {
+      "id": "e488a664720863aa",
+      "game": "共通・汎用",
+      "title": "kaikkeus",
+      "src": "tracks/desktop-kaikkeus-e488a664.m4a",
+      "duration": 182
+    },
+    {
+      "id": "1e1ebcde08ef0099",
+      "game": "共通・汎用",
+      "title": "sidasta",
+      "src": "tracks/desktop-sidasta-1e1ebcde.m4a",
+      "duration": 173
+    },
+    {
+      "id": "f3a558e0aa0e9081",
+      "game": "共通・汎用",
+      "title": "time edge",
+      "src": "tracks/desktop-time-edge-f3a558e0.m4a",
+      "duration": 180
     }
   ]
 }
