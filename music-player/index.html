@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fb">
+<title>ゲーム音楽室｜izのおもちゃ箱</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f7f8fb;color:#202738;--blue:#254caf;--line:#dce2ee}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;color:inherit;min-height:44px;padding:.55rem .8rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8aa7f6;outline-offset:2px}button[aria-pressed=true]{background:#e8eeff;border-color:#9aade9;color:#153a9e}button:disabled{opacity:.5;cursor:default}.wrap{width:min(900px,100%);padding:16px clamp(15px,4vw,36px) 255px;margin:auto}header a{color:#53627c;text-decoration:none;font-size:.9rem}h1{margin:20px 0 4px;font-size:clamp(25px,5vw,40px);letter-spacing:.02em}.desc{margin:4px 0 22px;color:#69758a;font-size:.93rem}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs button{font-size:.92rem;font-weight:700}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.tools input{flex:1;min-width:150px;max-width:360px;border:1px solid var(--line);border-radius:9px;background:#fff;min-height:44px;padding:10px;color:#202738}.tools small{color:#627087}.list{list-style:none;padding:0;margin:16px 0;display:grid;gap:5px}.track{width:100%;border-radius:11px;padding:11px 14px;display:grid;align-items:center;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;text-align:left}.track[aria-current=true]{border-color:#93a7e6;background:#e9efff}.number,.time{font-variant-numeric:tabular-nums;color:#68758c;font-size:.85rem}.track b{font-weight:650;overflow-wrap:anywhere}.track small{display:block;color:#657188;margin-top:3px;font-size:.8rem}.player{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 35px #1f38660c;z-index:3;padding:11px 18px calc(12px + env(safe-area-inset-bottom));}.now{max-width:870px;margin:auto}.current{display:flex;justify-content:space-between;align-items:start;gap:14px}.current strong{font-size:1.04rem;display:block;overflow-wrap:anywhere}.current span{font-size:.82rem;color:#69758a;display:block;margin-top:2px}.controls{display:flex;justify-content:center;gap:10px;align-items:center;margin:8px 0}.controls button{font-size:.95rem;font-weight:700}.controls .play{background:var(--blue);border-color:var(--blue);color:white;min-width:88px}audio{width:100%;height:42px;display:block}.notice{font-size:.78rem;color:#69758a;margin:5px 0 0}.error{color:#ad263a;font-size:.85rem}.sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.rights{font-size:.75rem;color:#728097}.rights a{color:#52668b}
+@media(max-width:400px){.wrap{padding-bottom:268px}.controls{gap:5px}.controls button{padding:.5rem;font-size:.87rem}.controls .play{min-width:76px}.player{padding-inline:11px}.track{padding-inline:10px;gap:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><a href="https://dizz4izabella4-droid.github.io/20261111/">‹ izのおもちゃ箱</a><h1>ゲーム音楽室</h1><p class="desc">ゲームごとのオリジナル楽曲を、つづけて聴く。</p></header>
+<div class="tabs" id="groups" role="group" aria-label="ゲーム別"></div>
+<div class="tools"><input type="search" id="query" placeholder="曲名を検索" aria-label="曲名を検索"><small id="count" aria-live="polite">楽曲を読み込み中…</small></div>
+<ol class="list" id="tracks"></ol><p class="error" id="loadError" role="alert"></p>
+<p class="rights">公開楽曲は聴取用です。無断再配布・再利用は許諾しません。<a href="https://github.com/dizz4izabella4-droid/20261111/blob/main/RIGHTS.md">利用条件</a></p>
+</main>
+<section class="player" aria-label="音楽プレーヤー">
+<div class="now">
+<div class="current"><div><strong id="nowTitle">曲をえらんで再生</strong><span id="nowGame">バックグラウンド再生対応端末向け</span></div><button id="repeat" aria-pressed="true" type="button">連続</button></div>
+<div class="controls"><button id="prev" type="button" aria-label="前の曲" disabled>⏮ 前へ</button><button class="play" id="play" type="button" disabled>▶ 再生</button><button id="next" type="button" aria-label="次の曲" disabled>次へ ⏭</button><button id="shuffle" type="button" aria-pressed="false">シャッフル</button></div>
+<audio id="audio" controls preload="none" playsinline controlslist="nodownload" aria-label="再生位置・音量"></audio>
+<p class="notice" id="hint">最初に再生を押してください。画面をロック・他アプリに切り替えても、端末の再生設定が許す範囲で継続します。</p>
+<p id="err" class="error" role="alert"></p>
+</div></section>
+<script src="player.js" defer></script>
+</body></html>
